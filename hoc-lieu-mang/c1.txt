@@ -1,0 +1,136 @@
+# Khi bạn mở trang web của trường, máy tính của bạn đang nói chuyện với ai và hai bên hiểu nhau bằng cách nào?
+Hãy tách Internet thành hai góc nhìn. Về thiết bị, đó là **mạng của các mạng**. Laptop và máy chủ là hai thiết bị đầu cuối (host hay end system). Giữa chúng có những liên kết như cáp quang, cáp đồng hoặc đường vô tuyến, cùng các thiết bị chuyển gói như switch và router. Nhà cung cấp dịch vụ Internet (ISP) nối mạng của bạn với nhiều mạng khác.
+Về dịch vụ, Internet cho phép hai chương trình trên các máy khác nhau trao đổi dữ liệu. Trình duyệt dùng giao diện lập trình gọi là **socket** để gửi và nhận. Người viết trình duyệt không cần tự điều khiển từng router ở giữa.
+@Laptop của bạn|Router nhà|Mạng ISP|Máy chủ trường
+^Hai đầu chạy ứng dụng. Các thiết bị ở giữa lần lượt đưa gói tin đi qua các liên kết.
+## Giao thức là một thỏa thuận
+Một **protocol** quy định định dạng thông điệp, thứ tự trao đổi và hành động khi nhận một thông điệp hoặc khi xảy ra sự kiện. Các giao thức có thể cùng hoạt động trong một lần tải trang. DNS giúp tra tên miền, HTTP mô tả yêu cầu và phản hồi, TCP có thể cung cấp luồng byte tin cậy, còn IP mang gói đến máy đích. IETF là tổ chức xây dựng nhiều chuẩn Internet. RFC là loạt tài liệu công bố các đặc tả và nội dung liên quan.
+>Giả sử trình duyệt gửi yêu cầu HTTP GET lấy tệp /lich-thi. Máy chủ hiểu tên tài nguyên và trả thông điệp có mã 200 kèm nội dung nếu thành công. Trình duyệt đọc phản hồi theo cùng quy tắc và hiển thị lịch thi.
+!Web chỉ là một trong các ứng dụng sử dụng Internet. Thư điện tử và cuộc gọi trực tuyến cũng dùng hạ tầng này.
+?Thành phần nào quy định thứ tự trao đổi thông điệp và cách xử lý khi nhận chúng?|Giao thức|Tốc độ đường truyền|Bộ đệm đầu ra|Địa chỉ vật lý|Giao thức mô tả cả định dạng, trình tự lẫn hành động. Đường truyền chỉ chuyên chở tín hiệu.
+?Khi một trình duyệt lấy tệp từ máy chủ, cặp nào là hai end system của phiên này?|Máy chạy trình duyệt và máy chủ|Hai router đầu tiên|Router và sợi quang|Điểm truy cập và switch|Ứng dụng gửi và nhận dữ liệu chạy tại hai đầu. Router và switch chuyển tiếp dữ liệu ở giữa.
+?Nhìn Internet dưới góc độ cung cấp dịch vụ, một lập trình viên cần gì để ứng dụng trao đổi dữ liệu qua mạng?|Giao diện socket của hệ điều hành|Bảng định tuyến của mọi ISP|Sơ đồ dây cáp của từng khu vực|Quyền cấu hình router của máy nhận|Socket là giao diện để ứng dụng yêu cầu dịch vụ truyền dữ liệu từ hệ thống bên dưới.
+# Vì sao điện thoại có đủ vạch Wi-Fi mà vẫn không mở được trang web?
+**Mạng biên (network edge)** gồm các máy chạy ứng dụng. Trong lần tải trang, trình duyệt đóng vai trò client chủ động gửi yêu cầu. Server chờ và đáp ứng. Một máy có thể giữ các vai trò khác nhau ở những lần trao đổi khác nhau. Máy chủ trong trung tâm dữ liệu vẫn ở biên xét theo vai trò truyền thông.
+**Mạng truy nhập (access network)** nối thiết bị đầu cuối với router đầu tiên trên đường ra mạng. Khi ở nhà, điện thoại có thể đến điểm truy cập Wi-Fi rất tốt dù đường nối nhà mạng đang gặp sự cố. Hộp thiết bị gia đình thường tích hợp nhiều chức năng như điểm truy cập, switch và router.
+|Công nghệ|Đường truyền và cách sử dụng
+|DSL|Đôi dây đồng điện thoại tới DSLAM. Đoạn dây thuê bao riêng, phần đi xa hơn có thể dùng chung.
+|Cáp HFC|Kết hợp quang và cáp đồng trục. Nhiều hộ gia đình cùng chia sẻ một phần dung lượng.
+|FTTH|Cáp quang đến nhà. Với PON, nhiều nhánh dùng chung một phần hạ tầng quang.
+|Ethernet và Wi-Fi|Ethernet thường nối máy qua cáp tới switch. Wi-Fi chia sẻ kênh vô tuyến qua điểm truy cập AP.
+|4G và 5G|Thiết bị liên lạc qua sóng vô tuyến với trạm gốc của nhà mạng.
+## Tín hiệu đi bằng gì?
+Môi trường có dẫn hướng gồm đôi dây xoắn, cáp đồng trục, sợi quang. Môi trường không dẫn hướng dùng sóng vô tuyến, có thể chịu vật cản, phản xạ và nhiễu. Vệ tinh có thể phủ xa nhưng khoảng cách lớn làm tăng trễ lan truyền.
+>Với gói cước tải xuống 100 Mbps, tải lên 20 Mbps, bạn nhận tệp từ trường qua chiều downstream. Khi nộp video bài tập, bạn dùng upstream nên mức 20 Mbps mới liên quan trực tiếp.
+!Đừng lấy tốc độ Wi-Fi giữa máy và AP làm tốc độ tải từ mọi máy chủ trên Internet.
+?Điện thoại vẫn in được qua máy in Wi-Fi tại nhà nhưng đường cáp từ nhà ra ISP bị đứt. Giải thích nào phù hợp?|Liên kết nội bộ vẫn hoạt động dù mất đường ra ngoài|Mọi máy in đều có Internet di động|Wi-Fi tự thay thế đường cáp tới ISP|Máy in đã trở thành ISP|Trao đổi trong LAN có thể tiếp tục mà không cần đi qua đường truy nhập nhà mạng.
+?Mô tả nào đúng về DSL và HFC theo mô hình truy nhập trong chương?|DSL có đôi dây thuê bao riêng, HFC chia sẻ đoạn cáp giữa nhiều hộ|DSL dùng sóng còn HFC dùng vệ tinh|HFC luôn dành một đường quốc tế riêng cho mỗi nhà|Cả hai chỉ là tên khác của Wi-Fi|Điểm so sánh nằm ở đoạn truy nhập gần thuê bao. Cả hai vẫn có thể chia sẻ mạng phía sau.
+?Khi bạn gửi một video từ laptop lên hệ thống nộp bài, chiều lưu lượng dữ liệu chính là gì?|Upstream|Downstream|Loopback|Broadcast trong LAN|Tệp đi từ phía thuê bao lên máy chủ. Các xác nhận nhỏ đi về không thay đổi chiều dữ liệu chính.
+# Làm thế nào hàng nghìn gói tin đi qua cùng một router mà vẫn tìm được lối ra?
+Một ứng dụng có thể gửi một tệp lớn. Hệ thống chia dữ liệu thành những phần nhỏ, bổ sung thông tin điều khiển và truyền từng **gói (packet)**. Trên mỗi liên kết, gói dùng dung lượng trong thời gian nó được truyền. Giữa hai gói của bạn có thể chen gói của người khác.
+## Phân biệt thiết bị và công việc
+|Khái niệm|Việc thực hiện
+|Switch lớp 2|Trong LAN, học địa chỉ MAC và chuyển frame ra cổng phù hợp.
+|Router|Nối các mạng IP. Trong chuyển tiếp thông thường, tra địa chỉ IP đích để chọn cổng ra.
+|Routing|Xác định đường đi qua mạng, từ đó xây dựng thông tin chuyển tiếp. Thuộc mặt phẳng điều khiển.
+|Forwarding|Dùng bảng đã có cho gói vừa đến tại một nút. Thuộc mặt phẳng dữ liệu.
+## Nhận đủ rồi mới chuyển
+Trong mô hình **store-and-forward**, router phải nhận đủ một gói mới bắt đầu phát gói đó trên liên kết tiếp theo. Nó không phải chờ đủ cả tệp. Nếu cổng ra bận, gói đã nhận phải xếp hàng.
+@Máy A|Router R|Máy B
+^Một router trung gian tạo ra hai liên kết. Gói thứ hai có thể rời A khi R đang phát gói thứ nhất sang B.
+>Giả sử hai liên kết đều 2 Mbps, mỗi gói 1.000 byte = 8.000 bit. Bỏ qua trễ khác. Mỗi lần phát mất 8.000 / 2.000.000 = 4 ms. Gói 1 tới R lúc 4 ms và tới B lúc 8 ms. Gói 2 tới R lúc 8 ms và tới B lúc 12 ms. Hai gói xong sau 12 ms vì hai liên kết làm việc đồng thời.
+=Với N liên kết cùng tốc độ R và P gói dài L bit gửi liên tục, thời gian lý tưởng bằng (N + P − 1) × L/R.
+!Đếm số liên kết. Nếu chỉ có k router nối tiếp giữa hai máy thì có k + 1 liên kết. Công thức trên giả sử không có lưu lượng khác và bỏ qua trễ lan truyền, xử lý, xếp hàng.
+?Router vừa nhận một gói và tra bảng để chọn cổng ra. Đó là công việc gì?|Forwarding|Routing|Phân mảnh datagram|Học địa chỉ MAC nguồn|Forwarding là hành động tại một nút với gói cụ thể. Routing tạo thông tin cho quyết định đó.
+?Ba router nối tiếp giữa hai host, mỗi liên kết 4 Mbps. Một gói 1.000 byte qua mạng store-and-forward mất bao lâu nếu bỏ qua mọi trễ khác?|8 ms|2 ms|6 ms|12 ms|Bốn liên kết, mỗi liên kết cần 8.000 / 4.000.000 = 2 ms. Tổng bằng 8 ms.
+?Ba gói bằng nhau được phát liên tục qua hai liên kết cùng tốc độ. Mỗi gói mất 5 ms để phát trên một liên kết. Với store-and-forward và chỉ xét trễ truyền, gói cuối đến đích lúc nào?|20 ms|15 ms|25 ms|30 ms|Gói đầu mất 10 ms. Hai gói tiếp theo lần lượt đến sau mỗi 5 ms do hai liên kết có thể hoạt động song song.
+?Một router store-and-forward có cổng ra đang rảnh. Điều kiện nào đủ để bắt đầu phát gói đầu tiên nếu bỏ qua xử lý và đã biết cổng ra?|Đã nhận hết gói đầu tiên|Đã nhận bit đầu tiên|Đã nhận toàn bộ tệp|Đã nhận mọi gói cùng phiên|Đơn vị phải nhận đủ trong mô hình là một gói, dù tệp còn nhiều gói khác.
+# Mạng nên giữ sẵn đường truyền cho từng người hay chia sẻ khi có dữ liệu?
+Với **chuyển mạch kênh (circuit switching)**, mạng dành tài nguyên trên từng liên kết của đường đi cho một phiên. Khi phiên tạm im lặng, phần đã dành có thể bị bỏ trống. Với **chuyển mạch gói (packet switching)**, nhiều nguồn dùng chung đường truyền theo nhu cầu. Cách này hợp với việc lướt web, vì bạn tải dữ liệu theo đợt rồi dừng để đọc. Khi nhiều người cùng gửi, gói có thể phải chờ.
+|Cách chia|Hình dung trên cùng một liên kết
+|FDM • Frequency Division Multiplexing|Chia dải tần thành các băng nhỏ. Nhiều người truyền cùng lúc, mỗi người dùng dải tần riêng.
+|TDM • Time Division Multiplexing|Chia thời gian thành các khe lặp lại. Mỗi người dùng đường truyền trong khe đã cấp.
+>Liên kết 1 Gbps = 1.000 Mbps. Mỗi người cần 100 Mbps lúc hoạt động. Dành riêng cho từng người thì chỉ có 10 suất. Chuyển mạch gói có thể phục vụ nhiều hơn 10 người đăng ký nếu họ ít hoạt động đồng thời. Nếu 12 người cùng phát đủ tốc độ, tải đến 1.200 Mbps vượt khả năng truyền đi 200 Mbps.
+## Các mạng nối với nhau ra sao?
+Nếu mỗi cặp trong n ISP đều nối trực tiếp, cần n(n − 1)/2 kết nối. Thay vì thế, ISP có thể mua dịch vụ chuyển tiếp đến mạng khác (**transit**) hoặc thỏa thuận trao đổi lưu lượng trực tiếp (**peering**). IXP là điểm trao đổi nơi nhiều mạng có thể kết nối. Các nhà cung cấp nội dung cũng có thể tự nối trung tâm dữ liệu đến ISP gần người dùng.
+!Có kết nối TCP không đồng nghĩa với được dành riêng băng thông trên mọi router. TCP vẫn có thể chạy trên Internet chuyển mạch gói.
+?Liên kết 60 Mbps dành riêng 4 Mbps cho mỗi cuộc gọi. Bỏ qua chi phí phụ, số cuộc gọi đồng thời tối đa là bao nhiêu?|15|4|16|60|Mỗi cuộc chiếm một suất riêng nên số suất bằng 60/4 = 15.
+?Bốn kênh được phát đồng thời trên bốn dải tần tách biệt. Cách chia này là gì?|FDM|TDM|Store-and-forward|Định tuyến theo chi phí|FDM chia phổ tần. TDM phân biệt các phiên theo khe thời gian.
+?Một IXP chủ yếu giúp việc gì?|Tạo điểm kết nối để các mạng trao đổi lưu lượng|Cấp địa chỉ IP riêng cho thuê bao gia đình|Thay thế mạng truy nhập của từng ISP|Thiết lập mạch dành riêng cho từng cặp máy đầu cuối|IXP cung cấp hạ tầng kết nối giữa các mạng. Việc trao đổi cụ thể phụ thuộc thỏa thuận giữa họ.
+# Tại sao một gói chỉ dài 1.500 byte vẫn có thể mất hàng chục mili giây mới tới đích?
+Hãy đứng tại một router và theo dõi gói đến nút kế tiếp. Có bốn khoản thời gian. Hai khoản đầu phụ thuộc vào công việc ở nút. Hai khoản sau liên quan đến việc đưa bit lên đường truyền và đưa tín hiệu đi xa.
+|Khoản trễ|Điều gì diễn ra?
+|Xử lý • processing|Đọc tiêu đề, kiểm tra thông tin cần thiết và xác định cổng ra.
+|Xếp hàng • queueing|Gói đợi các gói phía trước. Có thể bằng 0 khi cổng đang rảnh.
+|Truyền • transmission|Đẩy đủ L bit lên liên kết có tốc độ R bit/s. Thời gian bằng L/R.
+|Lan truyền • propagation|Một bit đi hết quãng đường d mét với vận tốc s mét/giây. Thời gian bằng d/s.
+=Trễ tại một nút và liên kết kế tiếp = d_proc + d_queue + L/R + d/s.
+## Phân biệt hai khoản dễ nhầm
+Hình dung đoàn xe qua trạm thu phí. Thời gian để trạm cho cả đoàn qua tương ứng với L/R. Thời gian một xe chạy từ trạm này đến trạm sau tương ứng với d/s. Xe đầu có thể đến trạm sau trước khi xe cuối rời trạm đầu.
+>Gói 1.500 byte = 12.000 bit, R = 10 Mbps nên mất 1,2 ms để phát. Đường dài 1.000 km = 1.000.000 m, s = 2 × 10⁸ m/s nên trễ lan truyền là 5 ms. Cộng 0,2 ms xử lý và 2 ms chờ, tổng là 8,4 ms. Đổi sang 100 Mbps chỉ làm 1,2 ms giảm còn 0,12 ms. Tổng mới là 7,32 ms.
+## Khi nào mất gói?
+Nếu trung bình mỗi giây có a gói, mỗi gói L bit, tải đến là La bit/s. **Cường độ lưu lượng ρ = La/R**. Khi lưu lượng đến thất thường và ρ gần 1, hàng đợi có thể rất dài. Nếu ρ lớn hơn 1 kéo dài, hàng đợi lý tưởng tăng không giới hạn. Trong thiết bị thật, bộ đệm hữu hạn nên gói có thể bị loại. Ngay cả ρ nhỏ hơn 1, một đợt đến dồn dập vẫn có thể gây mất gói.
+Trên nhiều chặng, cộng các khoản trễ thực sự phát sinh trên từng chặng. **RTT** là thời gian đi và về. Trong kết quả traceroute, thời gian ở một dòng là thời gian khứ hồi đến chặng tương ứng. Dấu sao cho biết không có phản hồi đúng hạn.
+!1 byte = 8 bit. 1 Mbps = 10⁶ bit/s. 1 giây = 1.000 ms. Đổi về cùng hệ đơn vị trước khi thay số.
+?Giữ nguyên kích thước gói, chiều dài và môi trường cáp. Khi R tăng gấp đôi, khoản nào chắc chắn giảm còn một nửa?|Trễ truyền|Trễ lan truyền|Trễ xử lý|Toàn bộ RTT|L/R giảm một nửa. Quãng đường và vận tốc lan truyền không đổi. Các khoản khác không nhất thiết thay đổi cùng tỉ lệ.
+?Gói 1.250 byte được đưa lên đường 5 Mbps. Trễ truyền là bao nhiêu?|2 ms|0,25 ms|5 ms|20 ms|1.250 × 8 = 10.000 bit. Chia 5.000.000 bit/s được 0,002 s = 2 ms.
+?Cáp dài 600 km, vận tốc lan truyền 2 × 10⁸ m/s. Trễ lan truyền một chiều là bao nhiêu?|3 ms|6 ms|0,003 ms|30 ms|600.000 m chia 200.000.000 m/s bằng 0,003 s. 6 ms là thời gian hai chiều nếu chỉ tính lan truyền và hai đường bằng nhau.
+?Một cổng ra 8 Mbps nhận trung bình 1.200 gói/s, mỗi gói 1.000 byte. Nếu tình trạng kéo dài với bộ đệm hữu hạn, nhận xét nào đúng?|ρ = 1,2 và sẽ có gói bị loại|ρ = 0,15 và không thể mất gói|ρ = 0,8 và cổng còn rảnh|ρ = 1 nên hàng đợi luôn rỗng|Tải vào là 1.200 × 8.000 = 9,6 Mbps, lớn hơn 8 Mbps. Hàng chờ không thể chứa mãi lượng dư.
+# Vì sao thuê đường 100 Mbps mà tải tệp chỉ đạt khoảng 2,5 MB/s?
+**Dung lượng (capacity)** cho biết một liên kết có thể truyền bao nhiêu bit mỗi giây. **Thông lượng (throughput)** cho biết trong thực tế bao nhiêu bit tới nơi mỗi giây. Thông lượng tức thời có thể dao động. Thông lượng trung bình được tính bằng số bit nhận được chia cho thời gian đo.
+@Máy chủ|100 Mbps|20 Mbps|80 Mbps|Máy nhận
+^Dòng dữ liệu phải qua cả ba liên kết. Liên kết 20 Mbps giới hạn tốc độ ổn định của cả đường đi.
+=Với một luồng truyền dài, không có lưu lượng cạnh tranh và bỏ qua chi phí phụ, thông lượng tối đa xấp xỉ min(R₁, R₂, …). Thời gian tải xấp xỉ F / thông lượng nếu F tính bằng bit.
+>Trên đường 100 → 20 → 80 Mbps, nút thắt (bottleneck) là 20 Mbps, tức 2,5 MB/s. Một tệp 50 MB = 400 Mb cần khoảng 20 giây. Nâng riêng đoạn 100 lên 200 Mbps không làm thay đổi kết quả.
+## Nếu có nhiều người cùng tải
+Giả sử đường chung 60 Mbps được chia đều cho 4 luồng luôn có dữ liệu. Mỗi luồng có phần 15 Mbps. Một luồng còn phải qua đường riêng 10 Mbps thì tốc độ của nó tối đa chỉ khoảng 10 Mbps. Chỉ chia đều khi đề cho giả thiết đó.
+!Với một gói đi qua nhiều chặng, cộng các thời gian L/Rᵢ theo mô hình store-and-forward. Với một luồng dài, xét tốc độ nút thắt. Đó là hai câu hỏi khác nhau.
+?Một luồng dài đi qua 12, 50 và 8 Mbps, không có cạnh tranh. Thông lượng tối đa lý tưởng là bao nhiêu?|8 Mbps|12 Mbps|50 Mbps|70 Mbps|Cả luồng phải đi qua đoạn 8 Mbps. Cộng các tốc độ sẽ không cho tốc độ đầu cuối.
+?Tệp 30 MB truyền ở tốc độ ổn định 12 Mbps, bỏ qua mọi chi phí khác. Cần bao lâu?|20 giây|2,5 giây|12 giây|240 giây|30 MB bằng 240 megabit theo hệ thập phân. Chia 12 megabit mỗi giây được 20 giây.
+?Đường trục 100 Mbps chia đều cho 5 luồng. Luồng đang xét có đường riêng ở hai đầu 30 và 16 Mbps. Tốc độ tối đa của luồng là bao nhiêu?|16 Mbps|20 Mbps|30 Mbps|100 Mbps|Phần đường trục là 20 Mbps. Tốc độ bị giới hạn bởi min(30, 20, 16) = 16 Mbps.
+# Một yêu cầu HTTP thay đổi hình dạng ra sao khi xuống từng lớp?
+Phân lớp giúp mỗi phần đảm nhận một công việc và dùng dịch vụ của lớp ngay dưới nó. Trình duyệt có thể tiếp tục dùng cùng cách gửi yêu cầu dù bạn chuyển từ Ethernet sang Wi-Fi. Hai bên cùng lớp tuân theo giao thức chung, còn dữ liệu thực sự đi xuống các lớp ở bên gửi và đi lên ở bên nhận.
+|Lớp từ trên xuống|Đối tượng và đơn vị dữ liệu
+|5. Ứng dụng (Application)|Chương trình hiểu thông điệp (message), chẳng hạn HTTP, SMTP, DNS.
+|4. Vận chuyển (Transport)|Phân phối giữa các tiến trình qua TCP hoặc UDP. Trong ví dụ TCP, đơn vị là segment. Cổng giúp xác định tiến trình nhận.
+|3. Mạng (Network)|Đưa datagram IP từ máy nguồn đến máy đích qua nhiều mạng. Router xử lý lớp này.
+|2. Liên kết (Link)|Đưa frame qua một liên kết. Ethernet và Wi-Fi sử dụng địa chỉ MAC trong LAN.
+|1. Vật lý (Physical)|Chuyển các bit thành tín hiệu điện, ánh sáng hoặc sóng vô tuyến và ngược lại.
+## Đóng gói và tháo gói
+Khi đi xuống, mỗi lớp bổ sung thông tin điều khiển cho nhiệm vụ của mình. Phần thông tin ở đầu đơn vị dữ liệu gọi là header. Một số giao thức còn thêm phần cuối (trailer). Tại máy nhận, từng lớp đọc phần của mình và giao dữ liệu bên trong cho lớp trên.
+@Message|TCP segment|IP datagram|Frame|Bit
+>Máy A gửi HTTP qua TCP đến máy B khác mạng. A đặt IP đích là B và MAC đích ở chặng Ethernet đầu là cổng router gần A. Router gỡ khung cũ, xem IP, giảm TTL rồi đóng khung mới cho liên kết kế tiếp. Nếu không có NAT, IP nguồn và IP đích vẫn là A và B. Ở hai chặng Ethernet, cặp MAC thường thay đổi.
+## Đối chiếu OSI
+Mô hình OSI có 7 lớp. Hai lớp nằm giữa Application và Transport là **Presentation** (biểu diễn, mã hóa dữ liệu, nén) và **Session** (quản lý phiên, đồng bộ, điểm khôi phục). Trong mô hình Internet 5 lớp, ứng dụng hoặc thư viện có thể đảm nhiệm các chức năng này khi cần.
+!Địa chỉ MAC dùng cho chặng cục bộ, IP cho việc chuyển gói tới máy đích, số cổng cho việc chuyển dữ liệu tới ứng dụng.
+?Theo mô hình 5 lớp, thứ tự đóng gói đúng khi gửi HTTP qua TCP là gì?|Message → segment → datagram → frame → bit|Message → frame → segment → datagram → bit|Segment → message → frame → datagram → bit|Frame → datagram → segment → message → bit|TCP bọc thông điệp, IP bọc segment, lớp liên kết bọc datagram rồi lớp vật lý truyền bit.
+?A gửi đến B khác subnet qua router G. Trên chặng Ethernet đầu, địa chỉ đích nào phù hợp khi không có NAT?|IP của B và MAC của cổng G cùng LAN với A|IP của G và MAC của B|IP và MAC đều của B|IP và MAC đều của G|A cần giao frame cho router gần nhất nhưng datagram vẫn hướng tới B.
+?Hai lớp nào của OSI không được tách thành lớp riêng trong mô hình Internet 5 lớp của sách?|Presentation và Session|Transport và Session|Network và Link|Application và Physical|OSI đặt Presentation và Session giữa Application và Transport.
+?Một thông điệp 800 byte vừa một segment. TCP thêm 20 byte, IP thêm 20 byte, lớp liên kết thêm tổng cộng 18 byte. Frame dài bao nhiêu?|858 byte|818 byte|840 byte|880 byte|Frame chứa toàn bộ dữ liệu và thông tin điều khiển đã cho. Tổng bằng 800 + 20 + 20 + 18.
+# Khi bạn xem điểm trên mạng, điều gì cần được bảo vệ?
+Bạn muốn chỉ người được phép mới đọc được điểm, điểm giữ đúng giá trị, trang đang xem thực sự thuộc về trường và hệ thống dùng được lúc cần. Bốn mong muốn đó tương ứng với bốn mục tiêu khác nhau.
+|Tình huống|Mục tiêu và cách bảo vệ
+|Người ngoài đọc được thông tin riêng|Tính bí mật (confidentiality). Mã hóa nội dung trong quá trình truyền.
+|Dữ liệu bị sửa mà không ai biết|Tính toàn vẹn (integrity). Kiểm tra tính xác thực của dữ liệu bằng cơ chế phù hợp như MAC hoặc chữ ký số.
+|Một bên mạo danh bên khác|Xác thực (authentication). Kiểm tra danh tính, chẳng hạn xác minh chứng thư của máy chủ.
+|Hệ thống quá tải, người dùng hợp lệ không vào được|Tính sẵn sàng (availability). Quản lý lưu lượng, lọc và dự phòng tài nguyên.
+## Đọc tình huống theo hậu quả
+Nghe lén (sniffing) đe dọa bí mật. Giả địa chỉ nguồn (IP spoofing) cho thấy chỉ nhìn IP chưa đủ để tin danh tính. Từ chối dịch vụ (DoS) làm giảm khả năng phục vụ. Khi xuất phát từ nhiều nguồn phối hợp, tình huống thường được gọi là DDoS. Mã độc là phần mềm có thể gây hại cho thiết bị hoặc dữ liệu.
+>HTTPS giúp trình duyệt xác thực máy chủ và bảo vệ dữ liệu đang truyền khi kiểm tra chứng thư đúng cách. Nếu máy chủ mất điện, kết nối có bảo mật đến đâu cũng không làm trang tự hoạt động trở lại.
+!Xác thực trả lời ai đang truy cập. Phân quyền (authorization) trả lời người đó được phép xem hoặc sửa những gì.
+?Điểm từ 8 bị sửa thành 6 trong lúc truyền mà người nhận không phát hiện. Mục tiêu nào bị ảnh hưởng trực tiếp nhất?|Toàn vẹn|Sẵn sàng|Hiệu suất đường truyền|Chia sẻ kênh|Nội dung nhận được khác nội dung hợp lệ ban đầu. Đây là mất tính toàn vẹn.
+?Một dịch vụ trực tuyến không đáp ứng được người dùng hợp lệ vì quá tải. Mục tiêu nào bị ảnh hưởng rõ nhất?|Tính sẵn sàng|Tính bí mật|Tính toàn vẹn dữ liệu|Tính xác thực chứng thư|Dịch vụ không phục vụ được lúc cần. Từ tình huống này chưa thể kết luận dữ liệu đã lộ hoặc bị sửa.
+?Sinh viên đăng nhập thành công nhưng chỉ được xem điểm của mình. Việc giới hạn phạm vi xem thuộc chức năng nào?|Phân quyền|Xác thực danh tính ban đầu|Điều chế tín hiệu|Chuyển tiếp IP|Sau khi biết người dùng là ai, hệ thống áp chính sách cho phép họ thực hiện các thao tác cụ thể.
+# Vì sao Internet có trước Web?
+Internet giải quyết việc kết nối nhiều mạng và chuyển dữ liệu. Web là một ứng dụng được phát triển sau trên nền hạ tầng đó. Hãy nhớ mỗi giai đoạn giải quyết vấn đề gì thay vì học một danh sách năm rời rạc.
+|Giai đoạn|Thay đổi cần nhớ
+|Thập niên 1960 – 1972|Các nghiên cứu về chuyển mạch gói đặt nền móng cho ARPANET. Nút đầu tiên hoạt động năm 1969. Thư điện tử xuất hiện từ thời kỳ đầu.
+|Thập niên 1970|Nhiều mạng khác nhau cùng tồn tại. Cerf và Kahn trình bày kiến trúc liên mạng năm 1974. Ethernet phát triển cho mạng cục bộ.
+|Thập niên 1980|ARPANET chuyển sang TCP/IP năm 1983. DNS giúp ánh xạ tên sang địa chỉ. Kiểm soát tắc nghẽn TCP trở thành bước phát triển quan trọng cuối thập niên.
+|Đầu thập niên 1990|Web gắn với Tim Berners-Lee, HTML và HTTP. Trình duyệt giúp việc truy cập tài liệu liên kết trở nên phổ biến.
+|Từ những năm 2000|Băng rộng, Wi-Fi và mạng di động mở rộng truy nhập. Dịch vụ đám mây, mạng của nhà cung cấp nội dung và SDN thay đổi cách vận hành mạng.
+>Trước khi có Web, hai người vẫn có thể trao đổi thư điện tử trên mạng. Sau khi có Web, họ có thêm lựa chọn mở ứng dụng webmail trong trình duyệt. Dịch vụ thư và giao diện Web là hai khái niệm tách biệt.
+!Khi ôn nhanh, hãy tự kể lại chuỗi chuyển mạch gói → kết nối các mạng → TCP/IP → Web → di động và đám mây.
+?Chuỗi nào theo đúng trình tự lịch sử?|ARPANET hoạt động → ARPANET dùng TCP/IP → Web phổ biến|Web phổ biến → ARPANET hoạt động → TCP/IP|TCP/IP trên ARPANET → Web phổ biến → ARPANET ra đời|Web phổ biến → TCP/IP trên ARPANET → ARPANET ra đời|Các mốc tương ứng là 1969, 1983 và thập niên 1990.
+?Vấn đề chính của kiến trúc internetworking là gì?|Kết nối các mạng có công nghệ khác nhau|Thiết kế riêng ngôn ngữ HTML|Thay mọi môi trường bằng cáp đồng|Dành một đường vật lý cho mỗi ứng dụng|Nhiều mạng có thể trao đổi dữ liệu nhờ kiến trúc liên mạng chung dù công nghệ bên dưới khác nhau.
+?Điều gì cho thấy Internet và Web là hai khái niệm khác nhau?|Thư điện tử đã được sử dụng trước khi Web phổ biến|Mọi ứng dụng mạng đều phải dùng HTTP|Internet chỉ dùng để hiển thị HTML|TCP/IP ra đời sau trình duyệt Web|Thư điện tử là ví dụ về ứng dụng mạng hoạt động độc lập với Web.

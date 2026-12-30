@@ -1,0 +1,169 @@
+# Khi bạn nhắn tin, mạng phải chuyển dữ liệu đến đúng máy hay đúng ứng dụng?
+Một máy có thể đồng thời mở trình duyệt, ứng dụng trò chuyện và chương trình nhận thư. Đưa dữ liệu tới đúng máy mới là một phần công việc. Dữ liệu còn phải đến đúng **tiến trình (process)**, tức một chương trình đang chạy. Các tiến trình trên hai máy trao đổi thông điệp qua mạng.
+## Ai chủ động liên lạc?
+|Kiến trúc|Cách hoạt động
+|Client–server|Server thường xuyên sẵn sàng tại địa chỉ có thể tìm được. Client chủ động liên hệ. Dịch vụ đông người có thể chạy trên cả cụm máy chủ.
+|Peer-to-peer (P2P)|Các máy ngang hàng có thể vừa yêu cầu vừa cung cấp dữ liệu. Khi thêm người tham gia, nhu cầu và khả năng phục vụ cùng có thể tăng. Khó quản lý vì máy có thể ra vào liên tục.
+@Tiến trình gửi|Socket gửi|Mạng|Socket nhận|Tiến trình nhận
+^Ứng dụng dùng socket để trao đổi dữ liệu. Hệ điều hành đảm nhiệm phần lớn công việc vận chuyển bên dưới.
+Một **địa chỉ IP** cho biết đích ở lớp mạng, **số cổng (port)** giúp chọn điểm nhận ở lớp vận chuyển. Cần biết cả giao thức vận chuyển. Địa chỉ IP và cổng đích đủ để mô tả điểm dịch vụ trong ví dụ đơn giản, còn mỗi kết nối TCP đã thiết lập được phân biệt bằng cả hai đầu.
+>Hai người cùng truy cập một máy chủ HTTP tại cổng TCP 80. Cả hai cùng liên hệ một dịch vụ. Máy chủ vẫn phân biệt được kết nối nhờ cặp IP và cổng phía khách. Nếu cùng một máy mở hai kết nối tới cùng đích, cổng nguồn của chúng phải khác nhau.
+!Trong P2P, một peer có thể là client khi lấy một phần tệp và là server khi gửi phần khác cho bạn cùng mạng.
+?Một máy vừa tải xuống vừa cung cấp các phần của cùng tệp cho máy khác. Kiến trúc nào mô tả đúng nhất?|Peer-to-peer|Chuyển mạch kênh|Client chỉ nhận và không phục vụ|Định tuyến trạng thái liên kết|Trong P2P, một nút có thể đảm nhận cả vai trò yêu cầu và phục vụ.
+?Đã biết IP của máy chủ. Để liên hệ dịch vụ HTTP qua TCP tại đúng điểm nhận, chương trình còn cần giá trị đích nào?|Số cổng TCP|Số cổng UDP của DNS resolver|Cổng mặc định của router biên|Địa chỉ MAC của giao diện phía máy chủ ở mạng xa|Cổng đích phân biệt các điểm dịch vụ trên máy chủ khi đã biết giao thức vận chuyển.
+?Trong một lần trao đổi, tiến trình chủ động mở liên lạc được gọi là gì?|Client|Router|Switch|ISP|Vai trò client được xác định ở lần trao đổi này. Cùng một máy có thể phục vụ tiến trình khác ở lần khác.
+# Tại sao truyền tệp và gọi thoại lại đặt ra những yêu cầu khác nhau?
+Một tệp chương trình sai một byte có thể không chạy. Trong cuộc gọi, đoạn âm thanh đến quá muộn thường không còn hữu ích dù được nhận đầy đủ. Vì thế hãy xét bốn tiêu chí trước khi chọn dịch vụ vận chuyển.
+|Nhu cầu|Cách nhận biết
+|Tin cậy|Có thể chấp nhận thiếu hoặc sai thứ tự dữ liệu không? Tệp và thư thường cần nhận đủ.
+|Thời gian|Dữ liệu đến sau một thời hạn còn giá trị không? Thoại tương tác nhạy với độ trễ.
+|Thông lượng|Ứng dụng có cần một mức tối thiểu để hoạt động tốt không? Video có thể đổi chất lượng. Tải tệp thường có thể chờ lâu hơn.
+|Bảo mật|Nội dung có cần bí mật, toàn vẹn và xác thực đối tác không?
+**TCP** thiết lập kết nối và chuyển một luồng byte tin cậy, đúng thứ tự. Nó có kiểm soát luồng để bảo vệ bên nhận và kiểm soát tắc nghẽn để điều chỉnh theo mạng. **UDP** gửi từng datagram, giữ ranh giới thông điệp, không bắt tay và không tự bảo đảm đến đích hay đúng thứ tự. Ứng dụng có thể xây thêm cơ chế cần thiết bên trên UDP.
+>Cập nhật vị trí trong cuộc gọi trực tiếp có thể ưu tiên bản tin mới. Dữ liệu cần nhận chính xác có thể dùng TCP. HTTP/3 vẫn truyền nội dung web tin cậy vì dùng QUIC thực hiện chức năng đó trên UDP.
+!TCP thuần không tự mã hóa, không hứa tốc độ tối thiểu và không ấn định thời điểm giao dữ liệu. TLS có thể bổ sung xác thực, bí mật và toàn vẹn cho ứng dụng dùng TCP.
+?Tính chất nào được TCP cung cấp trực tiếp cho ứng dụng khi truyền thành công?|Luồng byte đúng thứ tự|Thời hạn giao tối đa cố định|Mã hóa mặc định cho mọi byte|Băng thông tối thiểu cố định|TCP cung cấp luồng byte tin cậy. Thời hạn, mức băng thông tối thiểu và mã hóa không phải cam kết của TCP thuần.
+?Ứng dụng tự xử lý mất dữ liệu, cần gửi từng bản tin độc lập mà không bắt tay ở lớp vận chuyển. Giao thức cơ sở nào phù hợp?|UDP|TCP|HTTP/1.1|SMTP|UDP gửi theo datagram và không yêu cầu thiết lập kết nối vận chuyển.
+?Muốn ứng dụng TCP xác thực máy chủ và bảo vệ nội dung trên đường truyền, nên bổ sung cơ chế nào trong bài học?|TLS|ARP|DHCP|FDM|TLS cung cấp kênh bảo mật phía trên TCP. ARP và DHCP giải quyết vấn đề địa chỉ.
+# Một trang có HTML và nhiều ảnh. Vì sao số lần đi về không nhất thiết bằng số tệp?
+Một trang web thường gồm tệp HTML cơ sở và nhiều đối tượng có URL riêng. Trình duyệt phải nhận HTML để biết cần tải những ảnh nào trong mô hình bài tập này. **RTT** là thời gian một gói nhỏ đi tới máy chủ và phản hồi quay về.
+## Đếm theo lượt chờ
+Với HTTP không duy trì (non-persistent), mỗi đối tượng dùng một kết nối TCP mới. Tính gần đúng một RTT để mở TCP và một RTT để gửi yêu cầu rồi nhận phần đầu phản hồi. Sau đó cộng thời gian truyền nội dung. Với kết nối duy trì (persistent), các yêu cầu sau dùng lại TCP đã mở.
+@Mở TCP|GET tệp HTML|Đọc danh sách ảnh|GET các ảnh
+^Giả thiết chung cho bảng dưới là cùng máy chủ, chưa mở TCP, bỏ qua DNS, TLS, xử lý và thời gian truyền nội dung. Có n ảnh ngoài HTML.
+|Mô hình|Số RTT cần chờ
+|Không duy trì, lần lượt|2(1 + n). Mỗi đối tượng trả đủ hai lượt.
+|Không duy trì, tối đa k kết nối song song|2 + 2 × ⌈n/k⌉. HTML xong trước, rồi chia ảnh thành từng đợt.
+|Duy trì, mỗi lần chờ xong một phản hồi|2 + n. Chỉ mở TCP một lần.
+|Duy trì, gửi liền các yêu cầu ảnh (pipelining)|Nếu có ảnh, lý tưởng là 2 + 1. Không phải chờ phản hồi ảnh trước để gửi yêu cầu ảnh sau.
+>Với 1 HTML và 5 ảnh, RTT = 40 ms, bốn mô hình trên lần lượt mất 480 ms, 320 ms khi k = 2, 280 ms và 120 ms. Ký hiệu ⌈ ⌉ nghĩa là làm tròn lên vì đợt cuối dù chỉ có một ảnh vẫn phải chờ.
+!Persistent chỉ nói kết nối được giữ lại. Phải xem đề có cho phép gửi nhiều yêu cầu liền nhau hay không. Nếu TCP đã mở, đừng cộng lại RTT bắt tay.
+?Một HTML và 4 ảnh cùng máy chủ, HTTP không duy trì, tải tuần tự từ đầu. Bỏ qua DNS, TLS và truyền nội dung. Cần bao nhiêu RTT?|10|4|8|6|Có 5 đối tượng, mỗi đối tượng cần một RTT mở TCP và một RTT cho yêu cầu cùng phản hồi.
+?Một HTML và 6 ảnh cùng máy chủ. Mở mới một TCP rồi dùng HTTP duy trì, không pipelining và không kết nối song song. Bỏ qua DNS, TLS và truyền nội dung. Cần bao nhiêu RTT?|8|7|12|14|Một RTT cho TCP, một cho HTML và 6 cho 6 ảnh. Chi phí mở kết nối chỉ trả một lần.
+?Một HTML và 7 ảnh cùng máy chủ. HTTP không duy trì, tải HTML trước rồi tải ảnh theo đợt tối đa 3 kết nối song song. Bỏ qua DNS, TLS và thời gian phát dữ liệu. Cần bao nhiêu RTT?|8|6|10|16|HTML cần 2 RTT. Ảnh chia thành 3 đợt 3, 3, 1 nên cần thêm 6 RTT.
+?Một tệp 1 Mb được tải qua TCP mới bằng HTTP không duy trì, R = 10 Mbps và RTT = 30 ms. Bỏ qua DNS, TLS, xử lý và các chi phí khác. Tổng thời gian theo mô hình đơn giản là bao nhiêu?|160 ms|60 ms|130 ms|860 ms|Hai RTT bằng 60 ms. 1 megabit chia 10 megabit mỗi giây bằng 100 ms. Tổng 160 ms.
+# Đọc một HTTP request và response như thế nào?
+Với HTTP/1.1 dạng văn bản, dòng đầu của **request** có phương thức, đích yêu cầu và phiên bản. Các dòng header cung cấp thông tin bổ sung. Một dòng trống kết thúc phần header, sau đó có thể có body. **Response** bắt đầu bằng phiên bản, mã trạng thái và cụm mô tả, rồi đến header và có thể có body.
+>Trình duyệt gửi “GET /lich.html HTTP/1.1” cùng header Host chỉ tên máy chủ. Nếu tài nguyên tồn tại, máy chủ có thể trả “HTTP/1.1 200 OK”, header Content-Type cho biết loại dữ liệu và body chứa HTML.
+|Phương thức|Mục đích điển hình
+|GET|Lấy một biểu diễn của tài nguyên. Tham số tìm kiếm có thể nằm sau dấu ? trong URL.
+|HEAD|Lấy thông tin phản hồi tương tự GET, không nhận phần nội dung của tài nguyên.
+|POST|Gửi dữ liệu để tài nguyên đích xử lý, chẳng hạn nộp một biểu mẫu.
+|PUT|Tạo hoặc thay thế biểu diễn tại địa chỉ tài nguyên mà bên gửi chỉ định.
+## Đọc kết quả
+**200** báo thành công. **301** báo tài nguyên đã chuyển vĩnh viễn, vị trí mới thường nằm trong Location. **400** chỉ lỗi ở yêu cầu, còn **404** cho biết không tìm thấy tài nguyên được yêu cầu. **505** báo phiên bản HTTP không được hỗ trợ. Ở mục cache bạn sẽ gặp **304** cho phép dùng lại bản đã lưu.
+!Nhận được 404 cho thấy đã có phản hồi HTTP. Lỗi tra tên DNS xảy ra trước khi trình duyệt có thể tiếp xúc máy chủ tương ứng theo cách thông thường.
+?Muốn kiểm tra thông tin phản hồi như khi GET mà không tải phần thân tài nguyên, dùng gì?|HEAD|POST|PUT|GET kèm mọi ảnh|HEAD yêu cầu phản hồi không mang body của tài nguyên.
+?Máy chủ báo đường dẫn cũ đã chuyển vĩnh viễn sang URL mới. Mã nào phù hợp nhất?|301|200|400|505|301 Moved Permanently là chuyển hướng vĩnh viễn, thường kèm Location.
+?Nhận HTTP 404 khi mở một tệp cho phép kết luận điều gì?|Có phản hồi HTTP báo không tìm thấy tài nguyên|Chắc chắn kết nối TCP chưa được thiết lập|Chắc chắn DNS không trả được địa chỉ|Máy chủ không hỗ trợ phiên bản HTTP|404 là thông tin ở lớp ứng dụng. Lỗi phiên bản tương ứng 505 trong nhóm mã đã học.
+# Nếu HTTP không nhớ yêu cầu trước, vì sao giỏ hàng vẫn còn khi bạn chuyển trang?
+**Stateless** nghĩa là bản thân giao thức HTTP không bắt buộc máy chủ phải nhớ chuỗi yêu cầu trước đó để diễn giải từng yêu cầu mới. Ứng dụng vẫn có thể quản lý trạng thái. Một cách phổ biến là dùng cookie mang mã nhận diện và lưu thông tin phiên ở máy chủ.
+## Theo dõi một lần thêm sách vào giỏ
+@Mở cửa hàng|Set-Cookie|Trình duyệt lưu|Cookie|Tìm lại giỏ
+^Set-Cookie đi trong phản hồi từ server. Cookie đi trong yêu cầu tiếp theo từ trình duyệt nếu phù hợp phạm vi.
+|Thành phần|Công việc
+|Server|Xử lý lần truy cập đầu và có thể cấp một mã phiên.
+|Phản hồi HTTP|Header Set-Cookie yêu cầu trình duyệt lưu một giá trị cùng các thuộc tính liên quan.
+|Trình duyệt|Lưu giá trị và kiểm tra điều kiện gửi như miền, đường dẫn, thời hạn và kênh bảo mật.
+|Yêu cầu sau|Header Cookie mang giá trị phù hợp. Ứng dụng có thể dùng giá trị này để tìm dữ liệu đã lưu.
+>Đóng kết nối TCP sau khi thêm sách không nhất thiết làm trống giỏ. Trình duyệt có thể mở TCP mới và gửi lại cookie còn hiệu lực. Nếu cookie hết hạn, ứng dụng có thể yêu cầu đăng nhập lại hoặc tạo giỏ mới.
+!Cookie giúp liên hệ những lượt truy cập với nhau. Web cache lưu bản sao nội dung để dùng lại. Hai cơ chế giải quyết hai vấn đề khác nhau. Cookie cũng có thể liên quan tới theo dõi hành vi, nên phạm vi gửi rất quan trọng.
+?Header thường dùng để máy chủ yêu cầu trình duyệt lưu cookie là gì?|Set-Cookie|Cookie|Host|Location|Set-Cookie nằm trong phản hồi. Cookie nằm trong yêu cầu do trình duyệt gửi lại.
+?Vì sao cửa hàng có thể nhớ giỏ sau khi kết nối TCP cũ đã đóng?|Ứng dụng dùng cookie hợp lệ để tìm trạng thái phiên|HTTP luôn buộc duy trì TCP mãi mãi|Router giữ toàn bộ giỏ hàng|Địa chỉ MAC được chuyển nguyên qua Internet|Trạng thái ứng dụng có thể tồn tại lâu hơn kết nối vận chuyển.
+?Phát biểu nào phù hợp với việc HTTP là stateless?|Ứng dụng có thể tự duy trì trạng thái qua nhiều yêu cầu|Máy chủ bị cấm lưu dữ liệu người dùng|Trình duyệt không thể lưu cookie|Mọi yêu cầu đều phải mở TCP mới|Stateless là đặc tính của cách giao thức diễn giải yêu cầu. Việc tái sử dụng TCP là chuyện khác.
+# Tại sao có lúc tải lại trang chỉ mất vài mili giây?
+**Cache** là nơi lưu bản sao của tài nguyên để dùng lại. Cache của trình duyệt nằm ngay trên máy khách. Một proxy cache dùng chung có thể phục vụ nhiều người trong mạng nếu chính sách cho phép. Proxy đóng vai trò server với người dùng và client khi liên hệ máy chủ gốc.
+|Tình huống|Điều xảy ra
+|Hit, bản còn mới|Có thể dùng bản lưu mà không phải lấy lại từ máy chủ gốc.
+|Miss|Phải yêu cầu tài nguyên. Khi được phép, lưu bản nhận về cho lần sau.
+|Bản cần xác nhận lại|Có thể gửi Conditional GET kèm If-Modified-Since. Máy chủ trả 304 nếu bản chưa đổi, hoặc thường trả 200 kèm nội dung mới nếu đã đổi.
+## Tính trung bình theo xác suất
+Gọi h là tỉ lệ hit được phục vụ cục bộ. Mỗi thời gian trong công thức là tổng thời gian của trường hợp tương ứng. Nếu kích thước trung bình của các đối tượng là như nhau và không xét lưu lượng kiểm tra lại, chỉ phần 1 − h phải ra ngoài lấy dữ liệu.
+=D trung bình = h × D_hit + (1 − h) × D_miss.
+>Trong 100 lượt có 40 hit mất 10 ms và 60 miss mất 2.000 ms. Trung bình là 0,4 × 10 + 0,6 × 2.000 = 1.204 ms. Nếu trước đây dữ liệu về qua đường ngoài là 1,5 Mbps thì nay còn 0,9 Mbps theo giả thiết cùng kích thước. Với đường 1,54 Mbps, mức sử dụng khoảng 58,4%.
+!304 tiết kiệm việc gửi lại thân tài nguyên nhưng vẫn có lượt trao đổi với máy chủ. Một hit dùng ngay bản còn mới có thể tránh cả lượt này.
+?Máy chủ nhận Conditional GET, xác định tài nguyên chưa đổi kể từ mốc kiểm tra. Phản hồi phù hợp là gì?|304 không gửi lại nội dung tài nguyên|404 vì có bản lưu|301 chuyển đến cache|200 bắt buộc gửi lại toàn bộ|304 cho phép dùng lại bản đã lưu sau khi xác nhận.
+?Cache hit 75%, hit mất 20 ms, miss mất tổng cộng 420 ms. Độ trễ trung bình là bao nhiêu?|120 ms|110 ms|220 ms|320 ms|0,75 × 20 + 0,25 × 420 = 15 + 105 = 120 ms.
+?Lưu lượng tải nội dung qua đường ngoài ban đầu là 8 Mbps. Cache phục vụ tại chỗ 25% yêu cầu có cùng kích thước, bỏ qua overhead. Lưu lượng còn lại là bao nhiêu?|6 Mbps|2 Mbps|4 Mbps|8 Mbps|75% nội dung còn phải đi qua đường ngoài nên tải giảm còn 0,75 × 8 = 6 Mbps.
+# Một tệp lớn có làm các ảnh nhỏ tải chậm theo không?
+Trong ví dụ HTTP/1.1 dùng một kết nối và gửi nhiều yêu cầu liền nhau, phản hồi phải theo thứ tự yêu cầu. Một đối tượng lớn đứng trước có thể làm các đối tượng nhỏ phía sau phải đợi. Đó là một dạng **head-of-line blocking (HOL)**.
+HTTP/2 chia thông điệp thành các frame nhỏ có mã luồng. Máy chủ có thể xen kẽ frame của nhiều đối tượng trên cùng kết nối TCP. Máy nhận ghép chúng theo luồng. Một ảnh nhỏ có thể hoàn tất khi video lớn vẫn đang truyền.
+|Phiên bản trong mô hình học|Điểm còn có thể gây chờ
+|HTTP/1.1 có pipelining|Phản hồi đi theo thứ tự yêu cầu trên một kết nối.
+|HTTP/2 trên TCP|Nhiều luồng HTTP dùng một luồng byte TCP đúng thứ tự. Khi thiếu một đoạn byte, TCP có thể giữ lại cả dữ liệu của luồng khác ở phía sau.
+|HTTP/3 trên QUIC|Các luồng có thứ tự riêng. Thiếu dữ liệu của luồng A không bắt buộc luồng B độc lập phải chờ A được truyền lại.
+>Giả sử video V có ba phần và ảnh A có một phần. Thứ tự V1, A, V2, V3 cho phép nhận ảnh trước khi nhận xong video. Nếu V1 mất trên TCP chung, ứng dụng có thể chưa đọc được A dù byte của A đã tới. Trên hai luồng QUIC độc lập, A có thể được giao trước.
+QUIC chạy trên UDP, tích hợp bảo mật và cơ chế truyền tin tin cậy. Kết nối mới thường có thể thiết lập trong một RTT theo mô hình của bài. Một số lần nối lại cho phép gửi dữ liệu sớm 0-RTT.
+!0-RTT không làm tín hiệu đến tức thời. Các luồng QUIC vẫn có thể cùng bị ảnh hưởng bởi giới hạn băng thông, tắc nghẽn hoặc dữ liệu phụ thuộc lẫn nhau.
+?Trong HTTP/2, điều gì cho phép gửi một phần ảnh nhỏ xen giữa các phần của video lớn?|Chia thông điệp thành frame gắn với luồng|Bỏ toàn bộ header TCP|Cấp một IP cho từng đối tượng|Bắt buộc tạo một TCP cho từng frame|HTTP/2 xen kẽ frame của nhiều stream trên cùng kết nối.
+?Vì sao HTTP/2 qua một TCP vẫn có thể gặp HOL khi mất gói?|TCP giao một luồng byte đúng thứ tự|HTTP/2 không có mã luồng|Mỗi đối tượng phải dùng DNS mới|TCP chỉ truyền được một gói mỗi RTT|TCP có thể chờ byte còn thiếu rồi mới giao các byte sau, kể cả khi chúng thuộc stream HTTP khác.
+?HTTP/3 dùng cơ chế nào trong bài học?|QUIC chạy trên UDP|TCP thuần trực tiếp|SMTP chạy trên TCP|ICMP trên DNS|QUIC dùng UDP làm nền và tự cung cấp các chức năng như luồng tin cậy và bảo mật.
+# Sau khi bấm Gửi, thư đến hộp thư của bạn mình bằng cách nào?
+Phân biệt ba thành phần. **User agent** là ứng dụng để người dùng soạn và xem thư. **Mail server** quản lý hộp thư nhận và hàng đợi gửi. **SMTP** là giao thức chuyển thư giữa các bên gửi và nhận SMTP.
+@Ứng dụng gửi|Máy chủ gửi|SMTP qua TCP|Máy chủ nhận|Ứng dụng đọc
+^Giữa hai mail server, máy chủ gửi đóng vai trò SMTP client. Người nhận có thể mở hộp thư sau khi thư đã đến.
+Máy chủ gửi dùng DNS, thường tra MX của miền nhận, rồi mở kết nối TCP đến máy chủ thư nhận. Theo mô hình chuyển thư giữa server, cổng đích là 25. Các bên chào nhau, khai báo người gửi và người nhận, truyền nội dung rồi kết thúc hoặc tái sử dụng kết nối. Nếu bên nhận tạm thời chưa sẵn sàng, máy chủ gửi có thể giữ thư trong hàng đợi để thử lại.
+## Phân biệt gửi với đọc
+|Giao thức|Vai trò
+|SMTP|Đẩy thư tới máy chủ nhận. Trong mô hình SMTP cơ bản, các lệnh và phản hồi dùng văn bản, dữ liệu ngoài dạng cơ bản có thể được mã hóa định dạng bằng MIME.
+|IMAP|Truy cập hộp thư trên máy chủ, quản lý thư mục và trạng thái đọc từ nhiều thiết bị.
+|HTTP hoặc HTTPS|Trình duyệt giao tiếp với dịch vụ webmail. Dịch vụ này xử lý việc gửi và truy cập thư ở phía sau.
+>Người gửi dùng webmail, người nhận tắt điện thoại. Máy chủ vẫn có thể nhận thư qua SMTP. Khi mở điện thoại, người nhận dùng ứng dụng IMAP để xem thư đã lưu.
+!Lệnh SMTP như MAIL FROM và RCPT TO thuộc phần điều khiển chuyển phát. Các dòng From, To và Subject là các trường trong chính thông điệp thư.
+?Hai máy chủ thư chuyển thư cho nhau theo mô hình của sách. Cặp nào đúng?|SMTP trên TCP, cổng đích 25|IMAP trên UDP, cổng 53|HTTP trên TCP, cổng 25|DNS trên TCP, cổng 80|SMTP giữa máy chủ thư thường liên hệ cổng TCP 25. IMAP dùng để truy cập hộp thư.
+?Người dùng muốn đồng bộ thư mục và trạng thái đã đọc trên nhiều máy. Giao thức nào phù hợp nhất?|IMAP|SMTP|DHCP|ARP|IMAP quản lý hộp thư trên máy chủ để nhiều thiết bị cùng truy cập.
+?Máy chủ thư đích tạm thời không hoạt động. Trong mô hình chuyển thư của bài, điều gì có thể xảy ra?|Máy chủ gửi xếp thư vào hàng đợi để thử lại|Người nhận phải mở trình duyệt ngay|DNS giữ nội dung thư để phát sau|IMAP cấp lại IP cho máy chủ gửi|Máy chủ gửi có thể lưu thư chờ và thử lại khi kết nối được.
+# Gõ tên miền thì ai tìm địa chỉ IP giúp bạn?
+**DNS (Domain Name System)** là hệ thống phân tán, phân cấp. Các máy chủ khác nhau chịu trách nhiệm cho các vùng tên khác nhau. Điều này phân chia tải và trách nhiệm cập nhật thay vì buộc một máy chủ duy nhất biết tất cả.
+@Máy bạn|Resolver|Root|TLD|Authoritative
+^Đây là thứ tự các vai trò xuất hiện khi chưa có cache. Trong truy vấn lặp, resolver lần lượt hỏi từng cấp và nhận chỉ dẫn quay về.
+## Lần theo ví dụ www.school.edu
+Máy bạn thường yêu cầu bộ phân giải DNS cục bộ (**resolver**) tìm kết quả hoàn chỉnh. Nếu chưa có dữ liệu phù hợp, resolver hỏi root để tìm máy chủ phụ trách .edu, hỏi máy chủ tên miền cấp cao (TLD) để tìm máy chủ có thẩm quyền cho school.edu, rồi hỏi máy chủ authoritative để lấy địa chỉ. Resolver trả kết quả cho bạn và có thể lưu lại.
+|Cách hỏi|Ai tiếp tục tìm?
+|Đệ quy (recursive)|Bên được hỏi nhận trách nhiệm tìm kết quả hoàn chỉnh hoặc trả lỗi. Đây thường là quan hệ giữa máy bạn và resolver.
+|Lặp (iterative)|Bên được hỏi có thể trả chỉ dẫn sang máy chủ khác. Bên hỏi tiếp tục truy vấn. Đây thường là cách resolver hỏi các cấp DNS.
+>Giả sử tra tại resolver mất 2 ms khứ hồi. Ba lượt hỏi tuần tự bên ngoài lần lượt mất 15, 25 và 40 ms. Bỏ qua xử lý, tổng là 82 ms. Nếu resolver có kết quả cuối còn hiệu lực, có thể chỉ cần 2 ms.
+!TTL của bản ghi DNS là thời gian có thể lưu bản ghi trong cache. TTL tại IPv4 dùng để giới hạn hành trình gói. Cùng tên viết tắt nhưng mục đích khác nhau.
+?Resolver tự liên hệ root, nhận chỉ dẫn rồi tự hỏi TLD. Đây là kiểu gì từ góc nhìn các truy vấn đó?|Truy vấn lặp|Truy vấn đệ quy từ root xuống|Chuyển mạch kênh|Gửi thư|Resolver tự thực hiện truy vấn tiếp theo sau khi nhận chỉ dẫn nên đó là iterative.
+?Máy chủ nào có thẩm quyền công bố bản ghi chính thức trong vùng tên được giao?|Authoritative name server|Switch ở mạng nhà|Router mặc định bất kỳ|Bộ đệm của trình duyệt|Máy chủ authoritative cung cấp dữ liệu của vùng nó phụ trách. Resolver có thể chỉ giữ bản sao.
+?Resolver lưu bản ghi với TTL 300 giây. Sau 100 giây nguồn đổi IP, không có cơ chế thông báo hay làm mới sớm. Điều gì có thể xảy ra?|Resolver còn có thể trả IP cũ trong 200 giây|Resolver buộc phải biết ngay IP mới|Mọi router sẽ sửa TTL thành 0|Bản ghi cũ hợp lệ vĩnh viễn|Cache có thể còn giữ kết quả cũ trong phần TTL chưa hết. Đây là nguyên nhân cập nhật có độ trễ.
+# DNS biết nhiều thứ ngoài địa chỉ IP. Đọc một bản ghi thế nào?
+Trong mô hình sách, một **resource record (RR)** có thể mô tả bằng tên, giá trị, loại và TTL. Muốn hiểu giá trị, trước hết phải đọc loại. Cùng một tên miền có thể xuất hiện trong nhiều bản ghi có mục đích khác nhau.
+|Loại|Ý nghĩa và ví dụ minh họa
+|A|Tên máy → địa chỉ IPv4. Ví dụ host.example → 192.0.2.20. Loại AAAA dùng cho địa chỉ IPv6.
+|NS|Vùng tên → tên máy chủ DNS chịu trách nhiệm cho vùng đó.
+|CNAME|Bí danh → tên chính. Cần địa chỉ của tên chính để kết nối bằng IP.
+|MX|Miền nhận thư → tên máy chủ nhận thư kèm mức ưu tiên. Giá trị ưu tiên nhỏ hơn được xét trước.
+## Bốn phần sau header của thông điệp
+Phần **Question** ghi tên và loại cần hỏi. **Answer** mang bản ghi trả lời. **Authority** có thể chỉ dẫn về máy chủ có thẩm quyền. **Additional** có thể kèm thông tin hữu ích như địa chỉ của máy chủ được chỉ dẫn. Header có mã định danh giúp ghép truy vấn với phản hồi cùng các cờ và số lượng mục.
+>Để tra www.example, giả sử câu trả lời cho biết CNAME là web.example, kèm bản ghi A của web.example bằng 192.0.2.8. Trình duyệt có thể dùng IP đó. Nếu chỉ có CNAME thì có thể phải tra tiếp. Để chuyển thư tới user@example, hãy xét bản ghi MX của miền nhận thư.
+!DNS truyền thống thường dùng UDP cổng 53 cho các truy vấn thông thường và cũng hỗ trợ TCP. Không suy luận rằng mọi bản ghi DNS đều mang một địa chỉ IP.
+?Muốn khai báo www là bí danh của một tên máy chính, chọn loại bản ghi nào?|CNAME|A|NS|MX|CNAME ánh xạ một tên sang tên chính. A ánh xạ tên sang IPv4.
+?Máy chủ gửi thư cần biết máy nhận thư của một miền. Nên tra loại bản ghi nào đầu tiên trong mô hình thông thường?|MX|CNAME|NS|AAAA|MX chỉ ra máy trao đổi thư của miền. Sau đó cần địa chỉ của máy này để thiết lập kết nối.
+?Trong phản hồi DNS giới thiệu một máy chủ tên khác, phần nào có thể kèm địa chỉ IP để tiện liên hệ máy đó?|Additional|Question|Mã định danh giao dịch|Cổng nguồn UDP|Additional có thể chứa các bản ghi địa chỉ hữu ích đi kèm thông tin ủy quyền.
+# Vì sao video đang xem có thể tự chuyển từ nét sang mờ dù không đổi trang?
+Video là chuỗi khung hình được nén. Tốc độ mã hóa có thể gần ổn định (CBR) hoặc thay đổi theo độ phức tạp nội dung (VBR). Tốc độ đó cho biết lượng bit cần cho mỗi giây phát. Tốc độ tải từ mạng lại thay đổi theo thời gian. Khi tải chậm hơn mức phát quá lâu, bộ đệm phát (playout buffer) cạn và video dừng để chờ.
+## DASH thích nghi theo từng đoạn
+Máy chủ chuẩn bị nhiều phiên bản chất lượng của từng đoạn video. Tệp mô tả **manifest** cho biết các lựa chọn và nơi lấy. Trình phát ước lượng thông lượng, quan sát lượng video còn trong bộ đệm rồi chọn chất lượng và thời điểm yêu cầu đoạn kế tiếp qua HTTP.
+@Đọc manifest|Ước lượng mạng|Chọn đoạn|Tải vào bộ đệm|Phát video
+>Đoạn phim dài 4 giây, mã hóa 3 Mbps, chứa khoảng 12 Mb. Nếu tải ở 6 Mbps, cần 2 giây. Trong lúc phát liên tục, bộ đệm tăng ròng 2 giây. Nếu mạng chỉ còn 2 Mbps, tải đoạn đó mất 6 giây và lượng dự trữ giảm 2 giây nếu ban đầu đủ để không bị dừng.
+## CDN thay đổi nơi lấy dữ liệu
+**Content Delivery Network** đặt bản sao nội dung ở nhiều nơi. Có thể triển khai sâu trong nhiều mạng truy nhập hoặc tập trung ở ít cụm lớn gần điểm kết nối. Hệ thống có thể hướng người xem tới cụm máy chủ phù hợp theo tải và chất lượng đường đi. Gần địa lý chưa chắc nhanh nhất.
+!DASH chủ yếu giúp quyết định phiên bản và thời điểm tải từng đoạn. CDN giải quyết bài toán phân phối nội dung từ nhiều vị trí.
+?Trong mô hình DASH của bài, ai chọn chất lượng của đoạn sắp tải dựa trên mạng và bộ đệm?|Trình phát phía client|Máy chủ gốc chọn cố định một mức cho cả phiên|DNS của CDN chọn mức cho từng đoạn|Router tại nút thắt chọn phiên bản sau khi đo hàng đợi|Client đọc manifest, ước lượng khả năng tải và chọn phiên bản phù hợp.
+?Một đoạn dài 6 giây ở 4 Mbps được tải qua đường đạt 8 Mbps. Bỏ qua chi phí phụ, tải mất bao lâu?|3 giây|2 giây|6 giây|12 giây|Đoạn chứa 24 Mb. Tải ở 8 Mb/s cần 3 giây.
+?Đặt bản sao video ở nhiều cụm máy chủ gần người xem là chức năng chủ yếu của gì?|CDN|DHCP|ARP|TCP checksum|CDN phân phối bản sao từ nhiều vị trí, làm giảm nhu cầu mọi người cùng tải từ máy chủ gốc.
+# Đọc đoạn chương trình socket mà chưa cần thuộc cú pháp bằng cách nào?
+Hãy tìm ba thông tin. Loại socket nào được tạo, bên nào chờ liên hệ và dữ liệu được trao đổi qua socket nào? Trong ví dụ Python với IPv4, SOCK_DGRAM thường dùng cho UDP và SOCK_STREAM cho TCP.
+|Phía chương trình|Trình tự điển hình
+|UDP server|socket → bind vào cổng đã biết → recvfrom nhận dữ liệu và địa chỉ gửi → sendto trả lời.
+|UDP client|socket → sendto kèm đích → recvfrom nhận trả lời → close. Hệ điều hành có thể tự gán cổng nguồn.
+|TCP server|socket → bind → listen → accept. Dùng socket kết nối do accept trả về để recv và sendall.
+|TCP client|socket → connect đến server → sendall và recv theo giao thức ứng dụng → close.
+## Vì sao TCP server có hai loại socket?
+Socket lắng nghe giống điểm tiếp nhận kết nối mới. Mỗi lần **accept** thành công trả về một socket kết nối riêng. Server có thể giữ socket lắng nghe và xử lý nhiều client bằng những socket kết nối khác nhau. UDP server trong ví dụ chỉ cần một socket để nhận nhiều datagram và biết nơi trả lời qua địa chỉ nguồn.
+>Client TCP gọi send hai lần, mỗi lần gửi thành công 3 byte. Server có thể đọc cả 6 byte trong một lần recv hoặc phải gọi nhiều lần. Ứng dụng phải quy ước độ dài, ký tự phân cách hoặc cách khác để nhận ra hết một thông điệp.
+!Timeout cho biết thao tác chờ chưa hoàn thành đúng hạn. Một mình timeout không cho biết gói nào đã mất hay máy bên kia đã dừng. Phần socket QUIC của sách mở rộng nguyên tắc này với các luồng của QUIC.
+?TCP server đã gọi listen. Lệnh nào trả về socket kết nối để trao đổi với một client?|accept|bind|listen lần nữa|close|accept nhận một kết nối đang chờ và trả về socket mới cùng thông tin phía khách.
+?UDP server dùng một socket nhận từ nhiều máy. Lấy thông tin để gửi phản hồi đúng nơi bằng cách nào trong ví dụ?|Dùng địa chỉ nguồn do recvfrom trả về|Lấy địa chỉ của router lõi|Gọi accept cho từng datagram|Gửi đến DNS gốc|recvfrom cung cấp dữ liệu và địa chỉ phía gửi, có thể dùng địa chỉ đó với sendto.
+?TCP client gửi thành công hai đoạn ứng dụng, mỗi đoạn 3 byte. Điều gì đúng ở phía nhận?|Có thể nhận 6 byte qua một hoặc nhiều lần đọc|Luôn phải đúng hai lần đọc, mỗi lần 3 byte|TCP bắt buộc ghép thành một lần đọc 6 byte|Mỗi lần đọc chỉ nhận được đúng một bit|TCP cung cấp luồng byte. Biên giữa các lần ghi không được bảo toàn như biên datagram.

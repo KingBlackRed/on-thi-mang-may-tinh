@@ -1,0 +1,705 @@
+[
+ {
+  "n": 1,
+  "title": "Tổng quan về mạng máy tính và Internet",
+  "short": "Nhập môn",
+  "quiz": "60",
+  "level": "Đề cương chưa nêu",
+  "group": "extra",
+  "rows": [
+   [
+    "1.1",
+    "2",
+    "3–8",
+    "Internet và giao thức",
+    "Nêu vai trò của thiết bị đầu cuối, liên kết, ISP và giao thức. Biết giao thức quy định định dạng, thứ tự thông điệp và cách xử lý."
+   ],
+   [
+    "1.2",
+    "9",
+    "10–24",
+    "Mạng biên và mạng truy nhập",
+    "Phân biệt client, server, mạng gia đình và doanh nghiệp. Nhận diện DSL, cáp, cáp quang, Ethernet, Wi-Fi và mạng di động."
+   ],
+   [
+    "1.3",
+    "19",
+    "26–32",
+    "Lõi mạng và chuyển mạch gói",
+    "Phân biệt router với switch, chuyển tiếp (forwarding) với định tuyến (routing). Giải thích cơ chế nhận đủ gói rồi mới chuyển (store-and-forward)."
+   ],
+   [
+    "1.3",
+    "23",
+    "33–45",
+    "Chuyển mạch kênh và cấu trúc Internet",
+    "So sánh cấp sẵn tài nguyên với chia sẻ theo nhu cầu. Phân biệt FDM, TDM và vai trò của ISP, IXP."
+   ],
+   [
+    "1.4",
+    "32",
+    "47–55",
+    "Độ trễ và mất gói",
+    "Tách thời gian xử lý, xếp hàng, truyền L/R và lan truyền d/s. Đổi byte sang bit, cộng trễ qua nhiều chặng và giải thích khi nào bộ đệm đầy."
+   ],
+   [
+    "1.4.4",
+    "40",
+    "56–58",
+    "Thông lượng (throughput)",
+    "Tìm liên kết giới hạn tốc độ, xét trường hợp nhiều luồng dùng chung và ước lượng thời gian tải tệp."
+   ],
+   [
+    "1.5",
+    "43",
+    "67–77, 86–88",
+    "Mô hình 5 lớp, OSI và đóng gói",
+    "Ghép giao thức với lớp tương ứng. Theo dõi message → segment → datagram → frame → bit và chiều ngược lại ở máy nhận."
+   ],
+   [
+    "1.6",
+    "49",
+    "60–65",
+    "An toàn mạng nhập môn",
+    "Nhận biết nguy cơ nghe lén, giả mạo và từ chối dịch vụ. Ghép từng nguy cơ với mục tiêu bảo vệ phù hợp."
+   ],
+   [
+    "1.7",
+    "53",
+    "79–83",
+    "Lịch sử Internet",
+    "Nắm thứ tự các mốc chính từ ARPANET, TCP/IP đến Web và Internet hiện đại."
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "title": "Lớp ứng dụng",
+  "short": "Ứng dụng",
+  "quiz": "146",
+  "level": "Trọng tâm",
+  "group": "main",
+  "rows": [
+   [
+    "2.1",
+    "74",
+    "4–11",
+    "Kiến trúc ứng dụng và tiến trình",
+    "So sánh client–server với ngang hàng (P2P). Giải thích vai trò của tiến trình, socket, địa chỉ IP và số cổng."
+   ],
+   [
+    "2.1",
+    "80",
+    "12–16",
+    "Ứng dụng cần dịch vụ gì?",
+    "Xét độ tin cậy, độ trễ, thông lượng và bảo mật. Chọn TCP hoặc UDP theo tình huống và giải thích vai trò của TLS."
+   ],
+   [
+    "2.2.1–2",
+    "87",
+    "18–25",
+    "Kết nối HTTP và thời gian tải",
+    "Phân biệt persistent với non-persistent. Đếm kết nối TCP và số RTT khi tải HTML cùng các đối tượng tuần tự hoặc song song."
+   ],
+   [
+    "2.2.3",
+    "91",
+    "26–31",
+    "Thông điệp HTTP",
+    "Đọc request, response, header và body. Phân biệt GET, HEAD, POST, PUT và các mã 200, 301, 400, 404, 505."
+   ],
+   [
+    "2.2.4",
+    "95",
+    "32–41",
+    "Cookie và trạng thái",
+    "Giải thích tính stateless của HTTP và cách trình duyệt dùng Set-Cookie, Cookie để duy trì phiên ứng dụng."
+   ],
+   [
+    "2.2.5",
+    "97",
+    "42–48",
+    "Bộ nhớ đệm và Conditional GET",
+    "Phân biệt cache trình duyệt và proxy. Hiểu mã 304, tính tỉ lệ yêu cầu đi ra Internet và độ trễ trung bình theo tỉ lệ trúng cache."
+   ],
+   [
+    "2.2.6–7",
+    "99",
+    "49–57",
+    "HTTP/2, HTTP/3 và QUIC",
+    "Giải thích ghép nhiều luồng, hiện tượng chặn đầu hàng (HOL), ảnh hưởng của mất gói trên TCP và các luồng QUIC chạy trên UDP."
+   ],
+   [
+    "2.3",
+    "105",
+    "59–66, 117",
+    "Thư điện tử",
+    "Theo dõi thư đi từ ứng dụng gửi đến hộp thư nhận. Phân biệt SMTP khi chuyển thư, IMAP khi truy cập thư và giao diện webmail."
+   ],
+   [
+    "2.4.1–2",
+    "112",
+    "68–78",
+    "Phân giải tên miền DNS",
+    "Vẽ đường truy vấn qua máy chủ DNS cục bộ, root, TLD và authoritative. Phân biệt truy vấn lặp, đệ quy và bộ nhớ đệm theo TTL."
+   ],
+   [
+    "2.4.3",
+    "119",
+    "79–83",
+    "Bản ghi và thông điệp DNS",
+    "Chọn A, NS, CNAME hoặc MX theo yêu cầu. Đọc các phần câu hỏi, trả lời, thông tin thẩm quyền và thông tin bổ sung."
+   ],
+   [
+    "2.5",
+    "124",
+    "85–98, 118–119",
+    "Video, DASH và CDN",
+    "Giải thích bộ đệm phát video, cách máy khách chọn chất lượng từng đoạn và cách CDN đưa nội dung đến gần người xem."
+   ],
+   [
+    "2.6",
+    "134",
+    "100–109, 113–116",
+    "Lập trình socket",
+    "Đọc thứ tự gọi hàm ở client và server. Phân biệt sendto/recvfrom của UDP với listen, accept, connect của TCP. Nhận diện timeout."
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Lớp vận chuyển",
+  "short": "Vận chuyển",
+  "quiz": "246",
+  "level": "Trọng tâm",
+  "group": "main",
+  "rows": [
+   [
+    "3.1",
+    "159",
+    "4–9",
+    "Dịch vụ vận chuyển",
+    "Phân biệt giao tiếp giữa hai tiến trình với giao tiếp giữa hai máy. So sánh đặc tính của TCP và UDP."
+   ],
+   [
+    "3.2",
+    "163",
+    "11–25",
+    "Ghép và tách kênh",
+    "Xác định socket nhận dữ liệu. So sánh cách UDP dùng cổng đích với bộ bốn IP nguồn, cổng nguồn, IP đích, cổng đích của kết nối TCP."
+   ],
+   [
+    "3.3",
+    "170",
+    "27–38",
+    "UDP và Internet checksum",
+    "Nhớ bốn trường của header UDP. Tính checksum bằng phép cộng bù một, cộng vòng bit nhớ rồi đảo bit."
+   ],
+   [
+    "3.4.1",
+    "177",
+    "40–58",
+    "Truyền tin tin cậy từ rdt1.0 đến rdt2.2",
+    "Đọc sơ đồ trạng thái. Giải thích khi nào cần checksum, ACK, NAK và số thứ tự để xử lý lỗi bit và gói trùng."
+   ],
+   [
+    "3.4.1–2",
+    "177",
+    "59–69",
+    "rdt3.0, stop-and-wait và pipelining",
+    "Xử lý mất gói hoặc mất ACK bằng timer. Tính hiệu suất truyền khi chờ từng ACK và khi có nhiều gói đang trên đường truyền."
+   ],
+   [
+    "3.4.3",
+    "188",
+    "70–72, 148–149",
+    "Go-Back-N (GBN)",
+    "Theo dõi cửa sổ gửi, ACK tích lũy và timer của gói cũ nhất. Liệt kê các gói phải gửi lại khi hết thời gian chờ."
+   ],
+   [
+    "3.4.4",
+    "192",
+    "73–78",
+    "Selective Repeat (SR)",
+    "Theo dõi ACK riêng, bộ đệm phía nhận và timer từng gói. Xác định giới hạn kích thước cửa sổ theo không gian số thứ tự."
+   ],
+   [
+    "3.5.1–2",
+    "196",
+    "80–83",
+    "TCP segment, Seq và ACK",
+    "Đọc các trường và cờ TCP. Tính số thứ tự byte đầu, ACK tiếp theo và kết quả khi các segment đến sai thứ tự."
+   ],
+   [
+    "3.5.3",
+    "203",
+    "84–86",
+    "Ước lượng RTT và timeout",
+    "Tính EstimatedRTT, DevRTT và TimeoutInterval từ các mẫu RTT. Hiểu tác động khi đặt timeout quá ngắn hoặc quá dài."
+   ],
+   [
+    "3.5.4",
+    "206",
+    "87–91, 150",
+    "Truyền lại trong TCP",
+    "Phân biệt timeout, ACK trùng và fast retransmit. Đọc sơ đồ khi mất ACK, mất dữ liệu hoặc hết giờ sớm."
+   ],
+   [
+    "3.5.5",
+    "211",
+    "93–98",
+    "Kiểm soát luồng (flow control)",
+    "Giải thích cách rwnd bảo vệ bộ đệm bên nhận và tính số byte còn được phép gửi."
+   ],
+   [
+    "3.5.6",
+    "213",
+    "99–106, 151–152",
+    "Mở và đóng kết nối TCP",
+    "Sắp xếp SYN → SYN-ACK → ACK. Tính Seq, ACK khi bắt tay và nhận diện vai trò FIN, ACK khi đóng kết nối."
+   ],
+   [
+    "3.6",
+    "219",
+    "108–120",
+    "Nguyên nhân tắc nghẽn",
+    "Phân biệt quá tải mạng và thiếu bộ đệm ở máy nhận. So sánh suy luận tắc nghẽn ở hai đầu với phản hồi trực tiếp từ mạng."
+   ],
+   [
+    "3.7.1",
+    "227",
+    "122–127, 153–154",
+    "Kiểm soát tắc nghẽn TCP cổ điển",
+    "Đọc đồ thị cwnd, ssthresh qua slow start, congestion avoidance và fast recovery. Phân biệt timeout với ba ACK trùng theo phiên bản TCP đề cho. Kết hợp cwnd và rwnd."
+   ],
+   [
+    "3.7.2–4",
+    "234",
+    "128–140",
+    "CUBIC, BBR, ECN và tính công bằng",
+    "Nhận biết tín hiệu mà từng cơ chế sử dụng và cách các kết nối chia sẻ đường truyền bị nghẽn."
+   ],
+   [
+    "3.8",
+    "242",
+    "142–145",
+    "QUIC ở góc nhìn vận chuyển",
+    "Giải thích cách QUIC cung cấp truyền tin tin cậy và nhiều luồng trên UDP. Liên hệ với HTTP/3 ở chương 2."
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "title": "Lớp mạng · Mặt phẳng dữ liệu",
+  "short": "Mặt phẳng dữ liệu",
+  "quiz": "318",
+  "level": "Trọng tâm",
+  "group": "main",
+  "rows": [
+   [
+    "4.1",
+    "264",
+    "4–12",
+    "Chuyển tiếp và định tuyến",
+    "Phân biệt forwarding với routing, data plane với control plane. Giải thích IP cung cấp dịch vụ best-effort và những gì dịch vụ này không bảo đảm."
+   ],
+   [
+    "4.2",
+    "270",
+    "14–16, 23–28",
+    "Kiến trúc router",
+    "Theo dõi gói qua cổng vào, bộ chuyển mạch bên trong (switching fabric) và cổng ra. Nêu vai trò của bộ xử lý định tuyến. So sánh chuyển mạch qua bộ nhớ, bus và mạng liên kết."
+   ],
+   [
+    "4.2.1",
+    "273",
+    "17–22",
+    "Khớp tiền tố dài nhất",
+    "Đổi địa chỉ IP sang nhị phân khi cần. Tra bảng theo longest-prefix matching và chọn đúng cổng ra, kể cả tuyến mặc định /0."
+   ],
+   [
+    "4.2.3–4",
+    "278",
+    "29–33",
+    "Hàng đợi và bộ đệm",
+    "Phân biệt nghẽn tại cổng vào và cổng ra, chặn đầu hàng (HOL), bỏ gói và đánh dấu gói. Nhận biết vai trò của kích thước bộ đệm."
+   ],
+   [
+    "4.2.5",
+    "283",
+    "34–40",
+    "Lập lịch gói tin",
+    "Xác định thứ tự phục vụ theo FIFO, ưu tiên và Round Robin. Tính phần băng thông theo trọng số WFQ. Hiểu khái niệm trung lập mạng."
+   ],
+   [
+    "4.3.1",
+    "288",
+    "42–43, 100–101",
+    "IPv4, MTU và phân mảnh",
+    "Đọc độ dài, TTL, protocol, địa chỉ và checksum của header. Với slide bổ sung, tính số mảnh, độ dài, cờ MF và offset theo đơn vị 8 byte."
+   ],
+   [
+    "4.3.2",
+    "291",
+    "44–50",
+    "Địa chỉ IPv4, subnet và CIDR",
+    "Đổi /n sang subnet mask. Tính địa chỉ mạng, broadcast, dải host và số địa chỉ. Kiểm tra hai IP có cùng subnet và chia khối địa chỉ theo nhu cầu."
+   ],
+   [
+    "4.3.2",
+    "291",
+    "51–57, 102",
+    "DHCP",
+    "Sắp xếp Discover → Offer → Request → ACK. Nhận biết IP cấp cho máy, subnet mask, default gateway, DNS server và thời hạn thuê."
+   ],
+   [
+    "4.3.2",
+    "291",
+    "58–62",
+    "Cấp phát và gộp tuyến",
+    "Xác định tiền tố chung của các khối mạng liên tiếp, đúng biên. Giải thích khi nào một tuyến cụ thể được ưu tiên hơn tuyến gộp."
+   ],
+   [
+    "4.3.3",
+    "300",
+    "64–68",
+    "NAT và bảng ánh xạ",
+    "Phân biệt IP riêng với IP công cộng. Điền sự thay đổi của IP và cổng nguồn khi đi ra, IP và cổng đích khi gói phản hồi quay về."
+   ],
+   [
+    "4.3.4",
+    "303",
+    "69–76",
+    "IPv6 và chuyển đổi từ IPv4",
+    "So sánh địa chỉ 32 và 128 bit, cấu trúc header, Hop Limit và phân mảnh. Giải thích cách đóng gói IPv6 trong IPv4 qua đường hầm."
+   ],
+   [
+    "4.4",
+    "308",
+    "78–90",
+    "Chuyển tiếp tổng quát và OpenFlow",
+    "Đọc bảng luồng theo match, priority, action và counters. Xác định thao tác chuyển tiếp, loại bỏ hoặc sửa trường. Nhận biết middlebox."
+   ],
+   [
+    "4.5",
+    "315",
+    "92–98",
+    "Kiến trúc Internet",
+    "Giải thích vai trò trung tâm của IP trong mô hình đồng hồ cát và nguyên lý đầu cuối (end-to-end argument)."
+   ]
+  ]
+ },
+ {
+  "n": 5,
+  "title": "Lớp mạng · Mặt phẳng điều khiển",
+  "short": "Mặt phẳng điều khiển",
+  "quiz": "379",
+  "level": "Trọng tâm",
+  "group": "main",
+  "rows": [
+   [
+    "5.1",
+    "330",
+    "4–7",
+    "Tổ chức mặt phẳng điều khiển",
+    "So sánh cách mỗi router tự tính bảng chuyển tiếp với cách bộ điều khiển SDN tập trung về mặt logic phân phối quy tắc."
+   ],
+   [
+    "5.2",
+    "332",
+    "9–11",
+    "Mô hình đồ thị định tuyến",
+    "Đọc đỉnh, cạnh và trọng số. Phân biệt chi phí thấp nhất với số chặng ít nhất, thuật toán toàn cục với phân tán."
+   ],
+   [
+    "5.2.1",
+    "334",
+    "13–30",
+    "Link-State và Dijkstra",
+    "Từng bước chọn đỉnh có chi phí tạm thời nhỏ nhất, cập nhật chi phí và nút trước. Từ cây đường đi ngắn nhất, lập bảng chặng kế tiếp (next hop)."
+   ],
+   [
+    "5.2.2",
+    "338",
+    "32–49, 120–121",
+    "Distance Vector và Bellman–Ford",
+    "Cộng chi phí đến từng láng giềng với chi phí láng giềng báo đến đích. Cập nhật bảng theo từng vòng đến khi hội tụ."
+   ],
+   [
+    "5.2.2",
+    "338",
+    "50–52",
+    "Hội tụ và vòng lặp định tuyến",
+    "Giải thích count-to-infinity, vai trò của poisoned reverse và giới hạn của nó. So sánh LS và DV về thông tin đầu vào, bản tin và tốc độ hội tụ."
+   ],
+   [
+    "5.3",
+    "345",
+    "54–60",
+    "Hệ tự trị (AS) và OSPF",
+    "Phân biệt intra-AS với inter-AS. Giải thích quảng bá trạng thái liên kết, chạy Dijkstra và cấu trúc area, backbone trong OSPF."
+   ],
+   [
+    "5.4.1–2",
+    "348",
+    "62–69",
+    "Trao đổi tuyến bằng BGP",
+    "Phân biệt eBGP, iBGP và OSPF. Xác định tiền tố được quảng bá, vai trò của AS-PATH, NEXT-HOP và phiên BGP qua TCP."
+   ],
+   [
+    "5.4.3–6",
+    "351",
+    "70–76",
+    "Chọn tuyến và chính sách BGP",
+    "Xét ưu tiên cục bộ, độ dài AS-PATH và chi phí nội bộ đến lối ra theo mô hình trên slide. Giải thích hot potato, chính sách quảng bá và IP anycast."
+   ],
+   [
+    "5.5",
+    "359",
+    "78–90",
+    "Kiến trúc SDN",
+    "Phân biệt ứng dụng điều khiển, controller và thiết bị chuyển tiếp. Nêu vai trò giao diện northbound, southbound và điều phối lưu lượng."
+   ],
+   [
+    "5.5.2–4",
+    "363",
+    "91–100",
+    "Giao thức OpenFlow",
+    "Theo dõi thông điệp giữa controller và switch khi liên kết thay đổi. Liên hệ việc cài quy tắc với cách tra bảng luồng ở chương 4."
+   ],
+   [
+    "5.6",
+    "369",
+    "102–103",
+    "ICMP, ping và traceroute",
+    "Phân biệt Echo Request/Reply, Time Exceeded và Destination Unreachable. Giải thích cách tăng TTL để nhận biết các chặng."
+   ],
+   [
+    "5.7",
+    "371",
+    "105–116",
+    "Quản trị mạng",
+    "Phân biệt manager, agent và MIB. Nhận biết truy vấn và thông báo SNMP, thao tác cấu hình bằng NETCONF và mô hình dữ liệu YANG."
+   ]
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Lớp liên kết và mạng LAN",
+  "short": "Liên kết và LAN",
+  "quiz": "454",
+  "level": "Cơ bản",
+  "group": "base",
+  "rows": [
+   [
+    "6.1",
+    "390",
+    "4–10",
+    "Frame, liên kết và card mạng",
+    "Phân biệt truyền trên một chặng với truyền đầu cuối. Nêu vai trò của NIC, đóng khung và truy nhập đường truyền."
+   ],
+   [
+    "6.2",
+    "394",
+    "12–16",
+    "Phát hiện và sửa lỗi",
+    "So sánh parity, checksum và CRC. Biết cách lấy phần dư phép chia modulo 2 trong ví dụ CRC ngắn."
+   ],
+   [
+    "6.3",
+    "399",
+    "18–39, 111",
+    "Chia sẻ kênh truyền",
+    "Phân nhóm TDMA, FDMA, ALOHA, CSMA, polling và token passing. Phân biệt Pure với Slotted ALOHA và hiểu cách CSMA/CD xử lý va chạm."
+   ],
+   [
+    "6.4.1",
+    "414",
+    "41–53",
+    "MAC, ARP và gateway",
+    "Xác định địa chỉ IP và MAC nguồn, đích trên từng chặng khi hai máy cùng subnet hoặc khác subnet. Phân biệt ARP request và reply."
+   ],
+   [
+    "6.4.2",
+    "420",
+    "55–60",
+    "Ethernet",
+    "Nhận diện các trường trong frame, địa chỉ broadcast và CRC. Phân biệt Ethernet dùng chung kiểu cũ với liên kết full-duplex qua switch."
+   ],
+   [
+    "6.4.3",
+    "426",
+    "62–73",
+    "Switch tự học",
+    "Cập nhật bảng theo MAC nguồn và cổng vào. Dùng MAC đích để quyết định lọc, chuyển ra một cổng hay phát ra nhiều cổng. So sánh switch với router."
+   ],
+   [
+    "6.4.4",
+    "431",
+    "75–80",
+    "VLAN và trunk",
+    "Nêu cách VLAN tách miền quảng bá, vai trò thẻ 802.1Q và yêu cầu định tuyến khi truyền giữa các VLAN."
+   ],
+   [
+    "6.5–6.6",
+    "434",
+    "81–98",
+    "Liên kết ảo và mạng trung tâm dữ liệu",
+    "Nhận biết MPLS chuyển theo nhãn, VXLAN đóng gói Ethernet qua IP và lợi ích của nhiều đường đi trong trung tâm dữ liệu."
+   ],
+   [
+    "6.7",
+    "447",
+    "100–107",
+    "Tổng hợp quá trình mở một trang web",
+    "Theo ví dụ máy vừa vào mạng, sắp xếp DHCP, ARP, DNS, TCP và HTTP. Giải thích bước nào có thể bỏ qua khi đã có thông tin trong cache."
+   ]
+  ]
+ },
+ {
+  "n": 7,
+  "title": "Mạng không dây và di động",
+  "short": "Không dây và di động",
+  "quiz": "546",
+  "level": "Cơ bản",
+  "group": "base",
+  "rows": [
+   [
+    "7.1",
+    "467",
+    "4–12",
+    "Thành phần mạng không dây",
+    "Phân biệt thiết bị đầu cuối, điểm truy cập (AP), trạm gốc, mạng truy nhập và mạng lõi. Phân biệt kết nối không dây với khả năng di chuyển."
+   ],
+   [
+    "7.2.1",
+    "470",
+    "14–36",
+    "Kênh vô tuyến",
+    "Hiểu nhiễu, SNR, dung lượng kênh Shannon, suy hao, đa đường và nút ẩn. Phân biệt phân tập với ghép kênh không gian trong MIMO."
+   ],
+   [
+    "7.2.2",
+    "481",
+    "38–48",
+    "Mã hóa kênh và điều chế",
+    "Nhận diện ASK, PSK, QPSK và QAM. Giải thích vì sao điều chế thích nghi thay đổi theo chất lượng tín hiệu."
+   ],
+   [
+    "7.3.1",
+    "488",
+    "50–58",
+    "Chia sẻ tài nguyên vô tuyến",
+    "Phân biệt FDM, OFDM và OFDMA. Nêu ý nghĩa sóng mang con và khối tài nguyên thời gian – tần số."
+   ],
+   [
+    "7.3.2",
+    "494",
+    "59–74, 99–101",
+    "Wi-Fi 802.11",
+    "Giải thích CSMA/CA, backoff, ACK, RTS/CTS và nút ẩn. Nhận diện địa chỉ trong frame, beacon, probe và quá trình kết nối với AP."
+   ],
+   [
+    "7.3.3–6",
+    "503",
+    "76–97, 102–119",
+    "Mạng truy nhập vô tuyến 5G",
+    "Nêu vai trò UE, gNodeB và RAN. Nhận biết cách trạm gốc phân bổ tài nguyên, cân bằng thông lượng với công bằng và tiết kiệm năng lượng."
+   ],
+   [
+    "7.4",
+    "520",
+    "121–129",
+    "Mạng lõi 5G",
+    "Phân biệt chức năng chuyển dữ liệu của UPF với chức năng điều khiển của AMF và SMF. Hiểu đăng ký và thiết lập phiên."
+   ],
+   [
+    "7.5",
+    "528",
+    "131–136",
+    "Di động và chuyển giao",
+    "Mô tả điều xảy ra khi thiết bị đổi AP trong Wi-Fi hoặc chuyển sang trạm gốc mới trong 5G (handover)."
+   ],
+   [
+    "7.6",
+    "536",
+    "138–153",
+    "Bluetooth, vệ tinh và IoT",
+    "Nhận diện piconet và nhảy tần. So sánh vệ tinh GEO với LEO về độ trễ và nêu yêu cầu năng lượng của thiết bị IoT."
+   ]
+  ]
+ },
+ {
+  "n": 8,
+  "title": "Bảo mật mạng",
+  "short": "Bảo mật mạng",
+  "quiz": "625",
+  "level": "Cơ bản",
+  "group": "base",
+  "rows": [
+   [
+    "8.1",
+    "558",
+    "4–7",
+    "Mục tiêu bảo mật",
+    "Phân biệt tính bí mật, toàn vẹn, xác thực và sẵn sàng. Xác định mục tiêu nào bị ảnh hưởng trong một tình huống cụ thể."
+   ],
+   [
+    "8.2",
+    "560",
+    "9–29, 54–55",
+    "Mã hóa và khóa phiên",
+    "Phân biệt khóa đối xứng với cặp khóa công khai, bí mật. Nhận diện vai trò AES, RSA, thỏa thuận khóa và khóa phiên."
+   ],
+   [
+    "8.3",
+    "573",
+    "43–52",
+    "Hàm băm, MAC và chữ ký số",
+    "Phân biệt giá trị băm, mã xác thực thông điệp và chữ ký số. Xác định ai ký, ai kiểm tra và vai trò của chứng thư cùng cơ quan chứng thực (CA)."
+   ],
+   [
+    "8.4",
+    "583",
+    "31–41, 49–52",
+    "Xác thực đầu cuối",
+    "Giải thích mục đích của nonce dùng một lần và lý do phải xác minh khóa công khai thuộc về đúng chủ thể."
+   ],
+   [
+    "8.5",
+    "586",
+    "57–60",
+    "Thư điện tử an toàn",
+    "Phân biệt mục đích của mã hóa và ký thư. Xác định khóa của người gửi hoặc người nhận được dùng ở mỗi bước trong mô hình của sách."
+   ],
+   [
+    "8.6",
+    "591",
+    "62–73",
+    "TLS và HTTPS",
+    "Nắm mục đích bắt tay, xác thực máy chủ, thiết lập khóa và bảo vệ dữ liệu. Nhận biết 1-RTT và trường hợp nối lại phiên có 0-RTT trong TLS 1.3."
+   ],
+   [
+    "8.7",
+    "598",
+    "75–86",
+    "IPsec và VPN",
+    "Phân biệt transport mode với tunnel mode, AH với ESP. Nhận diện liên kết bảo mật SA, quản lý khóa IKE và số thứ tự chống phát lại."
+   ],
+   [
+    "8.8",
+    "605",
+    "88–109",
+    "Bảo mật Wi-Fi và 5G",
+    "Phân biệt xác thực Wi-Fi cá nhân với doanh nghiệp. Nhận diện WPA2-PSK, 802.1X, EAP và vai trò của mạng nhà khi xác thực 5G."
+   ],
+   [
+    "8.9",
+    "614",
+    "111–122",
+    "Tường lửa và IDS",
+    "So sánh lọc gói có trạng thái, không trạng thái và cổng ứng dụng. Phân biệt quyết định cho phép lưu lượng với phát hiện dấu hiệu bất thường."
+   ]
+  ]
+ }
+]

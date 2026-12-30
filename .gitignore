@@ -1,0 +1,11 @@
+# Only publish the study website and its editable sources.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/Mang-may-tinh.html
+!/hoc-lieu-mang/
+/hoc-lieu-mang/__pycache__/
+/hoc-lieu-mang/qa*
+/hoc-lieu-mang/*.pyc

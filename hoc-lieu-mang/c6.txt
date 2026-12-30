@@ -1,0 +1,129 @@
+# Khi gửi một gói IP qua ba mạng, ai đưa nó qua từng chặng?
+Hãy hình dung một hành trình có ba chặng xe. Đích cuối không đổi, nhưng mỗi chặng có phương tiện và vé riêng. **Lớp mạng** lo đưa datagram đến máy đích qua nhiều mạng. **Lớp liên kết** đưa datagram qua một liên kết đến nút kế tiếp. Một nút có thể là máy tính hoặc router. Liên kết có thể dùng cáp đồng, cáp quang hoặc sóng vô tuyến.
+@Máy A · Wi-Fi|Router R1|Router R2|Máy B · Ethernet
+^Trên mỗi chặng, giao diện gửi bọc datagram vào frame phù hợp với công nghệ liên kết của chặng đó.
+## Card mạng làm gì?
+**NIC** là bộ giao tiếp mạng. Ở phía gửi, nó phối hợp với trình điều khiển để đóng khung, thêm thông tin kiểm tra lỗi và đưa bit lên đường truyền. Ở phía nhận, nó kiểm tra frame và giao dữ liệu phù hợp lên trên. Trên môi trường dùng chung, quy tắc truy nhập quyết định khi nào được truyền.
+|Dịch vụ|Có phải lúc nào cũng có?
+|Đóng khung|Xác định dữ liệu và thông tin điều khiển của một lần truyền trên liên kết.
+|Phát hiện lỗi|Rất phổ biến. Frame hỏng có thể bị bỏ.
+|Truyền tin cậy từng chặng|Tùy công nghệ. Wi-Fi thường có ACK và truyền lại cho unicast, Ethernet thông thường không làm vậy.
+>R1 nhận một frame, lấy datagram IP ra, xử lý IP rồi đóng vào frame mới ở giao diện ra. Với đường A → R1 → R2 → B và không truyền lại, có ba lần truyền ở lớp liên kết theo mô hình này.
+!Một ACK trên Wi-Fi chỉ xác nhận việc nhận ở chặng đó. Nó không cho biết ứng dụng ở máy đích cuối đã đọc dữ liệu.
+?Đơn vị dữ liệu của lớp liên kết được gọi là gì?|Frame|TCP segment|IP datagram|Thông điệp HTTP|Frame chứa dữ liệu của lớp trên cùng các trường điều khiển của giao thức liên kết.
+?Một gói IP đi qua hai router nối tiếp giữa A và B, mỗi cặp nút kề nhau có một liên kết. Có bao nhiêu lần truyền frame nếu không truyền lại?|3|1|2|4|Ba liên kết lần lượt là A–R1, R1–R2 và R2–B. Mỗi router đóng khung lại khi chuyển tiếp.
+?ACK của AP gửi cho máy tính sau khi nhận frame Wi-Fi unicast cho biết gì?|AP đã nhận thành công frame ở chặng Wi-Fi|TCP tại đích đã nhận đủ byte của toàn bộ luồng|Router cuối đã nhận datagram mà không lỗi|Máy chủ đích đã xác nhận thông điệp ở lớp ứng dụng|ACK này thuộc lớp liên kết, có phạm vi cục bộ giữa hai bên của chặng vô tuyến.
+# Nếu một bit bị đổi trên đường truyền, phía nhận biết bằng cách nào?
+Máy gửi tính thêm một số bit dư từ dữ liệu. Máy nhận kiểm tra quan hệ giữa dữ liệu và phần dư. Nếu không khớp thì có lỗi. Nếu khớp, ta chỉ biết phép kiểm tra chưa phát hiện lỗi. **Phát hiện** giúp quyết định bỏ hoặc yêu cầu gửi lại. **Sửa lỗi** đòi hỏi đủ thông tin để xác định dữ liệu đúng.
+|Kỹ thuật|Cách đọc đề
+|Parity chẵn|Thêm một bit để tổng số bit 1 là chẵn. Phát hiện mọi số lẻ bit bị đảo.
+|Parity hai chiều|Kiểm tra từng hàng và cột. Nếu chỉ một bit dữ liệu sai, giao điểm của hàng và cột sai cho biết vị trí đó.
+|Internet checksum|Cộng bù một các từ 16 bit, đưa số nhớ vòng về rồi lấy bù một của tổng.
+|CRC|Chia modulo 2 bằng XOR. Mẫu sinh G dài r + 1 bit thì phần dư R có r bit, kể cả các số 0 ở đầu.
+## Làm một phép CRC bằng tay
+=R = phần dư khi chia dãy D nối thêm r số 0 cho G theo modulo 2
+>Với D = 1011, G = 1101, ta có r = 3. Bắt đầu từ 1011000. XOR với 1101000 được 0110000. XOR tiếp với 0110100 được 0000100. Giữ ba bit cuối là 100. Dãy gửi là 1011100, chia lại cho 1101 thì dư 000.
+!Các bước XOR không mượn, không nhớ. Phải ghép phần dư vào dữ liệu gốc, không ghép vào dãy đã thêm các số 0.
+?Dãy 10110 dùng parity chẵn. Bit parity là gì?|1|0|Cần hai bit parity|Không thể biết|Có ba bit 1, nên thêm một bit 1 để tổng bằng bốn.
+?Trong CRC cơ bản của bài, G = 10011. Phải nối bao nhiêu số 0 vào D trước khi chia?|4|5|3|2|G dài năm bit nên bậc r bằng bốn. Phần dư cũng viết đủ bốn bit.
+?D = 1011 và G = 1101, biết phần dư của 1011000 là 100. Dãy nào được gửi?|1011100|1011000|1001011|1011000100|Thay ba số 0 tạm thời bằng phần dư, hay nối 100 ngay sau D.
+?Một bit dữ liệu sai được định vị từ một hàng và một cột có parity sai. Đây là kỹ thuật nào?|Parity hai chiều|Parity một chiều|Chia khe thời gian|Địa chỉ broadcast|Hai chiều cung cấp cả chỉ số hàng và chỉ số cột để định vị lỗi đơn.
+# Nhiều máy cùng muốn nói trên một kênh thì chia lượt thế nào?
+Nếu hai tín hiệu chồng lên nhau tại bộ thu, bộ thu có thể không giải mã được frame nào. Giao thức **truy nhập môi trường** đặt quy tắc chia sẻ. Ở đây MAC có nghĩa là Medium Access Control.
+|Cách chia|Hoạt động và đánh đổi
+|TDMA, FDMA|Chia cố định theo khe thời gian hoặc dải tần. Tránh va chạm giữa các phần được cấp nhưng phần của máy im lặng có thể bị bỏ phí.
+|ALOHA|Tự quyết định gửi. Pure gửi bất cứ lúc nào, Slotted chỉ bắt đầu ở đầu khe nên giảm khoảng thời gian dễ bị chồng lấn.
+|CSMA, CSMA/CD|Nghe trước khi gửi. Bản CD còn phát hiện va chạm khi đang truyền, dừng rồi đợi một khoảng ngẫu nhiên trước khi thử lại.
+|Polling, token passing|Trạm điều phối lần lượt mời từng máy hoặc các máy chuyền quyền gửi bằng token. Tốn thời gian điều phối.
+## Tính xác suất thành công của một khe
+Với N máy luôn có dữ liệu, mỗi máy gửi độc lập với xác suất p trong một khe, thành công nghĩa là **đúng một máy gửi**. Một máy chỉ định thành công với xác suất p(1 − p)ᴺ⁻¹. Có N cách chọn máy duy nhất đó.
+=P(đúng một máy gửi) = N × p × (1 − p)ᴺ⁻¹
+>Hai máy với p = 0,5 có bốn kết quả đồng khả năng. Cả hai im, chỉ A gửi, chỉ B gửi hoặc cả hai gửi. Có hai kết quả thành công nên xác suất là 0,5. Với nhiều máy và lựa chọn p tối ưu, hiệu suất giới hạn của Slotted ALOHA là 1/e ≈ 37%, còn Pure ALOHA là 1/(2e) ≈ 18% trong mô hình của bài.
+!Nghe thấy kênh rảnh không loại hết va chạm vì tín hiệu từ máy xa cần thời gian lan truyền. CSMA/CD gắn với Ethernet dùng chung kiểu cũ, khác CSMA/CA của Wi-Fi.
+?Bốn máy luôn có dữ liệu, mỗi máy gửi độc lập với p = 0,25 mỗi khe. Xác suất đúng một máy gửi là bao nhiêu?|0,421875|0,25|0,10546875|0,75|Có bốn cách chọn máy duy nhất. Kết quả là 4 × 0,25 × 0,75³. Giá trị 0,10546875 chỉ dành cho một máy chỉ định.
+?Tại sao hai máy dùng CSMA vẫn có thể va chạm dù đều nghe trước khi truyền?|Tín hiệu của máy kia có thể chưa lan tới|Vì CSMA luôn cấp trùng một địa chỉ IP|Vì CSMA bắt mọi máy gửi đồng thời|Vì thời gian lan truyền luôn bằng 0|Trong lúc tín hiệu đang lan trên đường truyền, hai đầu đều có thể quan sát kênh rảnh.
+?Cách nào yêu cầu nhận quyền gửi từ một bản tin lần lượt chuyển qua các máy?|Token passing|FDMA|Pure ALOHA|CSMA/CD|Token đại diện cho quyền truyền, còn polling dựa vào lời mời từ bộ điều phối.
+?So với Pure ALOHA, thay đổi nào đặc trưng cho Slotted ALOHA?|Chỉ bắt đầu truyền ở ranh giới khe|Mỗi máy có một dải tần riêng|Phải có router cấp phép từng frame|Không còn khả năng va chạm|Đồng bộ thời điểm bắt đầu làm giảm khoảng dễ chồng lấn. Hai máy chọn cùng khe vẫn va chạm.
+# Khi gửi cho máy ở mạng khác, vì sao địa chỉ MAC lại là của gateway?
+Trước khi tìm MAC, máy gửi dùng bảng định tuyến để xác định **chặng kế tiếp**. Nếu B cùng subnet và trực tiếp đến được trên LAN, A cần MAC của B. Nếu tuyến đi qua gateway G, A cần MAC của giao diện G ở LAN của A. IP đích trong gói vẫn chỉ về B trong ví dụ không có NAT hay đường hầm.
+## ARP giải một địa chỉ IPv4 đã biết thành MAC trên LAN
+A tra cache ARP. Khi thiếu ánh xạ cần dùng, A gửi ARP Request đến MAC quảng bá **FF:FF:FF:FF:FF:FF**, hỏi thiết bị nào giữ IP của chặng kế tiếp. Thiết bị phù hợp thường trả ARP Reply dạng unicast về A. A lưu ánh xạ có thời hạn rồi gửi frame dữ liệu.
+|Chặng trong mô hình A → G → B|Địa chỉ trong frame dữ liệu
+|A gửi đến cổng trái của G|MAC nguồn A, MAC đích G trái. IP nguồn A, IP đích B.
+|G gửi qua cổng phải đến B|MAC nguồn G phải, MAC đích B. IP nguồn A, IP đích B.
+>A có 192.168.1.10/24 và gateway 192.168.1.1. Để gửi đến 192.168.1.20, A tra MAC của .20. Để gửi đến 192.168.2.20 qua tuyến mặc định, A tra MAC của 192.168.1.1. Không cần biết MAC ở LAN xa.
+!Gói ARP Request có MAC đích quảng bá. Frame dữ liệu gửi sau khi phân giải thành công lại có MAC đích cụ thể. Đừng lấy địa chỉ của frame này gán cho frame kia.
+?A gửi qua gateway G đến B khác subnet. Không có NAT. Cặp đích nào đúng cho frame dữ liệu đầu tiên?|IP B, MAC giao diện G ở phía A|IP G, MAC B|IP B, MAC B|IP G, MAC quảng bá|IP đưa dữ liệu tới đích cuối B. Ethernet chỉ cần giao cho giao diện G cùng LAN với A.
+?A và B trực tiếp cùng LAN IPv4, A biết IP B nhưng chưa có MAC B. ARP Request thông thường dùng MAC đích nào?|FF:FF:FF:FF:FF:FF|MAC unicast của B|MAC unicast của A|MAC unicast của gateway|A chưa biết MAC cần tìm nên gửi yêu cầu quảng bá trong LAN.
+?Sau khi G định tuyến và gửi thẳng cho B qua cổng phải, MAC nguồn của frame mới là gì?|MAC cổng phải của G|MAC máy A|MAC cổng trái của G|MAC máy B|G là bên gửi trên liên kết ra và sử dụng MAC của chính giao diện đó.
+# Ethernet phân biệt frame được gửi cho ai và mang giao thức gì thế nào?
+Ở Ethernet, bộ thu cần đồng bộ với tín hiệu, đọc địa chỉ, xác định loại dữ liệu bên trong và kiểm tra lỗi. **Ethernet II không gắn thẻ VLAN** là trường hợp cơ sở để tính kích thước.
+|Trường|Độ dài và ý nghĩa
+|Preamble và SFD|7 + 1 byte hỗ trợ đồng bộ và đánh dấu đầu frame, thường không tính vào kích thước MAC frame.
+|MAC đích rồi MAC nguồn|6 + 6 byte. Đích đứng trước nguồn.
+|EtherType|2 byte chỉ giao thức bên trong, ví dụ IPv4 hay ARP.
+|Dữ liệu và padding|46 đến 1.500 byte theo mô hình chuẩn của bài. Dữ liệu ngắn được đệm thêm.
+|FCS|4 byte chứa giá trị CRC để phát hiện lỗi.
+=Kích thước từ MAC đích đến hết FCS = 14 + max(46, số byte dữ liệu) + 4, với dữ liệu ≤ 1.500 byte
+>Datagram dài 40 byte cần thêm 6 byte đệm. Frame dài 14 + 46 + 4 = 64 byte. Datagram 1.500 byte tạo frame 1.518 byte. Nếu câu hỏi cộng cả preamble và SFD thì cộng thêm 8 byte.
+Ethernet thông thường không bắt tay trước khi gửi và không đòi ACK cho từng frame. Trên cáp dùng chung trước đây, CSMA/CD xử lý va chạm. Với liên kết song công toàn phần giữa máy và switch, hai chiều có thể hoạt động đồng thời.
+!MTU 1.500 byte thường nói đến kích thước tối đa của gói lớp mạng đặt vào phần dữ liệu, không phải độ dài toàn frame.
+?Ethernet II không VLAN mang gói IP 1.500 byte. Không tính preamble và SFD, tính cả FCS. Frame dài bao nhiêu?|1.518 byte|1.500 byte|1.514 byte|1.526 byte|Cộng 14 byte header và 4 byte FCS. Kết quả 1.526 đã tính cả phần đồng bộ.
+?Trường nào cho biết dữ liệu trong Ethernet II là IPv4 hay ARP?|EtherType|FCS|Preamble|MAC nguồn|EtherType nhận diện giao thức được đóng bên trong. FCS kiểm tra lỗi.
+?Vì sao liên kết Ethernet full-duplex trực tiếp với switch thường không dùng CSMA/CD?|Hai chiều hoạt động độc lập nên không tranh cùng môi trường như bus cũ|Mọi frame Ethernet đều được TCP xác nhận|Switch chỉ cho truyền một chiều|FCS ngăn mọi va chạm|Full-duplex điểm–điểm loại tình huống tranh kênh kiểu Ethernet dùng chung. CRC chỉ phát hiện lỗi.
+# Một switch chưa biết gì làm sao chuyển đúng frame sau vài lượt gửi?
+Switch lớp 2 tự học từ lưu lượng đi qua. Mỗi mục trong bảng gắn MAC với cổng có thể đi đến MAC ấy trong một VLAN. Mục không được làm mới sẽ hết hạn. Hãy làm hai bước theo thứ tự mỗi khi đọc một dòng đề bài.
+=Học từ MAC nguồn và cổng vào → tra MAC đích để quyết định chuyển
+|Trạng thái MAC đích unicast|Switch làm gì trong VLAN đó?
+|Chưa biết|Flood ra các cổng chuyển tiếp hợp lệ khác cổng vào.
+|Đã biết, cổng đích khác cổng vào|Chỉ gửi qua cổng đã học.
+|Đã biết, cổng đích trùng cổng vào|Lọc, không chuyển ngược ra cổng đó.
+>Switch có A ở cổng 1, B ở cổng 2, C ở cổng 3, bảng trống. A gửi B làm switch học A → 1 rồi phát ra 2 và 3. B trả lời A làm switch học B → 2 và chỉ gửi ra 1. C gửi B làm switch học C → 3 rồi chỉ gửi ra 2.
+## So sánh với router
+Switch có thể học vị trí máy từ nguồn của các frame. Router IP chọn đường ra bằng bảng định tuyến, thường tra tiền tố IP đích dài nhất. Switch lớp 2 chuyển frame quảng bá trong VLAN, còn router thông thường không chuyển quảng bá Ethernet sang LAN khác.
+!Nhìn thấy địa chỉ B ở trường đích chưa cho switch biết B ở cổng nào. Nếu B chưa gửi gì, bảng vẫn có thể thiếu B dù nhiều người đã gửi đến B.
+?Bảng switch trống. Frame A → B đến từ cổng 4. Mục nào vừa được học?|A → 4|B → 4|A → B|B → mọi cổng|Cổng vào cho biết hướng đi đến nguồn A. Việc flood không tạo ánh xạ cho B.
+?Switch biết X ở cổng 3. Frame từ Y vào cổng 3 gửi cho X, cả hai ở cùng đoạn LAN phía sau cổng này. Switch làm gì?|Học Y ở 3 và không chuyển tiếp frame|Gửi ra mọi cổng khác|Chuyển ngược lại qua cổng 3|Xóa mục X vì bị trùng cổng|Cả nguồn và đích cùng phía nên không cần chuyển. Nhiều MAC có thể cùng được học ở một cổng.
+?Bảng trống, A ở cổng 1 gửi B ở cổng 2 rồi B trả lời ngay. Cả ba cổng cùng VLAN. Frame trả lời đi ra đâu?|Chỉ cổng 1|Cổng 1 và 3|Chỉ cổng 2|Chỉ cổng 3|Frame đầu đã dạy switch vị trí của A, nên khi B trả lời switch biết đúng cổng đích.
+# Hai phòng học dùng cùng switch có nhất thiết nhận quảng bá của nhau?
+**VLAN** chia một hạ tầng switch thành nhiều LAN logic. Máy cùng VLAN có thể nằm trên các switch vật lý khác nhau. Máy khác VLAN dù cắm hai cổng cạnh nhau cũng thuộc các miền quảng bá khác nhau.
+|Thành phần|Vai trò trong mô hình của bài
+|Cổng access|Nối máy đầu cuối với một VLAN, thường chuyển frame không gắn thẻ về phía máy.
+|Cổng trunk|Mang lưu lượng của nhiều VLAN được phép trên cùng liên kết, thường dùng thẻ để phân biệt VLAN.
+|Thẻ 802.1Q|Thêm 4 byte sau MAC nguồn. Trường VLAN ID dài 12 bit. FCS được tính lại khi frame thay đổi.
+|Router hoặc switch lớp 3|Định tuyến giữa các VLAN có subnet riêng khi chính sách cho phép.
+@Máy A · VLAN 10|Switch 1|Trunk · VLAN 10 và 20|Switch 2|Máy B · VLAN 10
+^Frame đi qua trunk mang thông tin VLAN để switch đầu xa chuyển đến đúng nhóm cổng.
+>A thuộc VLAN 10 phát ARP Request. Nếu trunk cho phép VLAN 10, B ở VLAN 10 phía switch kia nhận được. C cắm cùng switch với A nhưng thuộc VLAN 20 không nhận quảng bá này. Để trao đổi IP giữa hai subnet của A và C cần chức năng định tuyến.
+!Trunk mang nhiều VLAN nhưng không tự nối thông chúng ở lớp mạng. Số bit của VLAN ID cũng không bằng số byte của toàn thẻ.
+?A và B trong VLAN 10, C trong VLAN 20. Các liên kết đều hoạt động và trunk cho phép cả hai VLAN. Ai trong B và C nhận quảng bá Ethernet từ A?|Chỉ B|Chỉ C|Cả B và C|Không máy nào|Quảng bá ở lớp 2 bị giới hạn trong VLAN 10, kể cả khi phải đi qua trunk.
+?Thẻ 802.1Q thông thường làm frame dài thêm bao nhiêu và VLAN ID có mấy bit?|4 byte và 12 bit|12 byte và 4 bit|2 byte và 16 bit|4 byte và 32 bit|VLAN ID chỉ chiếm 12 trong 32 bit của cả thẻ.
+?Muốn hai subnet thuộc hai VLAN trao đổi IP theo chính sách, cần chức năng nào?|Định tuyến lớp 3|Chỉ cần bật flood trên switch lớp 2|Chỉ cần thêm thẻ 802.1Q|Đổi mọi cổng thành trunk|Thẻ giúp nhận diện VLAN. Thiết bị lớp 3 mới chuyển gói từ subnet này sang subnet khác.
+# Làm sao tạo một liên kết có vẻ trực tiếp qua cả một mạng vật lý?
+Một lớp có thể cung cấp cho lớp trên hình ảnh một liên kết logic dù dữ liệu thực tế qua nhiều thiết bị. Hãy phân biệt **cách chọn đường theo nhãn** với **cách chở một frame bên trong gói khác**.
+|Cơ chế|Điều cần theo dõi
+|MPLS|Nút vào gắn nhãn. Nút trung gian tra nhãn đến để chọn cổng và nhãn đi. Nhãn có thể được đổi hoặc bỏ khi tiến về đầu ra.
+|VXLAN|Điểm cuối đường hầm VTEP bọc frame Ethernet bên trong VXLAN, UDP và IP bên ngoài. Mạng IP vận chuyển đến VTEP còn lại, nơi frame được lấy ra.
+|Mạng trung tâm dữ liệu|Switch đầu tủ rack kết nối máy chủ. Nhiều liên kết lên các switch tầng trên tạo nhiều đường đi song song.
+## Vì sao cần nhiều đường?
+Trong trung tâm dữ liệu, nhiều máy chủ trao đổi dữ liệu với nhau cùng lúc. Nhiều đường giúp phân phối các luồng, tăng tổng khả năng phục vụ và có đường thay thế khi một liên kết hỏng. Bộ cân bằng tải có thể chọn máy chủ xử lý yêu cầu dịch vụ.
+>Gói đến nút MPLS với nhãn 12. Nếu bảng chỉ định đổi 12 thành 7 và ra cổng 3, nút thay nhãn rồi gửi qua cổng 3. Trong ví dụ VXLAN, router ở giữa lại dựa vào IP ngoài để đến đầu hầm kia, không cần học từng MAC của máy ảo bên trong.
+!Một luồng đơn không mặc nhiên đạt tổng tốc độ của mọi đường song song. Việc có nhiều đường và việc phân luồng lên các đường đó là hai vấn đề khác nhau.
+?Trong ví dụ MPLS, bảng nhãn ghi 12 → nhãn 7, cổng 3. Gói đến mang nhãn 12 đi tiếp thế nào?|Ra cổng 3 với nhãn 7|Ra cổng 7 với nhãn 3|Ra cổng 12 với nhãn 7|Ra mọi cổng với nhãn 12|Bảng quy định riêng nhãn đầu ra và cổng đầu ra. Nhãn không phải số cổng.
+?Trong đường hầm VXLAN qua mạng IP, router trung gian thường dùng gì để chuyển gói về VTEP xa?|IP đích của lớp bọc ngoài|IP đích bên trong của máy ảo nhận|MAC đích của frame Ethernet bên trong|VNI thay cho địa chỉ IP của đầu hầm|Gói ngoài đưa dữ liệu qua hạ tầng IP. Frame bên trong được lấy ra ở điểm cuối đường hầm.
+?Nhiều đường song song trong mạng trung tâm dữ liệu trực tiếp hỗ trợ điều gì?|Phân tải các luồng và dự phòng đường đi|Bỏ toàn bộ bảng chuyển tiếp|Bảo đảm mọi lưu lượng đều hết trễ|Thay thế mọi thiết bị đầu cuối|Nhiều đường cho phép chia lưu lượng và có đường thay thế. Nút thắt và độ trễ vẫn có thể tồn tại.
+# Từ lúc cắm cáp đến lúc đọc được trang web, những lớp nào đã làm việc?
+Xét một máy vừa vào LAN Ethernet, chưa có cấu hình IPv4, chưa có cache ARP hay DNS. Máy lấy cấu hình bằng DHCP, dùng DNS thông thường với máy phân giải ở ngoài LAN, rồi truy cập một trang HTTP qua TCP mới. Ta theo dõi các bước chính ở máy khách, bỏ qua quá trình tra cứu bên trong DNS.
+@DHCP · lấy cấu hình|ARP · tìm MAC gateway|DNS · tìm IP web|TCP · bắt tay|HTTP · lấy trang
+^Thứ tự này phụ thuộc giả thiết. Nếu dùng HTTPS trên TCP còn có bước TLS trước khi trao đổi HTTP được bảo vệ.
+|Bước|Máy được gì?
+|DHCP|Qua Discover, Offer, Request và ACK, máy có thể nhận IP, subnet mask, gateway và địa chỉ DNS resolver.
+|ARP|Vì resolver ở ngoài LAN, máy cần MAC của gateway để chuyển truy vấn ra ngoài.
+|DNS|Resolver trả địa chỉ IP tương ứng với tên máy chủ web trong ví dụ.
+|TCP|SYN, SYN-ACK và ACK thiết lập kết nối đến máy chủ. ACK cuối có thể kèm dữ liệu.
+|HTTP|Trình duyệt gửi yêu cầu như GET, nhận phản hồi rồi xử lý nội dung.
+>Nếu máy đã có cấu hình, MAC gateway còn trong bảng ARP và bản ghi DNS còn hạn, cả ba bước đầu có thể được bỏ qua cho lần truy cập này. Nếu có sẵn kết nối phù hợp còn dùng được, cũng có thể không cần bắt tay TCP mới.
+!Nếu resolver cùng LAN, máy cần MAC của resolver để gửi câu hỏi DNS. Nếu web ở ngoài LAN, sau đó có thể cần một lần ARP khác cho gateway. Không có một chuỗi cố định cho mọi lần mở web.
+?Máy chưa có cấu hình hay cache, resolver ngoài LAN, dùng HTTP qua kết nối TCP mới. Thứ tự chính nào phù hợp ví dụ?|DHCP → ARP gateway → DNS → TCP → HTTP|ARP máy web ở xa → HTTP → DHCP → TCP|TCP → DHCP → HTTP → DNS|DNS → HTTP → ARP → DHCP|Máy cần cấu hình, cần gửi được truy vấn ra khỏi LAN, rồi mới có IP máy web để mở TCP.
+?Máy đã có IP và MAC gateway, kết quả DNS còn hạn, chưa có kết nối. Bước nào vẫn cần để dùng HTTP/1.1 qua TCP mới?|Bắt tay TCP|Xin một IP khác bằng DHCP|Tra DNS công cộng bắt buộc|ARP trực tiếp máy chủ ở LAN xa|Cache DNS chỉ cung cấp địa chỉ. Nó không tạo kết nối vận chuyển.
+?Resolver nằm trực tiếp trong LAN và chưa có mục ARP tương ứng. Máy cần MAC nào để gửi truy vấn DNS cho resolver đó?|MAC của resolver|MAC của default gateway dù resolver ở cùng LAN|MAC của máy chủ web được hỏi trong truy vấn|MAC quảng bá dùng cho mọi truy vấn DNS unicast|Khi đích trực tiếp cùng LAN, chặng kế tiếp chính là đích. Máy tìm MAC resolver qua ARP.

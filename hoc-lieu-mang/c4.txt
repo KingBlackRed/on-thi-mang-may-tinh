@@ -1,0 +1,176 @@
+# Router đang đưa gói ra một cổng. Ai quyết định cổng đó và ai xây dựng bảng dùng để quyết định?
+Lớp mạng nhận segment từ lớp vận chuyển, đóng nó trong datagram và đưa qua các mạng đến máy đích. Hãy phân biệt hai mức công việc khác nhau về phạm vi và thời gian.
+|Mặt phẳng|Công việc
+|Data plane • dữ liệu|Xử lý từng gói tại một thiết bị. Đọc trường cần thiết, tra bảng, chọn cổng ra và đưa gói đến cổng đó. Thường cần phần cứng tốc độ cao.
+|Control plane • điều khiển|Tính đường, học các mạng có thể đến và xây dựng quy tắc chuyển tiếp. Logic có thể chạy phân tán trên router hoặc được điều phối trong SDN.
+>Đường A–B hỏng. Thuật toán định tuyến tìm đường mới qua C và cập nhật bảng. Đó là công việc điều khiển. Gói tiếp theo tới A được tra bảng và chuyển ra cổng nối C. Đó là công việc dữ liệu.
+## IP hứa cung cấp dịch vụ nào?
+**Best-effort** nghĩa là cố gắng chuyển datagram theo thông tin đang có. IP cơ bản không cam kết giao thành công, giữ thứ tự, băng thông tối thiểu hay trễ tối đa. Các datagram cùng ứng dụng có thể gặp tình trạng khác nhau. Các lớp khác có thể bổ sung khả năng phục hồi, chẳng hạn TCP ở hai đầu.
+!Hãy đọc động từ trong đề. Tính toán hay cập nhật tuyến liên quan đến control plane. Áp dụng bảng cho gói vừa đến liên quan đến data plane.
+?Một router áp dụng bảng đã có cho từng datagram mới đến. Hoạt động thuộc đâu?|Data plane|Control plane|Ứng dụng tính đường trong controller|Tiến trình trao đổi thông tin định tuyến giữa các router|Đó là forwarding, quyết định cục bộ theo từng gói.
+?Đường liên kết hỏng khiến thuật toán tính lại đường đi. Thao tác tính lại thuộc đâu?|Control plane|Cổng vật lý phát bit|Hàng đợi FIFO|Application của máy nhận|Tính đường và cập nhật thông tin chuyển tiếp là công việc điều khiển.
+?Phát biểu nào đúng về dịch vụ best-effort cơ bản của IP?|Không cam kết mức trễ tối đa hay giao đủ gói|Gói luôn đến theo thứ tự gửi|Dành riêng băng thông cho mọi luồng|Mọi gói mất đều được IP truyền lại|IP cố gắng chuyển gói, nhưng các cam kết nêu trong những lựa chọn khác không được cung cấp mặc định.
+# Bên trong router, một datagram đi qua những khối nào?
+**Cổng vào (input port)** nhận tín hiệu vật lý, xử lý khung liên kết và tra bảng để xác định đầu ra. Trong thiết kế phân tán, mỗi cổng có thể có bản sao bảng chuyển tiếp để nhiều cổng tra song song. Gói chờ nếu chưa thể đi vào bộ chuyển mạch.
+@Cổng vào|Tra bảng|Switching fabric|Hàng đợi ra|Cổng ra
+^Routing processor duy trì thông tin điều khiển. Đường đi thông thường của từng gói có thể qua phần cứng chuyên dụng mà không phải chờ CPU tính tuyến mới.
+**Switching fabric** kết nối cổng vào với cổng ra bên trong router. Cổng ra lưu tạm khi cần, chọn gói, đóng khung của liên kết kế tiếp và phát bit. Bộ xử lý định tuyến (routing processor) chạy chức năng điều khiển và quản trị.
+|Cách chuyển bên trong|Giới hạn đáng chú ý
+|Qua bộ nhớ|Ghi gói vào bộ nhớ rồi đọc ra. Trong mô hình đơn giản, mỗi gói dùng hai lượt chuyển qua đường bộ nhớ.
+|Qua bus chung|Các cổng tranh quyền dùng cùng bus. Dung lượng bus giới hạn tổng tốc độ chuyển.
+|Qua mạng liên kết, ví dụ crossbar|Có thể chuyển đồng thời giữa nhiều cặp vào và ra khác nhau. Vẫn có tranh chấp khi cùng cần một cổng ra.
+>Bốn cổng vào cùng chạy 1 Gbps và đều gửi tới bốn đầu ra riêng. Để không bị giới hạn bởi tổng tốc độ bên trong, fabric cần xử lý ít nhất 4 Gbps trong mô hình lý tưởng. Nếu tất cả cùng hướng tới một cổng ra 1 Gbps, tăng tốc fabric vẫn không xóa được nút thắt ở cổng đó.
+!Cổng của router trong sơ đồ phần cứng là điểm nối đường truyền. Port TCP hoặc UDP là trường số ở lớp vận chuyển để phân biệt dịch vụ hoặc socket.
+?Khối nào đưa datagram từ cổng vào đã tra bảng sang cổng ra tương ứng bên trong router?|Switching fabric|DNS cache|Routing protocol|TCP receive buffer|Switching fabric là liên kết nội bộ giữa các cổng.
+?Sáu cổng vào đều có thể nhận 2 Gbps tới sáu đầu ra khác nhau. Cần tốc độ chuyển tổng tối thiểu bao nhiêu để đáp ứng đồng thời trong điều kiện lý tưởng?|12 Gbps|2 Gbps|6 Gbps|24 Mbps|Tổng tải đồng thời là 6 × 2 Gbps. Không tính thêm chi phí nội bộ trong câu hỏi này.
+?Ưu điểm của đặt bản sao bảng chuyển tiếp tại cổng vào là gì?|Nhiều cổng tra bảng song song|Mỗi gói phải đến CPU trung tâm để tìm cổng ra|Mỗi cổng tự tính lại toàn bộ đường đi từ đầu|Không còn cần bộ chuyển mạch giữa cổng vào và cổng ra|Tra cứu phân tán giảm nhu cầu một bộ xử lý chung phải tra từng gói.
+# Một địa chỉ đích khớp nhiều dòng trong bảng. Router chọn dòng nào?
+Ký hiệu **/n** yêu cầu n bit đầu của địa chỉ đích trùng tiền tố. Trong chuyển tiếp IP theo đích, tìm tất cả dòng thực sự khớp rồi chọn dòng có n lớn nhất. Quy tắc này gọi là **longest prefix matching (LPM)**. Dòng /0 khớp mọi địa chỉ và chỉ thắng khi không có dòng cụ thể hơn.
+|Tiền tố|Cổng ra trong ví dụ
+|0.0.0.0/0|0 • tuyến mặc định
+|10.0.0.0/8|1 • mọi IP bắt đầu bằng 10
+|10.2.0.0/16|2 • mọi IP bắt đầu bằng 10.2
+|10.2.4.128/25|3 • từ 10.2.4.128 đến 10.2.4.255
+>Đích 10.2.4.170 khớp cả bốn dòng. Ba octet đầu là 10.2.4 và 170 có bit đầu bằng 1 nên /25 khớp. Chọn cổng 3. Đổi đích sang 10.2.4.70, bit này là 0 nên /25 không khớp, chọn /16 qua cổng 2. Đích 10.9.4.170 dùng /8, còn 192.0.2.5 dùng /0.
+## Cách làm với tiền tố lẻ
+Chia n cho 8. Phần nguyên cho biết số octet phải giống hẳn. Phần dư cho biết cần so thêm bao nhiêu bit cao của octet tiếp theo. Ví dụ /20 so hai octet trọn vẹn và bốn bit đầu của octet thứ ba. Phần cứng TCAM có thể dùng mẫu bit 0, 1 và ký hiệu bất kỳ để hỗ trợ tra cứu nhanh.
+!Phải kiểm tra khớp trước rồi mới so độ dài. Nếu không có tuyến khớp và không có tuyến mặc định, router không thể chuyển tiếp theo bảng đó.
+?Bảng có 10.0.0.0/8 qua A, 10.2.0.0/16 qua B, 10.2.4.128/25 qua C và /0 qua D. Đích 10.2.4.127 đi đâu?|B|A|C|D|127 nằm dưới 128 nên không thuộc /25 đã cho. Tiền tố khớp dài nhất là /16.
+?Tiền tố 172.16.32.0/20 bao gồm địa chỉ nào?|172.16.47.250|172.16.48.1|172.16.31.255|172.17.32.1|/20 có kích thước khối 16 ở octet thứ ba. Khối bắt đầu 32 kết thúc 47.
+?Nếu chỉ có 192.168.0.0/16 qua A và 0.0.0.0/0 qua B, gói tới 203.0.113.5 được xử lý ra sao?|Dùng cổng B|Dùng cổng A vì /16 dài hơn|Phát ra cả hai cổng|Luôn bị loại|/16 không khớp. Tuyến mặc định /0 khớp mọi địa chỉ.
+# Cổng ra đang rảnh mà một gói vẫn kẹt ở cổng vào. Vì sao?
+**Hàng đợi đầu vào** xuất hiện khi fabric không tiếp nhận kịp, hoặc nhiều đầu vào cùng tranh một đầu ra. Nếu mỗi đầu vào dùng một FIFO duy nhất, gói ở đầu hàng có thể chặn các gói phía sau, dù các gói sau muốn đến cổng đang rảnh. Đây là hiện tượng **head-of-line blocking**.
+>Hàng ở cổng 1 có gói đỏ cần ra X và gói xanh cần ra Y, theo thứ tự đó. X vừa được cổng 2 sử dụng nên gói đỏ phải chờ. Dù Y đang rảnh, gói xanh không thể vượt gói đỏ trong FIFO này. Tách hàng theo cổng đích có thể giảm hiện tượng đó.
+**Hàng đợi đầu ra** xuất hiện khi fabric đưa dữ liệu tới nhanh hơn liên kết ra có thể phát. Bộ đệm hấp thụ các đợt tăng ngắn. Khi đã đầy, chính sách tail drop loại gói mới đến. Cơ chế khác có thể loại theo ưu tiên hoặc đánh dấu ECN khi thấy dấu hiệu tắc nghẽn.
+|Đại lượng|Ước lượng khi tải và tốc độ gần như cố định
+|Dữ liệu tích thêm|Tốc độ vào trừ tốc độ ra, nhân thời gian khi tải vào lớn hơn.
+|Thời gian chờ của gói mới|Số bit đang đợi phía trước chia tốc độ ra, cộng phần còn lại của gói đang phát nếu có.
+|Quy tắc ước lượng bộ đệm trong slide|C × RTT cho đường tốc độ C. Đây chỉ là quy tắc kinh nghiệm, không phải đáp số tối ưu cho mọi mạng.
+!Bộ đệm lớn có thể giảm mất gói trong các đợt ngắn nhưng tăng thời gian chờ. Nó không nâng tốc độ đường truyền ra.
+?Gói đầu một FIFO đầu vào đợi cổng X và ngăn gói sau sang Y đang rảnh. Tên hiện tượng là gì?|HOL blocking|Longest prefix matching|Phân mảnh|Chia kênh tần số|Gói ở đầu hàng cản trở gói phía sau không cùng cần một đầu ra.
+?Ba cổng cùng đưa tổng 15 Mbps qua fabric nhanh tới một đường ra 10 Mbps trong 0,4 giây. Hàng ra ban đầu rỗng và đủ chỗ. Tồn đọng thêm bao nhiêu?|2 Mb|5 Mb|6 Mb|10 Mb|Dư 5 Mbps trong 0,4 giây tạo thêm 2 Mb.
+?Khi hàng đợi đã đầy, tail drop thông thường loại gói nào?|Gói mới vừa tới|Gói đầu hàng đang chờ lâu nhất|Gói có IP nguồn nhỏ nhất|Gói có TTL lớn nhất|Tail drop từ chối gói đến khi không còn vị trí ở cuối hàng.
+# Nếu cùng có một gói thoại, một gói video và một gói tải tệp, router phát gói nào trước?
+**Scheduling** chọn gói tiếp theo khi đường ra sẵn sàng. Khác với việc chọn tuyến, lúc này đã biết cả ba gói cùng cần một cổng ra. Để giải bài theo thời điểm, đánh dấu thời gian mỗi gói đến, lúc đường ra rảnh và thời gian phát từng gói L/R.
+|Chính sách|Quy tắc chọn
+|FIFO hay FCFS|Đến trước được phục vụ trước trong cùng hàng.
+|Ưu tiên nghiêm ngặt|Chọn hàng ưu tiên cao nhất đang có gói. Các gói cùng mức thường dùng FIFO. Hàng thấp có thể chờ rất lâu.
+|Round Robin (RR)|Duyệt vòng các hàng, phục vụ lần lượt và bỏ qua hàng rỗng. Chia lượt theo gói chưa chắc chia đều theo byte.
+|Weighted Fair Queuing (WFQ)|Mô phỏng chia tốc độ theo trọng số. Các hàng luôn có dữ liệu nhận phần dịch vụ dài hạn tương ứng với trọng số.
+>Hai hàng A có A1, A2 và B có B1, B2, tất cả đều sẵn sàng. Ưu tiên nghiêm ngặt A cho thứ tự A1, A2, B1, B2. RR bắt đầu ở A, mỗi lượt một gói, cho A1, B1, A2, B2. Với WFQ lý tưởng trên 12 Mbps, trọng số A và B lần lượt 1 và 3, tốc độ chia là 3 và 9 Mbps.
+=Khi các hàng luôn bận, phần tốc độ lý tưởng của hàng i = R × wᵢ / tổng trọng số các hàng hoạt động.
+Khả năng phân loại và ưu tiên lưu lượng liên quan đến thảo luận về tính trung lập mạng trong slide. Về kỹ thuật, cách lập lịch có thể làm hai nhóm lưu lượng trên cùng liên kết chịu độ trễ khác nhau.
+!Nếu đề cho lập lịch không ngắt giữa chừng, gói ưu tiên cao đến khi một gói khác đang phát vẫn phải chờ gói đó phát xong.
+?Hai hàng đều sẵn sàng. A có A1, A2 và B có B1, B2. Round Robin mỗi lượt một gói bắt đầu ở B. Thứ tự nào đúng?|B1, A1, B2, A2|B1, B2, A1, A2|A1, B1, A2, B2|A1, A2, B1, B2|Mỗi hàng có một lượt rồi đến hàng kia, xuất phát tại B.
+?Ba hàng luôn bận có trọng số 1, 2 và 3 trên đường 24 Mbps. Theo chia sẻ WFQ lý tưởng, hàng trọng số 2 nhận bao nhiêu?|8 Mbps|4 Mbps|12 Mbps|16 Mbps|Tổng trọng số bằng 6. Hàng này nhận 2/6 × 24 = 8 Mbps.
+?Gói ưu tiên thấp đang phát từ 0 tới 4 ms. Gói ưu tiên cao đến lúc 1 ms, không có gói ưu tiên cao nào khác. Với ưu tiên không ngắt, gói ưu tiên cao bắt đầu lúc nào?|4 ms|1 ms|3 ms|5 ms|Quyết định tiếp theo diễn ra khi đường rảnh ở 4 ms. Thời gian chờ của gói cao là 3 ms.
+# Một datagram IPv4 dài hơn mức đường truyền cho phép sẽ được xử lý thế nào?
+Header IPv4 tối thiểu 20 byte. **Total Length** đếm cả header lẫn dữ liệu. IHL cho độ dài header theo đơn vị từ 32 bit. Protocol cho biết giao thức bên trên như TCP (6) hoặc UDP (17). TTL giảm qua router để hạn chế vòng lặp. Header checksum bảo vệ phần header, cần cập nhật khi TTL thay đổi.
+## Tách phần dữ liệu trước khi chia mảnh
+MTU trong bài IP là số byte tối đa của datagram IP mà liên kết chở được trong một frame. Nếu datagram quá lớn và được phép phân mảnh (DF = 0), router IPv4 có thể chia thành nhiều mảnh. Mỗi mảnh có header riêng, cùng Identification cho datagram gốc, cờ MF báo còn mảnh sau và offset chỉ vị trí dữ liệu so với đầu dữ liệu gốc. Máy đích ghép lại.
+=Dữ liệu tối đa của một mảnh chưa phải cuối = 8 × ⌊(MTU − độ dài header) / 8⌋. Offset = số byte dữ liệu gốc đứng trước mảnh / 8.
+>Ví dụ slide bổ sung cho datagram dài tổng cộng 4.000 byte, header 20 byte không có tùy chọn, MTU 1.500. Dữ liệu gốc có 3.980 byte. Mỗi mảnh chưa cuối chở tối đa 1.480 byte, mảnh cuối còn 1.020 byte.
+|Mảnh|Dữ liệu • tổng độ dài • offset • MF
+|1|1.480 B • 1.500 B • 0 • 1
+|2|1.480 B • 1.500 B • 185 • 1
+|3|1.020 B • 1.040 B • 370 • 0
+!Offset dùng dữ liệu và đơn vị 8 byte, không cộng các header. Nếu DF = 1 và không vừa MTU, router không được chia mảnh. Gói bị loại và thông thường có thông báo ICMP phù hợp.
+?IPv4 có IHL = 6, Total Length = 1.024 byte. Dữ liệu IP dài bao nhiêu?|1.000 byte|1.004 byte|1.018 byte|1.024 byte|IHL bằng 6 từ 32 bit tức 24 byte. Dữ liệu bằng 1.024 − 24 = 1.000 byte.
+?Mảnh đầu IPv4 mang 1.480 byte dữ liệu. Mảnh kế tiếp bắt đầu ngay sau đó có offset nào?|185|1.480|187|1.500|Đơn vị offset là 8 byte dữ liệu. 1.480 / 8 = 185.
+?IPv4 tổng 4.000 byte với header 20 byte, MTU 1.500, cho phép chia mảnh tối đa. Mảnh cuối có tổng độ dài và cờ MF nào?|1.040 byte, MF = 0|1.020 byte, MF = 0|1.040 byte, MF = 1|1.000 byte, MF = 1|Sau hai phần 1.480 byte còn 1.020 byte dữ liệu. Thêm 20 byte header và kết thúc chuỗi nên MF bằng 0.
+?Ở IPv4, máy nào thường ghép lại các mảnh của datagram để đưa lên lớp vận chuyển?|Máy đích cuối của datagram|Mọi switch trong LAN|Router ngay sau nơi chia mảnh|Máy chủ DHCP|Các mảnh có thể đi theo đường khác nhau. Việc ghép diễn ra ở đích của datagram.
+# Nhìn 192.168.1.130/26, làm sao tìm cả dải địa chỉ mà không cần học thuộc bảng?
+IPv4 có 32 bit chia thành bốn octet. Địa chỉ gắn với một **giao diện mạng**. Router có nhiều giao diện thường có nhiều địa chỉ. Trong mô hình LAN, các giao diện cùng subnet có thể chuyển dữ liệu trực tiếp ở lớp liên kết mà không cần qua router khác.
+Ký hiệu **CIDR /n** nghĩa là n bit đầu thuộc tiền tố mạng, 32 − n bit còn lại cho phần host. Subnet mask có n bit 1 liên tục rồi các bit 0. Lấy IP AND mask cho địa chỉ mạng. Đặt toàn bộ bit host thành 1 để tìm địa chỉ broadcast trong subnet IPv4 thông thường.
+## Làm mẫu từng bước
+|Bước|Kết quả cho 192.168.1.130/26
+|1. Đếm bit|26 bit mạng, 6 bit host, mỗi khối có 2⁶ = 64 địa chỉ.
+|2. Tìm mask|Ba octet 255 và 11000000₂ = 192. Mask là 255.255.255.192.
+|3. Khoanh khối|Các khối bắt đầu tại 0, 64, 128, 192. Số 130 ở trong khối 128–191.
+|4. Loại hai biên|Mạng 192.168.1.128, broadcast 192.168.1.191. Host từ .129 đến .190, có 62 địa chỉ.
+=Đối với subnet IPv4 thông thường từ /1 đến /30, tổng số địa chỉ = 2^(32 − n). Số địa chỉ host thường dùng = tổng − 2. /31 cho liên kết điểm tới điểm và /32 cho địa chỉ đơn là trường hợp riêng.
+>Chia một /24 thành 4 mạng bằng nhau cần mượn 2 bit vì 2² = 4. Mỗi mạng mới là /26. Nếu cần ít nhất 50 host, 5 bit host chỉ cho 30 địa chỉ dùng được, 6 bit cho 62 nên /26 là khối nhỏ nhất đủ dùng.
+!Hai IP có cùng ba octet đầu vẫn có thể khác subnet khi tiền tố dài hơn /24. Với /20, phải xét cả octet thứ ba, không chỉ octet cuối.
+?Địa chỉ mạng của 192.168.1.190/26 là gì?|192.168.1.128|192.168.1.0|192.168.1.192|192.168.1.191|/26 có bước 64. Số 190 thuộc khối 128–191, đầu khối là 128.
+?Subnet 10.1.4.64/27 thông thường có địa chỉ broadcast nào?|10.1.4.95|10.1.4.94|10.1.4.96|10.1.4.127|/27 có 32 địa chỉ. Từ 64 đến 95, số 94 là host cuối.
+?Một LAN cần ít nhất 100 địa chỉ host dùng được. Tiền tố nào cho khối nhỏ nhất đủ dùng theo quy tắc trừ hai địa chỉ?|/25|/26|/24|/27|/25 có 126 host. /26 chỉ có 62, còn /24 đủ nhưng rộng hơn cần thiết.
+?Chia đều 172.16.0.0/20 thành 8 subnet. Tiền tố mới và tổng số địa chỉ mỗi subnet là gì?|/23 và 512|/24 và 256|/17 và 32.768|/22 và 1.024|Mượn 3 bit tạo 8 subnet. /23 còn 9 bit host nên mỗi subnet có 512 địa chỉ.
+# Laptop mới kết nối lấy địa chỉ IP bằng cách nào khi chưa hề có IP dùng được?
+**Dynamic Host Configuration Protocol (DHCP)** cho phép máy nhận cấu hình có thời hạn. Trong ví dụ IPv4 cấp mới, client chưa biết máy chủ nào sẽ cấp địa chỉ nên có thể phát quảng bá trong mạng cục bộ. DHCP dùng UDP, phía server cổng 67 và phía client cổng 68.
+@Discover|Offer|Request|ACK
+^Ghi nhớ DORA cho quy trình cấp địa chỉ mới. Các tình huống gia hạn hoặc dùng lại địa chỉ có thể có trình tự ngắn hơn.
+|Thông điệp|Bên gửi và mục đích
+|Discover|Client tìm máy chủ. Ví dụ ban đầu dùng IP nguồn 0.0.0.0 và IP đích 255.255.255.255.
+|Offer|Máy chủ đề xuất địa chỉ và điều kiện thuê. Có thể có nhiều lời đề nghị.
+|Request|Client yêu cầu dùng cấu hình đã chọn, trong mô hình cấp mới thông báo lựa chọn tới các server.
+|ACK|Server xác nhận việc cấp và gửi các tham số cấu hình liên quan.
+>Nếu máy nhận 192.168.1.40/24, gateway 192.168.1.1 và DNS 192.168.1.53, nó dùng mask để biết đích có cùng mạng, dùng gateway đi tới mạng khác và dùng DNS để tra tên. Sau thời hạn thuê, máy cần có quyền sử dụng hợp lệ trước khi tiếp tục dùng địa chỉ.
+!DHCP cung cấp cấu hình. DNS tra tên sang địa chỉ. ARP giúp tìm MAC của một địa chỉ IPv4 cùng liên kết. Khi DHCP server nằm ở mạng khác, một tác nhân chuyển tiếp DHCP có thể hỗ trợ chuyển yêu cầu.
+?Trong quy trình cấp mới DORA, sau khi client chọn một Offer, thông điệp nào đi tiếp từ client?|DHCP Request|DHCP ACK|DHCP Discover|DNS Answer|Client yêu cầu địa chỉ đã chọn bằng Request. Server xác nhận bằng ACK.
+?Bản tin DHCP Discover ban đầu trong ví dụ IPv4 thường dùng cổng UDP nguồn và đích nào?|68 → 67|67 → 68|53 → 53|80 → 443|Client dùng cổng 68 và gửi tới cổng dịch vụ DHCP 67 của server.
+?Máy nhận cấu hình gồm IP, subnet mask, DNS và default gateway. Thông tin nào chỉ router đầu tiên để đi tới mạng ngoài khi không có tuyến cụ thể hơn?|Default gateway|DNS server|Lease time|Subnet mask|Gateway là địa chỉ router chặng đầu. Mask giúp xác định phạm vi cùng subnet.
+# Nếu một nhà mạng quản lý hàng trăm subnet, có cần quảng bá từng subnet cho mọi nơi không?
+**Gộp tuyến (route aggregation)** tận dụng phần đầu chung của các địa chỉ được cấp theo khối. Một ISP có thể thông báo một tiền tố bao trùm nhiều mạng khách hàng. Các router bên ngoài chỉ cần biết cách tới ISP, còn router bên trong tiếp tục dùng các tuyến chi tiết.
+## Gộp chính xác theo ba điều kiện
+Muốn gộp các khối cùng kích thước thành một tiền tố duy nhất mà không bao thêm địa chỉ, số khối phải là lũy thừa của 2, các khối phải liên tiếp và địa chỉ đầu phải đúng biên của khối mới. Khi gộp 2ᵏ khối /n, tiền tố mới là /(n − k) nếu thỏa điều kiện.
+|Các khối cũ|Gộp chính xác được không?
+|192.168.4.0/24 và 192.168.5.0/24|Có. /23 bắt đầu ở octet thứ ba chẵn, nên được 192.168.4.0/23.
+|192.168.5.0/24 và 192.168.6.0/24|Không thành đúng một /23. Chúng nằm ở hai biên /23 khác nhau.
+|10.0.8.0/24 đến 10.0.11.0/24|Có. Bốn khối bắt đầu ở bội của 4 nên dùng 10.0.8.0/22.
+>Một doanh nghiệp dùng 10.0.9.0/24 chuyển sang tuyến B, còn tuyến gộp 10.0.8.0/22 đi A. Với gói tới 10.0.9.7, /24 thắng /22 nhờ LPM. Gói tới 10.0.10.7 vẫn đi A. Đây là ví dụ nội bộ dùng địa chỉ riêng để dễ tính.
+!Đếm khối thôi chưa đủ. Cần kiểm tra những bit nào thật sự chung và khối mới có bao trùm thêm địa chỉ ngoài yêu cầu không.
+?Bốn mạng /24 từ 192.168.8.0 đến 192.168.11.0 gộp chính xác thành gì?|192.168.8.0/22|192.168.8.0/23|192.168.8.0/24|192.168.0.0/20|Bốn khối liên tiếp, bắt đầu đúng biên 8. Bỏ hai bit từ /24 được /22.
+?Cặp mạng /24 nào gộp vừa đúng một /23?|10.0.6.0 và 10.0.7.0|10.0.7.0 và 10.0.8.0|10.0.6.0 và 10.0.8.0|10.0.9.0 và 10.0.10.0|Khối /23 gồm hai /24 liên tiếp bắt đầu ở octet thứ ba chẵn.
+?Lợi ích chính của quảng bá một tuyến gộp đúng phạm vi thay cho nhiều tuyến thành phần là gì?|Giảm số mục cần duy trì ở các router phía ngoài|Rút IPv4 xuống 16 bit|Tăng MTU vật lý|Loại bỏ nhu cầu định tuyến nội bộ|Router ngoài có thể dùng một tiền tố bao quát, còn bên trong vẫn phải đưa gói đến mạng cụ thể.
+# Hai laptop trong nhà cùng dùng một IPv4 công cộng. Khi phản hồi đến, router biết chuyển về máy nào?
+Trong mô hình NAT chia sẻ địa chỉ của slide, thiết bị biên lưu ánh xạ giữa **IP và cổng nội bộ** với **IP và cổng phía ngoài** cho giao thức tương ứng. Biến thể dùng cả cổng còn gọi là NAPT hoặc PAT. Nhờ vậy, hai máy có thể cùng dùng một cổng nguồn nội bộ mà vẫn được phân biệt ở bên ngoài.
+|Bên trong LAN|Phía ngoài của NAT, ví dụ TCP
+|10.0.0.2 cổng 4100|203.0.113.9 cổng 5001
+|10.0.0.3 cổng 4100|203.0.113.9 cổng 5002
+>Máy 10.0.0.2 gọi máy chủ 198.51.100.20 cổng 443. Khi ra ngoài, NAT đổi nguồn thành 203.0.113.9 cổng 5001, giữ đích máy chủ. Phản hồi về cổng 5001, NAT tra bảng và khôi phục đích thành 10.0.0.2 cổng 4100. Các địa chỉ phía ngoài trong ví dụ thuộc dải dành cho tài liệu.
+## Nhớ ba dải IPv4 riêng
+10.0.0.0/8 gồm mọi địa chỉ bắt đầu bằng 10. Dải 172.16.0.0/12 kéo dài từ 172.16.0.0 tới 172.31.255.255. Dải cuối là 192.168.0.0/16. Các mạng riêng khác nhau có thể tái sử dụng các địa chỉ này.
+NAT phải giữ trạng thái và sửa các trường liên quan, bao gồm checksum bị ảnh hưởng. Yêu cầu từ ngoài vào khi chưa có ánh xạ phù hợp có thể không biết chuyển cho máy nào. Điều này làm một số ứng dụng ngang hàng khó triển khai hơn.
+!NAT có chức năng dịch địa chỉ. Không nên coi chức năng đó tự nó đã thay thế chính sách tường lửa hay mã hóa.
+?Gói TCP từ máy trong LAN đi ra qua NAPT chia sẻ một IP. Trong ví dụ dịch nguồn, trường nào thường bị viết lại để phân biệt các phiên?|IP nguồn và cổng nguồn|IP đích và cổng đích của máy chủ Internet|Chỉ MAC đích ở chặng đi ra|Chỉ IP đích, mọi cổng vận chuyển đều được giữ nguyên|NAT thay nguồn nội bộ bằng cặp địa chỉ và cổng phía ngoài, đồng thời lưu ánh xạ.
+?Bảng TCP NAT ánh xạ cổng ngoài 5002 của 203.0.113.9 tới 10.0.0.3 cổng 4100. Phản hồi tới 203.0.113.9 cổng 5002 được gửi tiếp cho ai?|10.0.0.3 cổng 4100|10.0.0.3 cổng 5002|203.0.113.9 cổng 4100|10.0.0.2 cổng 5002|Chiều về dùng ánh xạ để phục hồi cả IP và cổng đích nội bộ.
+?Địa chỉ nào thuộc một trong ba dải IPv4 riêng đã học?|172.31.8.9|172.32.8.9|172.15.8.9|192.169.1.1|Khối 172.16.0.0/12 có octet thứ hai từ 16 tới 31.
+# IPv6 thay đổi gì ngoài việc tăng độ dài địa chỉ?
+IPv4 có 32 bit địa chỉ, IPv6 có 128 bit. IPv6 dùng header cơ sở độ dài cố định. Các thông tin bổ sung có thể chuyển sang chuỗi header mở rộng, giúp phần cơ sở có cấu trúc đều hơn. Địa chỉ IPv6 thường được viết thành các nhóm hệ 16, có thể lược các số 0 ở đầu nhóm và dùng một lần dấu hai chấm kép cho dãy nhóm 0 liên tiếp.
+|IPv4|IPv6
+|Địa chỉ 32 bit, header tối thiểu 20 byte|Địa chỉ 128 bit, header cơ sở 40 byte
+|Total Length tính cả header|Payload Length thường đếm phần sau header cơ sở, gồm cả header mở rộng nếu có
+|TTL và Protocol|Hop Limit và Next Header. Có thêm Flow Label để nhận diện luồng.
+|Có header checksum, router có thể phân mảnh nếu được phép|Không có checksum trong header cơ sở. Router IPv6 không phân mảnh, nguồn có thể dùng Fragment Header.
+## Cùng tồn tại với IPv4
+Thiết bị dual stack có thể xử lý cả IPv4 và IPv6. Trong **tunneling**, hai đầu đường hầm hiểu cả hai giao thức. Đầu vào bọc datagram IPv6 nguyên vẹn trong gói IPv4. Các router chỉ biết IPv4 ở giữa dùng header ngoài. Đầu ra tháo header ngoài và tiếp tục xử lý IPv6.
+>Một datagram IPv6 có 1.200 byte sau header cơ sở. Tổng IPv6 là 1.240 byte. Nếu đường hầm chỉ thêm một header IPv4 20 byte thì tổng truyền qua đoạn IPv4 là 1.260 byte. Khi ra đường hầm, phần ngoài được gỡ bỏ.
+!Đóng thêm header để đi qua một đoạn mạng khác với dịch địa chỉ. Thiếu checksum ở header IPv6 cũng không có nghĩa mọi lớp đều bỏ kiểm tra lỗi.
+?Header cơ sở IPv6 dài bao nhiêu khi không đếm các header mở rộng?|40 byte|20 byte|128 byte|8 byte|Hai địa chỉ đã chiếm 32 byte, các trường cơ sở khác chiếm 8 byte.
+?Một router IPv6 gặp gói quá lớn so với MTU chặng tiếp theo. Nguyên tắc nào đúng?|Router không tự chia mảnh IPv6, nguồn có thể điều chỉnh theo thông báo Packet Too Big|Router luôn chia thành các mảnh như IPv4|Switch phải chuyển IPv6 thành TCP|Router xóa địa chỉ nguồn để tiết kiệm chỗ|Trong IPv6, phân mảnh thuộc phía nguồn. Router có thể trả thông báo ICMPv6 Packet Too Big.
+?Khi gói IPv6 đi trong đường hầm IPv4, router chỉ hỗ trợ IPv4 ở giữa tra đích nào?|Địa chỉ IPv4 trong header ngoài|Địa chỉ MAC cuối cùng của máy IPv6|Cổng TCP của tiến trình cuối|Flow Label của header trong|Router trung gian xử lý gói IPv4 bên ngoài hướng tới điểm cuối đường hầm.
+# Làm sao một thiết bị vừa chuyển gói vừa có thể lọc hoặc sửa trường dữ liệu điều khiển?
+Chuyển tiếp theo đích ở IPv4 chỉ hỏi địa chỉ đích thuộc tiền tố nào. **Generalized forwarding** mở rộng điều kiện so khớp. Thiết bị có thể xét cổng vào vật lý, MAC, IP nguồn và đích, giao thức, cổng TCP hay UDP. Các gói thỏa cùng điều kiện được xếp vào một luồng theo quy tắc đang xét.
+## Đọc một bảng match và action
+Trong ví dụ một bảng OpenFlow, trước tiên loại các dòng không khớp. Nếu nhiều dòng khớp, xét **priority** cao nhất. Ký hiệu * cho phép mọi giá trị. **Action** có thể chuyển ra cổng, sửa một trường, đưa tới controller hoặc loại bỏ. Counters ghi nhận số gói và byte để theo dõi.
+|Ưu tiên và điều kiện|Hành động
+|100 • từ cổng vào 1, TCP đích 443|Ra cổng 3
+|50 • từ cổng vào 1, IP đích 10.0.0.0/8|Ra cổng 2
+|0 • mọi gói còn lại|Loại bỏ trong ví dụ này
+>Gói đi vào cổng 1, tới 10.1.1.5 bằng TCP cổng 443. Nó khớp cả hai dòng đầu, dòng 100 thắng nên ra cổng 3. Đổi TCP sang UDP vẫn giữ cổng đích 443 thì chỉ dòng 50 trong hai dòng đầu còn khớp, gói ra cổng 2.
+**Middlebox** bổ sung chức năng trên đường đi như dịch địa chỉ, lọc gói hoặc cân bằng tải. Cách nhìn match và action giúp mô tả nhiều hành vi bằng cùng một kiểu bảng.
+!Priority của một bảng OpenFlow tổng quát và độ dài tiền tố trong bảng IP truyền thống là hai tiêu chí khác nhau. Hành động khi không khớp phải căn cứ vào cấu hình đề cho.
+?Cùng một bảng OpenFlow có hai dòng khớp, priority 10 đưa ra A, priority 50 đưa ra B. Không có dòng khớp khác. Chọn gì?|B|A|Luôn cả hai cổng|Đợi DNS quyết định|Quy tắc khớp có priority cao hơn được chọn trong bảng này.
+?Trong một mục flow table, trường nào có thể cho biết đã có bao nhiêu gói khớp?|Counters|Match fields|Priority|Actions|Bộ đếm lưu thống kê, còn trường match dùng để kiểm tra điều kiện.
+?Ví dụ nào thể hiện chuyển tiếp tổng quát vượt ngoài việc chỉ so tiền tố IP đích?|Xét thêm cổng vào và cổng TCP đích để chọn hành động|Chỉ tra tiền tố /24 đích|Chỉ dùng tuyến IP mặc định|Chỉ chọn giữa hai tiền tố IP đích|Các trường ở nhiều lớp và thông tin cổng vào có thể cùng tạo thành điều kiện match.
+# Tại sao thay Ethernet bằng Wi-Fi vẫn có thể dùng nguyên ứng dụng web?
+Mô hình **đồng hồ cát IP** mô tả nhiều ứng dụng và giao thức vận chuyển ở phía trên, nhiều công nghệ liên kết ở phía dưới, còn IP tạo giao diện liên mạng chung ở giữa. Mỗi công nghệ bên dưới có thể chuyên chở datagram theo cách riêng. Điều này làm giảm số tổ hợp mà nhà phát triển ứng dụng phải xử lý.
+@HTTP, DNS, thư|TCP hoặc UDP|IP|Wi-Fi, Ethernet, cáp quang
+^Nhiều lựa chọn ở hai phía cùng dựa trên một lớp liên mạng chung. Công nghệ cụ thể của từng chặng có thể thay đổi.
+## Nguyên lý đầu cuối
+Một số yêu cầu chỉ các đầu cuối mới kiểm tra được đầy đủ. Chẳng hạn, nhận đủ frame trên từng liên kết chưa chứng minh tệp đã được ghi đúng trên máy nhận. Ứng dụng có thể phải kiểm tra toàn tệp sau khi tải. Cơ chế cục bộ vẫn hữu ích để sửa nhanh lỗi ở chặng dễ lỗi.
+>Một liên kết Wi-Fi có thể truyền lại frame ngay khi thiếu xác nhận cục bộ. Nếu dữ liệu gặp vấn đề trên một chặng khác, việc Wi-Fi đã giao thành công không giải quyết thay cơ chế tin cậy đầu cuối. Hai mức có thể hoạt động cùng nhau.
+!Nguyên lý đầu cuối không cấm router hay switch xử lý gói. Nó giúp lựa chọn vị trí đặt chức năng và nhận ra giới hạn của bảo đảm cục bộ. NAT, tường lửa và các middlebox là những ví dụ mạng thực tế có thêm logic bên trong.
+?Phần hẹp của mô hình đồng hồ cát Internet trong chương tượng trưng cho gì?|IP làm lớp liên mạng chung|TCP là lớp bắt buộc giữa mọi ứng dụng và Internet|Ethernet là định dạng liên kết bắt buộc trên mọi chặng|HTTP là giao thức chung mà mọi ứng dụng phải sử dụng|Nhiều ứng dụng và công nghệ liên kết có thể cùng dựa vào IP.
+?Mỗi liên kết đều xác nhận frame thành công. Ai vẫn cần kiểm tra tệp cuối cùng đã được ghi đúng nếu đó là yêu cầu ứng dụng?|Các đầu cuối của ứng dụng|Chỉ router đầu tiên|Chỉ switch cuối|Máy cấp DHCP|Kiểm tra cục bộ không bao quát lỗi có thể xảy ra ngoài liên kết, chẳng hạn khi ghi ở máy đích.
+?Vì sao vẫn dùng truyền lại cục bộ trên Wi-Fi khi đã có cơ chế tin cậy đầu cuối?|Có thể phục hồi nhanh lỗi ngay tại chặng vô tuyến|Để bỏ luôn IP trên Internet|Để bắt buộc mọi ứng dụng dùng UDP|Để thay thế hoàn toàn xác nhận đầu cuối|Phục hồi cục bộ giúp hiệu suất nhưng phạm vi đảm bảo chỉ ở chặng đó.

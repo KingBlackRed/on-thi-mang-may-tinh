@@ -1,0 +1,126 @@
+# Điện thoại đặt yên trên bàn có đang dùng mạng di động không?
+Có thể có. **Không dây** nói đến môi trường truyền giữa hai thiết bị. **Tính di động** nói đến việc thiết bị thay đổi vị trí hoặc điểm gắn vào mạng và cách mạng duy trì liên lạc. Điện thoại đứng yên vẫn có thể sử dụng sóng của mạng 5G. Máy in Wi-Fi cũng không cần di chuyển.
+@Thiết bị đầu cuối|Liên kết vô tuyến|AP hoặc trạm gốc|Mạng phía sau|Internet
+^Đường vô tuyến thường chỉ chiếm một phần hành trình. Những đoạn còn lại có thể chạy trên cáp quang.
+|Thành phần|Nhiệm vụ
+|Wireless host|Máy chạy ứng dụng, như laptop, điện thoại hoặc cảm biến.
+|AP Wi-Fi|Cầu nối giữa các máy trong vùng Wi-Fi và hệ thống phân phối, thường là LAN có dây.
+|Trạm gốc 5G|gNodeB phục vụ thiết bị trong vùng phủ, điều phối tài nguyên vô tuyến và kết nối về mạng lõi.
+|Mạng truy nhập và mạng lõi|Phần truy nhập kết nối thiết bị với hạ tầng. Lõi hỗ trợ các chức năng như quản lý phiên và chuyển dữ liệu đến mạng ngoài.
+Trong mạng **hạ tầng**, thiết bị liên lạc qua AP hoặc trạm gốc. Trong mô hình **ad hoc**, thiết bị có thể giao tiếp trực tiếp và có thể chuyển tiếp giúp nhau mà không cần một AP cố định.
+>Máy in đặt cố định kết nối bằng Wi-Fi là thiết bị không dây nhưng không di chuyển. Người đang gọi khi xe chạy qua nhiều vùng phủ vừa dùng vô tuyến vừa cần quản lý di động.
+!Hộp Wi-Fi gia đình có thể kiêm AP, switch, router và DHCP server. Khi đọc đề, hãy xác định chức năng đang được nói tới thay vì suy từ hình dạng của hộp.
+?Thiết bị nào minh họa rõ nhất cho kết nối không dây mà không cần di chuyển?|Máy in cố định dùng Wi-Fi|Máy bàn cố định dùng Ethernet|Điện thoại chuyển giữa hai trạm gốc khi xe chạy|Laptop chuyển liên tục giữa các AP ở hai tầng|Wi-Fi sử dụng sóng vô tuyến dù máy in đứng yên. Không dây và di động là hai thuộc tính khác nhau.
+?Trong Wi-Fi hạ tầng, thành phần nào thường nối máy không dây với mạng phân phối?|Access point|UE của người dùng|Chức năng quản lý phiên SMF|Trạm gốc gNodeB của mạng di động|AP tiếp nhận và chuyển frame giữa phần vô tuyến và hệ thống phân phối.
+?Các thiết bị trao đổi trực tiếp với nhau không cần AP cố định. Đó là mô hình nào trong bài?|Ad hoc|Wi-Fi hạ tầng qua AP|Mạng lõi 5G|Mạch kênh dành riêng|Ad hoc cho phép các thiết bị tự tổ chức liên lạc trực tiếp hoặc qua thiết bị trung gian.
+# Vì sao cùng một gói cước mà đứng xa AP lại chậm hơn?
+Khi đi xa, tín hiệu thường suy hao. Tường và vật cản cũng làm giảm công suất thu. Sóng phản xạ đến theo nhiều đường và lệch thời điểm, có thể tăng cường hoặc triệt bớt nhau. Nguồn phát khác có thể gây nhiễu. Tất cả làm thay đổi khả năng phân biệt các ký hiệu nhận được.
+## Tính SNR và giới hạn Shannon
+**SNR** là tỉ số công suất tín hiệu trên công suất nhiễu nền. Khi thay vào công thức Shannon phải dùng tỉ số tuyến tính. Nếu cùng dùng dBm cho hai công suất, lấy hiệu hai giá trị sẽ được SNR theo dB.
+=SNR = P tín hiệu / P nhiễu  ·  SNR(dB) = 10 log₁₀(SNR)  ·  C = B log₂(1 + SNR)
+>B = 1 MHz và SNR = 3 theo tỉ số tuyến tính cho C = 10⁶ × log₂(4) = 2 Mbps. Nếu đề cho 10 dB, đổi sang 10^(10/10) = 10, dùng log₂(11). 0 dB nghĩa là hai công suất bằng nhau, tỉ số bằng 1.
+|Hiện tượng|Nhận diện
+|Nút ẩn|A và C đều đến được B nhưng không nghe thấy nhau, nên có thể cùng truyền gây va chạm ở B.
+|Phân tập không gian|Dùng nhiều đường hoặc ăng-ten cho cùng thông tin nhằm tăng độ tin cậy.
+|Ghép kênh không gian|Dùng các chiều không gian phân biệt được để mang nhiều luồng dữ liệu khác nhau cùng lúc.
+!C là giới hạn lý thuyết trong mô hình kênh nhiễu của bài. Tốc độ hữu ích của ứng dụng còn tùy giao thức, người cùng dùng và việc truyền lại. B đo bằng Hz, C đo bằng bit/s.
+?SNR bằng 0 dB tương ứng tỉ số công suất tuyến tính nào?|1|0|10|100|10 mũ 0 bằng 1. Công suất tín hiệu và nhiễu nền bằng nhau.
+?B = 2 MHz và SNR tuyến tính bằng 7. Dung lượng Shannon là bao nhiêu?|6 Mbps|14 Mbps|8 Mbps|3 Mbps|log₂(1 + 7) = 3, nhân với 2 triệu Hz được 6 triệu bit/s.
+?Hai ăng-ten mang hai luồng độc lập để tăng tốc độ trong cùng tài nguyên thời gian và tần số. Đó là gì?|Ghép kênh không gian|Phân tập không gian cùng thông tin|Phân chia thành hai khe thời gian nối tiếp|Phân chia hai dải tần không giao nhau|Các luồng khác nhau là dấu hiệu của spatial multiplexing. Phân tập hướng tới độ tin cậy của cùng thông tin.
+?Bộ thu nhận cả đường trực tiếp lẫn bản phản xạ đến trễ từ tường. Hiện tượng nào được mô tả?|Lan truyền đa đường|Nút ẩn giữa hai máy phát|Chuyển giao sang AP mạnh hơn|Phân chia kênh theo tần số|Sóng theo nhiều quãng đường tới cùng bộ thu có thể đến khác thời điểm và khác pha.
+# Làm thế nào biến chuỗi bit thành sóng vô tuyến?
+**Mã hóa kênh** bổ sung phần dư có cấu trúc để bộ thu phát hiện hoặc sửa một số lỗi. **Điều chế** ánh xạ các nhóm bit thành ký hiệu vật lý, chẳng hạn chọn một biên độ và pha của sóng mang. Mã hóa kênh ở đây phục vụ truyền tin qua nhiễu, không có mục tiêu bảo mật.
+@Bit thông tin|Mã hóa kênh|Ánh xạ ký hiệu|Kênh vô tuyến|Giải điều chế và giải mã
+|Điều chế|Cách biểu diễn
+|ASK|Thay đổi biên độ để biểu diễn ký hiệu.
+|PSK và QPSK|Thay đổi pha. QPSK có bốn trạng thái pha, biểu diễn 2 bit mỗi ký hiệu.
+|QAM|Kết hợp hai thành phần vuông pha, có thể thay đổi cả biên độ lẫn pha. 16-QAM có 16 điểm, tương ứng 4 bit mỗi ký hiệu.
+=Với M = 2ᵏ trạng thái, mỗi ký hiệu mang k = log₂(M) bit đã mã hóa
+>Ở 1 triệu ký hiệu mỗi giây, 16-QAM cho tốc độ bit đã mã hóa 4 Mbps. Nếu tỉ lệ mã là 3/4, cứ 4 bit truyền mang 3 bit thông tin, còn 3 Mbps trước các chi phí khác.
+Ở cùng công suất trung bình, chòm sao nhiều điểm thường làm các điểm gần nhau hơn. SNR giảm có thể khiến hệ thống chuyển sang điều chế ít điểm hoặc mã bảo vệ mạnh hơn để giảm lỗi.
+!Một ký hiệu không luôn là một bit. So sánh số bit mỗi ký hiệu chưa đủ để kết luận về tốc độ ứng dụng nếu tốc độ ký hiệu, tỉ lệ mã và tỉ lệ lỗi khác nhau.
+?64-QAM ánh xạ bao nhiêu bit đã mã hóa vào một ký hiệu?|6|4|8|64|Vì 2⁶ = 64 nên một ký hiệu phân biệt được 6 bit.
+?QPSK ở 2 triệu ký hiệu/s và tỉ lệ mã 1/2 cho tốc độ bit thông tin bao nhiêu, bỏ các chi phí khác?|2 Mbps|1 Mbps|4 Mbps|8 Mbps|Mỗi ký hiệu có 2 bit mã hóa. Nhân 2 triệu với 2 rồi với 1/2 được 2 triệu bit thông tin mỗi giây.
+?Khi SNR giảm mạnh, vì sao có thể chuyển từ 64-QAM xuống QPSK?|Các trạng thái dễ phân biệt hơn ở cùng công suất trung bình|QPSK mang nhiều bit hơn trên mỗi ký hiệu|Số ký hiệu mỗi giây buộc phải tăng gấp ba|QPSK tự làm tăng công suất tín hiệu thu dù công suất phát không đổi|Ít trạng thái hơn thường giúp tăng khoảng cách giữa các điểm và giảm lỗi, đổi lại mỗi ký hiệu mang ít bit hơn.
+# Tại sao hai người có thể cùng truyền trong một khoảng thời gian mà không lấn nhau?
+Hình dung một bảng ô vuông. Chiều ngang là thời gian, chiều dọc là tần số. Mỗi lượt truyền được cấp một vùng trên bảng. Nếu hai máy dùng cùng khoảng thời gian nhưng hai nhóm tần số khác nhau, bộ thu có thể tách tín hiệu của chúng.
+|Tên gọi|Ý tưởng khác biệt
+|FDM|Chia phổ thành nhiều dải tần, thường dùng dải bảo vệ giữa các kênh.
+|OFDM|Chia dữ liệu lên nhiều sóng mang con trực giao. Phổ có thể chồng lấn nhưng bộ thu đồng bộ vẫn phân tách được nhờ tính trực giao trong khoảng ký hiệu.
+|OFDMA|Dùng cấu trúc sóng mang con đó để phục vụ nhiều người, cấp các nhóm tài nguyên khác nhau theo thời gian và tần số.
+Một **khối tài nguyên** gom nhiều vị trí mang ký hiệu để bộ lập lịch phân bổ. Hãy đọc đúng kích thước trong đề vì cấu hình phụ thuộc công nghệ và cách định nghĩa khoảng thời gian.
+>Với lưới minh họa của 4G trong slide, một nhóm 12 sóng mang con kéo dài 7 khoảng ký hiệu có 12 × 7 = 84 vị trí. Nếu đề giả sử 4 vị trí dành cho tín hiệu tham chiếu, còn 80 vị trí. QPSK khi đó mang 80 × 2 = 160 bit mã hóa, trước khi trừ phần dư mã kênh.
+!Một ô trên lưới biểu diễn một vị trí ký hiệu, không mặc định là một bit. OFDM mô tả dạng truyền nhiều sóng mang. Chữ A thêm vào nhấn mạnh việc nhiều người dùng cùng truy nhập.
+?Dấu hiệu nào phân biệt OFDMA với việc dùng OFDM chỉ cho một người?|Chia nhóm sóng mang con cho nhiều người dùng trong cùng khoảng thời gian|Dành toàn bộ sóng mang cho một máy tại mọi thời điểm|Các máy tự chọn cùng một ô và dựa vào truyền lại khi có va chạm|Gửi cùng ký hiệu cho mọi máy trên toàn bộ tài nguyên|OFDMA thêm cơ chế đa truy nhập trên lưới thời gian và tần số của OFDM.
+?Một nhóm 12 sóng mang con kéo dài 7 khoảng ký hiệu, không trừ ô nào. Có bao nhiêu vị trí ký hiệu?|84|19|168|7|Số ô là 12 × 7. Phải biết cách điều chế mới đổi tiếp ra số bit.
+?Vì sao các sóng mang con OFDM có thể chồng phổ mà vẫn phân tách được trong mô hình lý tưởng?|Chúng trực giao trong khoảng quan sát của bộ thu đồng bộ|Vì giữa mọi cặp sóng mang đều có dải bảo vệ đủ để phổ không chồng lên nhau|Vì từng sóng mang chỉ được bật sau khi sóng mang trước tắt|Vì tất cả sóng mang đều phải mang cùng một ký hiệu|Tính trực giao là yếu tố cốt lõi của OFDM. Chồng phổ không đồng nghĩa với việc các thành phần không thể tách được.
+# Hai laptop đều báo Wi-Fi rảnh, tại sao gửi lên AP vẫn có thể lỗi?
+Hai máy ở hai phía của AP có thể không nghe được nhau. Đó là **nút ẩn**. Wi-Fi dùng CSMA/CA để giảm khả năng va chạm. Máy đang phát khó phát hiện trực tiếp một va chạm tại bên nhận, nên ACK ở lớp liên kết có vai trò quan trọng.
+## Từ tìm mạng tới gửi dữ liệu
+|Giai đoạn|Điều diễn ra
+|Khám phá|Quét thụ động nghe beacon do AP phát. Quét chủ động gửi probe request và nghe phản hồi.
+|Kết hợp với AP|Thiết bị chọn AP và thiết lập liên kết. Việc có quyền truy nhập và cấu hình IP còn tùy các bước bảo mật, cấu hình mạng.
+|Tranh kênh|Máy nghe kênh. Khi phải backoff, bộ đếm ngẫu nhiên chỉ giảm trong các khe rảnh sau khoảng chờ thích hợp. Kênh bận thì đóng băng bộ đếm.
+|Gửi và đợi ACK|Trong mô hình unicast cơ bản, bên nhận trả ACK sau SIFS, ngắn hơn DIFS. Thiếu ACK khiến máy gửi có thể thử lại với cửa sổ tranh chấp lớn hơn.
+**RTS/CTS** là tùy chọn. A gửi RTS ngắn, AP đáp CTS báo thời gian giữ kênh. C nghe được CTS sẽ biết cần hoãn truyền dù không nghe được A. Các RTS vẫn có thể va chạm.
+>Laptop H gửi dữ liệu qua AP độc lập tới router R trên LAN có dây. Trong frame 802.11 đi lên AP, Address 1 là AP nhận vô tuyến, Address 2 là H truyền, Address 3 là MAC đích trên LAN của R. Đây là chiều từ máy vào hệ thống phân phối.
+!Thiếu ACK không chứng minh chắc chắn có va chạm. Frame hoặc chính ACK cũng có thể bị lỗi do điều kiện vô tuyến. Khi đổi chiều, vai trò các trường địa chỉ cũng thay đổi.
+?A và C đều nghe được AP nhưng không nghe nhau. C nghe bản tin nào từ AP để biết nên nhường kênh khi A đã gửi RTS?|CTS|RTS của chính máy A|ACK cho frame dữ liệu sau khi đã truyền xong|Beacon thông báo tên mạng|AP trả CTS kèm thông tin thời lượng. C không cần nghe được RTS từ A để biết khoảng phải nhường.
+?Bộ đếm backoff còn 4 khe thì kênh trở nên bận. Máy làm gì trong mô hình CSMA/CA cơ bản?|Tạm dừng rồi tiếp tục đếm sau khi kênh rảnh đủ lâu|Đếm hết cả khi kênh đang bận|Gửi dữ liệu ngay để giành kênh|Xóa địa chỉ của AP|Bộ đếm chỉ giảm trong các khe thích hợp khi kênh rảnh. Trạng thái bận làm đóng băng giá trị còn lại.
+?Thiết bị chỉ lắng nghe thông báo định kỳ của AP để tìm mạng. Đó là gì?|Quét thụ động qua beacon|Quét chủ động bằng probe request|Trao đổi RTS/CTS để đặt trước kênh|Gửi association request để bắt đầu liên kết|Beacon là thông báo do AP phát. Quét chủ động cần thiết bị phát yêu cầu thăm dò.
+?H gửi frame Wi-Fi đi lên qua AP riêng đến router R ở mạng phân phối có dây. Address 1 là MAC nào?|AP nhận trực tiếp trên sóng|Router R|Máy chủ web ở xa|Máy H phát frame|Address 1 là bên nhận vô tuyến trực tiếp, còn MAC R ở Address 3 trong tình huống này.
+# Ai quyết định điện thoại nào được sử dụng tài nguyên 5G trong lượt tiếp theo?
+**UE** là thiết bị người dùng. **gNodeB** hay gNB là trạm gốc trong mạng truy nhập vô tuyến 5G, gọi là RAN. Đường lên đi từ UE tới trạm, đường xuống theo chiều ngược lại. Trạm xử lý giao thức vô tuyến, kết nối về mạng lõi và lập lịch các khối tài nguyên cho nhiều UE.
+Thời gian phát bị giới hạn. Chọn thiết bị có kênh tốt có thể truyền được nhiều bit ngay lúc này, nhưng người ở xa có thể phải chờ lâu. Các chính sách trong slide minh họa những mục tiêu khác nhau.
+|Chính sách|Chọn ai?
+|Maximum Throughput|Ưu tiên tốc độ dự kiến cao nhất trên tài nguyên đang xét.
+|Blind Equal Throughput|Ưu tiên thiết bị có thông lượng trung bình quá khứ thấp nhất, không xét kênh hiện tại.
+|Proportional Fair|So tỉ số giữa tốc độ dự kiến lúc này và tốc độ trung bình đã nhận. Tỉ số cao được ưu tiên.
+|Priority|Ưu tiên theo lớp lưu lượng, chẳng hạn dữ liệu điều khiển có yêu cầu trễ riêng.
+>A có thể nhận 12 Mbps, trung bình trước đó là 6. B có thể nhận 8 Mbps, trung bình là 2. Maximum Throughput chọn A. Proportional Fair so 12/6 = 2 với 8/2 = 4 nên chọn B nếu chỉ xét khối này.
+Để tiết kiệm pin, thiết bị có thể luân phiên ngủ và thức để nghe. Thời gian ngủ dài thường giảm năng lượng tiêu thụ nhưng có thể làm gói mới đến phải chờ lâu hơn.
+!Công bằng không nhất thiết nghĩa là mỗi người nhận cùng số khối tài nguyên. Điều kiện vô tuyến khác nhau khiến cùng số khối mang được số bit khác nhau.
+?A có tốc độ dự kiến 9 và trung bình 3. B có tốc độ dự kiến 12 và trung bình 6. Theo Proportional Fair trong bài, ai được chọn?|A vì 9/3 lớn hơn 12/6|B vì 12 lớn hơn 9|B vì 6 lớn hơn 3|Hai máy hòa vì đều có hai số|Chỉ số A là 3, B là 2. Chính sách này so sánh tỉ số thay vì chỉ so tốc độ tức thời.
+?Bộ phận nào trong RAN 5G trực tiếp điều phối tài nguyên vô tuyến cho các UE trong ví dụ?|gNodeB|AMF trong mạng lõi|SMF quản lý phiên|UPF chuyển tiếp dữ liệu|Trạm gốc lập lịch các khối tài nguyên cho UE theo chính sách và điều kiện mạng.
+?Tăng thời gian ngủ giữa hai lần điện thoại thức để nghe có thể gây đánh đổi gì?|Tiết kiệm pin hơn nhưng tăng trễ chờ dữ liệu|Tăng thời gian máy nghe trên sóng và giảm trễ nhận gói|Cải thiện tốc độ điều chế nhờ giữ nguyên thời gian thức|Giữ nguyên trễ cho mọi gói đến dù máy phải chờ lần thức kế tiếp|Gói tới lúc máy đang ngủ có thể phải chờ lượt thức kế tiếp.
+# Sau khi điện thoại bắt được sóng, mạng lõi làm gì để ứng dụng ra Internet?
+Tách hai câu chuyện. **Mặt phẳng điều khiển** xử lý đăng ký, quyền truy nhập, phiên và di động. **Mặt phẳng người dùng** chuyển dữ liệu thực của ứng dụng. Một chức năng có thể thiết lập quy tắc cho chức năng khác mà không trực tiếp chở từng gói video.
+|Tên|Việc chính cần nhớ
+|AMF · Access and Mobility Management Function|Tiếp nhận báo hiệu truy nhập và đăng ký, phối hợp xác thực, quản lý khả năng tiếp cận và di động.
+|SMF · Session Management Function|Quản lý phiên PDU, phối hợp cấp địa chỉ IP cho phiên IP, chọn và điều khiển UPF.
+|UPF · User Plane Function|Chuyển tiếp gói dữ liệu người dùng giữa phía truy nhập và mạng dữ liệu, thực thi quy tắc đã cấu hình.
+|AUSF và UDM|Hỗ trợ xác thực thuê bao và quản lý dữ liệu thuê bao trong kiến trúc đang xét.
+@UE|gNodeB|Đường hầm qua mạng truyền dẫn|UPF|Mạng dữ liệu
+^Đây là hướng dữ liệu đi lên. AMF và SMF điều phối để đường đi hoạt động, không nằm nối tiếp trên đường mỗi gói ứng dụng.
+>Đăng ký giúp thiết bị và mạng nhận biết, xác thực và thiết lập trạng thái truy nhập. Tiếp theo, trong trường hợp tạo phiên PDU kiểu IP mới, mạng thiết lập địa chỉ và đường chuyển dữ liệu. Gói xem video đi qua gNB và UPF. Header ngoài của đường hầm có thể mang địa chỉ gNB và UPF, còn gói bên trong vẫn phục vụ liên lạc ứng dụng.
+!Đăng ký thành công và có một phiên dữ liệu IP sẵn sàng là hai mốc khác nhau. Đừng gán nhiệm vụ chuyển mọi gói người dùng cho chức năng quản lý phiên.
+?Trong ba chức năng AMF, SMF, UPF, chức năng nào trực tiếp chuyển gói video của người dùng?|UPF|SMF|AMF|Cả AMF và SMF nối tiếp trên mọi gói|UPF thuộc mặt phẳng người dùng. AMF và SMF làm nhiệm vụ điều khiển.
+?Thành phần chọn và điều khiển UPF khi quản lý phiên PDU là gì?|SMF|AMF|UPF|AUSF|SMF quản lý phiên và thiết lập cách UPF xử lý dữ liệu của phiên đó.
+?Yêu cầu đăng ký, truy nhập và quản lý di động gắn trực tiếp với chức năng nào?|AMF|UPF|SMF|gNodeB chỉ ở phần truy nhập vô tuyến|AMF quản lý truy nhập và di động, phối hợp các chức năng khác khi xác thực.
+# Đang gọi điện mà đi từ vùng phủ này sang vùng khác thì dữ liệu đi đâu?
+**Handover** là việc chuyển điểm gắn kết của thiết bị từ trạm phục vụ cũ sang trạm mới. Mục tiêu là duy trì dịch vụ khi có thể. Nguyên nhân có thể là chất lượng tín hiệu hoặc nhu cầu phân tải. Việc vị trí vật lý thay đổi chưa chắc đã cần chuyển giao nếu trạm hiện tại vẫn phù hợp.
+## Wi-Fi và 5G khác nhau ở đâu?
+|Tình huống|Điều cần cập nhật
+|Đổi AP trong cùng subnet Wi-Fi|Máy liên kết với AP mới. Hệ thống phân phối cần biết lối mới để đến máy. Switch có thể học lại MAC nguồn qua cổng mới. Địa chỉ IP thường giữ được.
+|Đổi sang một subnet IP khác|Tùy hệ thống, có thể phải thay cấu hình IP hoặc dùng cơ chế hỗ trợ di động để duy trì phiên.
+|Chuyển trạm gốc 5G|Mạng chuẩn bị trạm đích, chuyển kết nối vô tuyến và cập nhật đường dữ liệu về phía trạm mới. Tài nguyên cũ được giải phóng sau đó.
+@Đo tín hiệu và tải|Chuẩn bị trạm đích|UE chuyển trạm|Cập nhật đường dữ liệu|Giải phóng tài nguyên cũ
+^Trình tự khái quát. Các bản tin chi tiết phụ thuộc thủ tục và cấu hình mạng.
+>Ở trường, laptop đi từ AP tầng 1 tới AP tầng 2 trong cùng VLAN. Sau khi chuyển, frame nguồn từ laptop đi vào switch qua cổng nối AP tầng 2. Switch cập nhật vị trí MAC mới. Nếu vẫn cùng subnet, máy không nhất thiết phải xin IP mới.
+!Đổi AP không đồng nghĩa đổi IP. Ngược lại, cùng tên Wi-Fi cũng chưa đủ chứng minh hai AP thuộc cùng subnet. Cần đọc giả thiết lớp 2 và lớp 3 của đề.
+?Laptop đổi AP trong cùng VLAN và subnet. Điều nào thường đúng?|Máy có thể giữ IP, hệ thống cập nhật lối đi tới MAC của máy|Mỗi lần đổi AP bắt buộc phải đổi subnet và xin IP khác|Switch luôn gửi frame qua cổng của AP cũ dù đã học lại nguồn|Máy giữ nguyên AP cũ nhưng tự chuyển sang mạng lõi 5G|Thay điểm gắn kết có thể chỉ đòi hỏi cập nhật lớp liên kết nếu vẫn ở cùng subnet.
+?Ngoài lý do tín hiệu yếu, mạng có thể chuyển UE sang trạm khác vì sao?|Trạm đích có tải thấp hơn và đủ điều kiện phục vụ|Mỗi khi UE bắt đầu một phiên TCP mới|Mỗi lần đổi bản ghi DNS của ứng dụng|Mỗi lần gói tin được đóng khung lại ở lớp liên kết|Phân bố lại tải có thể là lý do chuyển giao dù thiết bị vẫn nghe được trạm cũ.
+?Nếu UE đã chuyển sang trạm mới nhưng đường dữ liệu xuống vẫn chỉ trỏ đến trạm cũ, điều gì cần xử lý?|Cập nhật đường chuyển dữ liệu về trạm mới|Chỉ thay kênh tần số nhưng giữ mọi đích đường hầm cũ|Chỉ cập nhật bảng ARP của máy chủ web ở Internet|Yêu cầu ứng dụng giảm tốc độ nhưng giữ nguyên đường chuyển xuống|Điểm đến phía vô tuyến thay đổi nên mạng phải điều chỉnh đường đi xuống để dữ liệu tới UE.
+# Tai nghe, vệ tinh và cảm biến có cùng ưu tiên thiết kế mạng không?
+Một tai nghe cần liên lạc tầm gần và dùng pin vừa phải. Một mạng vệ tinh cần phủ xa. Một cảm biến đo mực nước có thể chỉ gửi vài byte mỗi giờ nhưng phải hoạt động lâu. Vì vậy nên so công nghệ theo phạm vi, độ trễ, lưu lượng, năng lượng và khả năng di chuyển.
+|Công nghệ|Điểm nhận diện
+|Bluetooth cổ điển|Trong mô hình piconet của slide, một thiết bị trung tâm điều phối tối đa bảy ngoại vi hoạt động. Nhảy tần thay đổi kênh theo trình tự phối hợp để giảm ảnh hưởng của nhiễu kéo dài ở một tần số.
+|Vệ tinh GEO|Ở độ cao khoảng 35.786 km trên xích đạo, nhìn gần như cố định từ mặt đất. Đường đi dài làm trễ lan truyền lớn.
+|Vệ tinh LEO|Quỹ đạo thấp hơn giúp giảm cự ly vô tuyến, nhưng vệ tinh di chuyển tương đối so với mặt đất nên cần quản lý vùng phủ và chuyển giao.
+|IoT|Nhiều thiết bị ưu tiên pin, vùng phủ và chi phí. Ngủ lâu giữa các lần truyền có thể quan trọng hơn tốc độ đỉnh.
+## Ước lượng trễ vệ tinh
+>Giả sử tín hiệu đi thẳng từ mặt đất lên GEO rồi xuống một trạm mặt đất khác, lấy c ≈ 300.000 km/s và bỏ qua góc nghiêng. Cận dưới gần đúng một chiều là 2 × 35.786 / 300.000 ≈ 0,239 s. Khứ hồi qua cùng kiểu đường đi khoảng 0,477 s, chưa tính xử lý và xếp hàng.
+!Một lượt gửi từ trạm mặt đất này tới trạm khác qua vệ tinh đã gồm cả lên và xuống. Khi đề hỏi RTT mới tính thêm lượt về. Cự ly thực tế có thể dài hơn phép tính lý tưởng.
+?Trong piconet Bluetooth cổ điển theo slide, ngoài một thiết bị trung tâm có tối đa bao nhiêu ngoại vi hoạt động?|7|8|16|1|Giới hạn minh họa là tám thiết bị hoạt động tính cả trung tâm. Không nên áp con số này cho mọi chế độ Bluetooth.
+?Bỏ qua mọi trễ khác, vì sao đường qua vệ tinh LEO có thể ít trễ hơn GEO?|Khoảng đường vô tuyến thường ngắn hơn|LEO luôn dùng nhiều bit hơn trên mỗi ký hiệu nên giảm trễ lan truyền|Vệ tinh LEO đứng yên tương đối so với mặt đất|Tốc độ lan truyền của sóng tỉ lệ nghịch với độ cao quỹ đạo|Trễ lan truyền bằng quãng đường chia vận tốc. Độ cao quỹ đạo ảnh hưởng chiều dài đường đi.
+?Cảm biến chạy pin gửi 20 byte mỗi giờ và không cần phản hồi tức thời. Lựa chọn nào phù hợp trực tiếp với mục tiêu dùng pin lâu?|Ngủ giữa các lần đo và truyền theo lịch|Luôn để bộ thu thức để giảm độ trễ tối đa|Phát tín hiệu duy trì liên tục giữa các bản đo|Tăng tần suất báo cáo dù giá trị chưa thay đổi|Giảm thời gian mạch vô tuyến hoạt động giúp tiết kiệm năng lượng khi dữ liệu thưa và chấp nhận trễ.

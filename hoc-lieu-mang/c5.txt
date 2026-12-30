@@ -1,0 +1,166 @@
+# Các router lấy thông tin ở đâu để lập bảng chuyển tiếp?
+Chương 4 xem cách một gói đi qua router khi bảng đã có. Sang chương này, hãy hình dung một liên kết bị đứt. Nếu không cập nhật thông tin, các gói tiếp theo có thể tiếp tục đi về phía đường hỏng. Control plane có nhiệm vụ học trạng thái, tính toán và cung cấp kết quả cho data plane.
+|Tổ chức|Cách ra quyết định
+|Per-router control|Mỗi router có thành phần điều khiển. Các thành phần trao đổi thông tin qua giao thức định tuyến, rồi từng router tính bảng của mình.
+|Điều khiển bằng SDN|Bộ điều khiển có góc nhìn tập trung về mặt logic, phối hợp với ứng dụng điều khiển để cài quy tắc xuống thiết bị chuyển tiếp.
+@Phát hiện thay đổi|Cập nhật thông tin|Tính đường|Cài bảng|Chuyển gói
+^Các bước đầu tạo trạng thái điều khiển. Khi quy tắc đã có, thiết bị có thể xử lý các gói phù hợp ngay tại chỗ.
+>Router A có hai đường tới máy chủ. Khi chi phí đường trực tiếp tăng, thông tin mới được phân phối và một đường qua B có thể được chọn. Bảng chuyển tiếp chỉ cần cho biết gói tới tiền tố đó đi ra cổng nào để tới B. Router không cần chạy lại thuật toán mỗi lần nhận gói.
+!Tập trung về logic cho phép nhiều máy vật lý cùng phối hợp làm controller. Ngược lại, một mạng có nhiều router tự chạy Dijkstra vẫn có thể dùng cùng thông tin đồ thị.
+?Trong mô hình per-router, thành phần nào thường tính bảng sau khi nhận thông tin định tuyến?|Thành phần điều khiển trên từng router|Mọi trình duyệt web|Máy chủ cấp địa chỉ duy nhất|Bộ phát tín hiệu quang|Mỗi router tham gia trao đổi và tự tính thông tin chuyển tiếp của mình.
+?Tập trung về logic trong SDN có ý nghĩa nào?|Nhiều máy có thể cùng cung cấp một góc nhìn điều khiển thống nhất|Mọi gói đều phải đi qua một máy chủ vật lý|Không cần bảng chuyển tiếp tại switch|Không bao giờ có thay đổi cấu hình|Tập trung về logic mô tả cách phối hợp và cung cấp trạng thái. Cách triển khai vật lý có thể phân tán.
+?Việc nào diễn ra trong data plane sau khi controller đã cài quy tắc?|Switch áp quy tắc cho gói phù hợp|Tính lại cây đường đi ngắn nhất|Xây dựng chính sách liên AS|Tính chi phí đường mới khi đường cũ mất|Áp bảng tại chỗ cho gói đang đến là chuyển tiếp.
+# Đường đi ít router nhất có luôn là đường tốt nhất không?
+Ta biểu diễn mạng bằng đồ thị G = (V, E). Đỉnh đại diện cho router, cạnh là liên kết, trọng số c(u,v) là chi phí đi từ u đến v theo tiêu chí của đề. Nếu hai đỉnh không nối trực tiếp, chi phí cạnh trực tiếp được xem là vô cùng. Trong ba bài liền nhau, các cạnh là hai chiều, chi phí bằng nhau ở cả hai hướng và không âm.
+|Liên kết|Chi phí
+|A–B và A–C|2 và 5
+|B–C và B–D|1 và 6
+|C–D|2
+>Đi từ A đến D qua B hết 2 + 6 = 8, qua C hết 5 + 2 = 7. Đi A → B → C → D hết 2 + 1 + 2 = 5. Tuy đường cuối có ba cạnh, tổng chi phí lại nhỏ hơn hai đường có hai cạnh. Chặng kế tiếp nhìn từ A là B.
+## Hai cách tiếp cận
+**Link-State (LS)** dùng thông tin về cấu trúc và chi phí các liên kết để tính đường. **Distance Vector (DV)** dùng chi phí tới láng giềng và ước lượng do họ báo. Với metric cộng và mạng ổn định, cả hai có thể tìm cùng chi phí nhỏ nhất. Một phân loại khác là tĩnh hoặc động theo mức độ cập nhật khi mạng thay đổi.
+!Nếu mọi cạnh cùng trọng số dương, đường ít cạnh nhất cũng có chi phí thấp nhất. Khi đề cho chi phí khác nhau, phải cộng từng cạnh. Nếu có mũi tên, chỉ đi theo hướng cho phép.
+?Một đường có ba cạnh giá 1, 2, 2 và một đường có hai cạnh giá 4, 3. Theo tổng chi phí, chọn gì?|Đường ba cạnh vì tổng 5|Đường hai cạnh vì ít chặng hơn|Hai đường ngang nhau|Không thể tính khi có hơn hai cạnh|Cộng chi phí được 5 và 7. Mục tiêu đã cho là tối thiểu tổng chi phí.
+?Router học ước lượng tới các đích từ các láng giềng trực tiếp rồi cập nhật chi phí của mình. Đây là cách tiếp cận nào?|Distance Vector|Link-State với bản đồ đầy đủ|NAT|WFQ|DV dùng thông tin khoảng cách do láng giềng công bố và chi phí của từng cạnh lân cận.
+?Đường từ A tới E được chọn là A → C → B → E. Next hop tại A là đỉnh nào?|C|B|E|A|Next hop là nút đầu tiên sau A trên tuyến đã chọn.
+# Dijkstra biến bản đồ thành bảng chuyển tiếp như thế nào?
+Dùng đồ thị ở bài trước. **N′** là tập đỉnh đã chốt chi phí tối thiểu từ nguồn A. **D(v)** là chi phí tốt nhất đang biết tới v. **p(v)** là đỉnh ngay trước v trên đường đang chọn. Ban đầu chốt A, ghi chi phí tới các láng giềng và đặt các đỉnh còn lại bằng ∞.
+=Chọn w chưa chốt có D(w) nhỏ nhất. Với từng láng giềng v chưa chốt, cập nhật D(v) = min(D(v), D(w) + c(w,v)). Nếu đường qua w tốt hơn, đặt p(v) = w.
+## Bảng tính từ A
+|Tập đã chốt|Giá trị còn lại theo dạng chi phí và nút trước
+|A|B = 2 qua A, C = 5 qua A, D = ∞.
+|A, B|C giảm xuống 2 + 1 = 3 qua B. D có giá 2 + 6 = 8 qua B.
+|A, B, C|D giảm xuống 3 + 2 = 5 qua C.
+|A, B, C, D|Đã chốt hết. Cây gồm A–B, B–C và C–D.
+>Đọc ngược từ D theo p được D ← C ← B ← A. Đảo chiều thành A → B → C → D. Nút ngay trước D là C nhưng **next hop từ A** tới D lại là B. Bảng tại A chọn cổng nối B cho cả B, C và D trong đồ thị này.
+Cách cài đặt quét tuyến tính tìm đỉnh nhỏ nhất ở mỗi vòng có độ phức tạp O(n²) với n đỉnh. Nếu chi phí liên kết phụ thuộc tức thời vào lưu lượng, nhiều router cùng đổi hướng có thể gây dao động tải.
+!Chỉ chốt một đỉnh sau khi đã so các chi phí tạm thời. Nếu nhiều đỉnh cùng nhỏ nhất, có thể có nhiều thứ tự chốt hợp lệ. Câu hỏi cần quy tắc phá hòa nếu muốn một thứ tự duy nhất.
+?Đồ thị vô hướng có AB = 2, AC = 5, BC = 1, BD = 6, CD = 2. Từ A, ngay sau khi chốt B và cập nhật, D(C) là bao nhiêu?|3|5|1|2|Đường qua B có giá 2 + 1 = 3, nhỏ hơn đường trực tiếp 5.
+?Với đồ thị vô hướng AB = 2, AC = 5, BC = 1, BD = 6, CD = 2, cặp chi phí và next hop từ A tới D là gì?|5 và B|5 và C|7 và C|8 và B|Đường ngắn nhất là A–B–C–D. B là chặng đầu, còn C là nút trước D.
+?Khi N′ đã chứa A và B, các đỉnh chưa chốt có D(C) = 6, D(D) = 4, D(E) = 9. Dijkstra chốt đỉnh nào tiếp theo?|D|C|E|A|D có giá tạm thời nhỏ nhất trong các đỉnh chưa được chốt.
+?Từ nguồn X, D(V) đang bằng 8. Vừa chốt W có D(W) = 6, cạnh W–V có giá 4. D(V) sau cập nhật là bao nhiêu?|8|10|4|6|Đường mới tốn 10, lớn hơn 8. Phép min giữ nguyên kết quả cũ.
+# Không có toàn bộ bản đồ, một router có thể học đường tốt như thế nào?
+Trong **Distance Vector**, X biết chi phí trực tiếp c(X,v) tới mỗi láng giềng v. Mỗi v cho biết chi phí hiện tại Dᵥ(y) từ nó đến đích y. X thử từng lựa chọn chặng đầu, cộng hai khoản rồi giữ giá trị nhỏ nhất. Láng giềng cho tổng nhỏ nhất là next hop.
+=Dₓ(y) = min trên mọi láng giềng v của [c(X,v) + Dᵥ(y)]. Khoảng cách từ một nút tới chính nó bằng 0.
+## Vẫn dùng AB = 2, AC = 5, BC = 1, BD = 6, CD = 2
+Xét các vòng đồng bộ để dễ tính. Ở vòng đầu mỗi nút chỉ biết các cạnh trực tiếp và chính mình. Mọi cập nhật của một vòng đều dùng thông tin của vòng trước.
+|Mốc|Chi phí tới D
+|Khởi tạo|A chưa biết đường nên bằng ∞. B biết 6. C biết 2. D biết 0.
+|Sau vòng 1|A chọn min(2 + 6, 5 + 2) = 7 qua C. B học đường 1 + 2 = 3 qua C. C vẫn là 2.
+|Sau vòng 2|A đã nghe B báo 3, nên tính min(2 + 3, 5 + 2) = 5 qua B. B và C giữ nguyên.
+>Trước khi cập nhật xong, A chọn C. Sau khi thông tin tốt hơn từ B tới, A chuyển sang B. Chi phí 5 trùng với Dijkstra, dù A không cần thấy toàn bộ đồ thị.
+!DV thực tế có thể bất đồng bộ. Trong bài ghi rõ từng vòng, đừng dùng một giá trị vừa tính cho nút khác ngay trong cùng vòng trừ khi đề quy định cập nhật tuần tự.
+?X tới B giá 3, tới C giá 7. B báo đến Y giá 6, C báo đến Y giá 1. Không còn đường nào khác. X chọn gì?|Qua C, tổng 8|Qua B, tổng 6|Qua C, tổng 1|Qua B, tổng 3|So sánh 3 + 6 = 9 với 7 + 1 = 8. Chi phí báo về phải cộng cạnh tới láng giềng.
+?Đồ thị AB = 2, AC = 5, BC = 1, BD = 6, CD = 2 hai chiều. Ban đầu chỉ biết cạnh trực tiếp. Sau đúng một vòng DV đồng bộ, A ước lượng tới D bao nhiêu?|7|5|3|∞|A dùng B báo 6 và C báo 2 từ lúc khởi tạo. Giá 5 chỉ xuất hiện ở A sau khi biết B đã cập nhật.
+?Trong DV, một nút gửi vector khoảng cách của mình trực tiếp cho ai theo mô hình cơ bản?|Các láng giềng trực tiếp|Mọi trình duyệt trên Internet|Tất cả máy chủ DNS gốc|Chỉ thiết bị đầu cuối đích|Thông tin lan dần qua trao đổi với láng giềng. Đây là điểm khác với phát tán thông tin trạng thái liên kết toàn vùng.
+# Tại sao thông tin một đường vừa tốt lên thường lan nhanh, còn một đường vừa hỏng lại có thể gây vòng lặp?
+**Hội tụ** là quá trình các router đi tới trạng thái định tuyến nhất quán, ổn định sau thay đổi. DV dựa vào ước lượng của hàng xóm. Nếu chi phí giảm, nút nhận thấy đường mới rẻ hơn có thể cập nhật ngay. Khi chi phí tăng, một báo cáo cũ từ láng giềng có thể trông như đường thay thế tốt, dù thật ra nó phụ thuộc chính nút đang tính.
+>Trước khi hỏng, A–X giá 1 và B–A giá 1. B tới X qua A với chi phí 2. Khi A–X đứt, A còn nghe B báo 2 nên tưởng có đường qua B giá 3. B lại nghe A báo 3 nên tăng lên 4. Gói có thể đi vòng A → B → A. Chi phí cứ nhích lên, gọi là count-to-infinity.
+## Poisoned reverse làm gì?
+Nếu B đang đi X qua A, B báo riêng cho A rằng chi phí của B đến X là ∞. Nhờ vậy A không nhìn B như lối thay thế trong ví dụ hai nút. Với vòng từ ba nút trở lên, cách này không bảo đảm giải được mọi trường hợp.
+|So sánh|Link-State và Distance Vector
+|Thông tin|LS phát tán trạng thái liên kết trong phạm vi tương ứng. DV trao đổi ước lượng tới các đích với láng giềng.
+|Tính toán|LS dùng bản đồ và tự tính cây. DV cập nhật cộng dồn dựa vào láng giềng.
+|Khi mạng thay đổi|LS cần lan truyền thông tin và tính lại. DV có thể gặp vòng lặp và tăng dần chi phí. Tốc độ hội tụ còn phụ thuộc mạng và triển khai.
+!Poisoned reverse nhắm vào cách quảng bá ngược về chính chặng kế tiếp. B không cần báo ∞ cho mọi láng giềng nếu chỉ đi qua A.
+?B tới X qua A với chi phí 7. Khi dùng poisoned reverse, B quảng bá chi phí tới X cho chính A là gì?|∞|7|0|6|B báo không thể tới X cho A để A không chọn quay ngược qua B.
+?Hai nút DV sau khi mất tuyến lần lượt báo tới đích giá 4, 5, 6, 7 do tin thông tin cũ của nhau. Hiện tượng nào phù hợp?|Count-to-infinity|Ghép kênh theo thời gian|Chặn đầu hàng|Gộp tuyến|Ước lượng tăng dần khi mỗi nút dùng đường vòng qua nút kia, đặc trưng của count-to-infinity.
+?Giới hạn nào của poisoned reverse được nêu trong bài?|Không loại được mọi vòng lặp có từ ba nút trở lên|Không ảnh hưởng vòng lặp hai nút nào|Chỉ dùng được khi không có láng giềng|Buộc mọi đích trong mạng có chi phí 0|Cơ chế chặn việc quay ngược trực tiếp qua láng giềng nhưng có thể không thấy sự phụ thuộc qua nhiều nút.
+# Vì sao Internet cần chia thành các hệ tự trị thay vì chạy một thuật toán trên mọi router?
+Một **Autonomous System (AS)** là tập hợp các mạng và router dưới một chính sách quản trị định tuyến chung. Chia thành AS làm giảm quy mô thông tin cần xử lý nội bộ và cho phép mỗi tổ chức tự lựa chọn cách quản lý đường đi của mình.
+**Intra-AS** xử lý đường trong một AS. Ví dụ OSPF thuộc họ Link-State, RIP là ví dụ Distance Vector. **Inter-AS** xử lý trao đổi khả năng đi tới các tiền tố giữa những AS khác nhau, điển hình là BGP. Router biên kết nối ra AS khác. Một router nội bộ cần biết đi đến router biên phù hợp bằng đường nào.
+## OSPF tổ chức thông tin ra sao?
+Router OSPF tạo quảng bá trạng thái liên kết (LSA), phát tán trong phạm vi phù hợp. Các router trong cùng area học cấu trúc liên kết của area, chạy Dijkstra để tìm đường theo chi phí. Thông điệp OSPF được mang trực tiếp trong IP, không cần TCP hoặc UDP.
+@Area 1|Router biên vùng|Backbone • Area 0|Router biên vùng|Area 2
+^OSPF phân cấp giữ thông tin chi tiết chủ yếu trong vùng. Router biên vùng liên hệ vùng cục bộ với vùng xương sống.
+>Router R học qua BGP rằng một mạng ngoài có thể đến qua cổng G. Để chuyển gói từ R tới G, R cần biết đường nội bộ đến G. OSPF có thể cung cấp phần đó. Cả hai giao thức cùng tham gia quyết định cuối cùng.
+!Một area của OSPF là vùng nội bộ. Một AS có thể có nhiều area. Router biên vùng OSPF và router nối sang AS khác mô tả hai vai trò khác nhau.
+?Giao thức nào trong bài dùng Link-State và Dijkstra để định tuyến nội bộ AS?|OSPF|BGP|DHCP|SMTP|OSPF phát tán trạng thái liên kết và tính cây đường đi chi phí nhỏ nhất.
+?Các thông điệp OSPF được vận chuyển bằng cách nào theo mô hình bài học?|Trực tiếp bên trong IP|Qua TCP cổng 179|Qua UDP cổng 53|Qua HTTP|OSPF chạy trực tiếp trên IP. BGP mới dùng phiên TCP giữa các peer.
+?Trong OSPF phân cấp, area nào đóng vai trò vùng xương sống?|Area 0|Mọi vùng tên DNS|AS-PATH|Phân đoạn Ethernet đầu tiên|Area 0 là backbone kết nối các vùng trong mô hình OSPF phân cấp thông thường.
+# Một mạng ở xa thông báo cho Internet biết nó có thể được đi tới bằng cách nào?
+**Border Gateway Protocol (BGP)** trao đổi khả năng đến các tiền tố và thuộc tính đi kèm. BGP thường được mô tả là path vector vì thông tin đường đi mang danh sách AS. Các peer duy trì phiên trên TCP. Cổng dịch vụ quen thuộc là 179.
+|Thuật ngữ|Vai trò
+|eBGP|Trao đổi tuyến giữa các peer thuộc các AS khác nhau.
+|iBGP|Phân phối thông tin BGP giữa các peer trong cùng AS. Vẫn cần giao thức nội bộ để xác định cách đi tới next hop.
+|AS-PATH|Dãy AS gắn với quảng bá. Hỗ trợ nhận biết đường đã đi qua chính AS của mình và so sánh các tuyến.
+|NEXT-HOP|Địa chỉ IP chặng kế tiếp theo thông tin BGP. Router dùng bảng nội bộ để tìm cách đi tới địa chỉ đó.
+## Theo dõi một quảng bá
+@AS 30 có mạng P|AS 20|AS 10
+^Chiều quảng bá từ nơi sở hữu P đi ra ngoài. Chiều gói gửi từ AS 10 về P đi ngược hướng các mũi tên trong ví dụ đơn giản này.
+>AS 30 quảng bá P sang AS 20 với AS-PATH [30]. AS 20 thêm số của mình trước khi quảng bá cho AS 10, thành [20, 30]. Nếu một đường thông thường quảng bá ngược tới AS 30 với 30 đã có trong danh sách, AS 30 có cơ sở loại nó để tránh vòng lặp.
+ **OPEN** bắt đầu phiên BGP trên TCP đã thiết lập. **UPDATE** quảng bá hoặc rút tuyến. **KEEPALIVE** duy trì phiên khi cần. **NOTIFICATION** báo lỗi và dẫn tới kết thúc phiên trong mô hình cơ bản.
+!iBGP và OSPF đều hoạt động bên trong AS nhưng không làm cùng nhiệm vụ. Một cái lan truyền thông tin BGP, cái còn lại tính đường nội bộ theo chi phí.
+?Hai router cùng AS phân phối tuyến BGP học từ bên ngoài cho nhau bằng phiên nào?|iBGP|eBGP|DHCP|ARP|Chữ i chỉ internal, hai peer thuộc cùng AS.
+?Thuộc tính nào giúp phát hiện quảng bá BGP chứa chính số AS của mình?|AS-PATH|NEXT-HOP|TTL của DNS|MAC đích|AS-PATH ghi thông tin các AS ở đường quảng bá. NEXT-HOP chỉ chặng tiếp theo.
+?BGP dùng bản tin nào để quảng bá một tiền tố mới hoặc rút một tuyến?|UPDATE|OPEN|KEEPALIVE|NOTIFICATION|UPDATE mang thông tin khả năng tới mạng và các tiền tố bị rút.
+?BGP sử dụng giao thức vận chuyển nào cho phiên trao đổi giữa các peer?|TCP|UDP|ICMP|ARP|Các bản tin BGP dùng kết nối TCP. OSPF là ví dụ chạy trực tiếp trên IP.
+# Khi có hai đường ra Internet, tại sao router có thể chọn đường đi qua nhiều AS hơn?
+BGP cho phép áp dụng chính sách kinh tế và quản trị. Một AS có thể ưu tiên một tuyến theo quan hệ khách hàng, nhà cung cấp hay đối tác. **Import policy** quyết định tuyến học vào nào được chấp nhận hoặc ưu tiên. **Export policy** quyết định sẽ quảng bá những tuyến nào tới từng láng giềng.
+## Thứ tự rút gọn để giải bài theo slide
+Chỉ so sánh các tuyến hợp lệ tới **cùng một tiền tố** và đã qua chính sách lọc. Theo mô hình giản lược của chương, chọn LOCAL_PREF cao hơn. Nếu ngang nhau, ưu tiên AS-PATH ngắn hơn. Nếu tiếp tục ngang nhau và các tiêu chí khác bằng nhau, chọn NEXT-HOP có chi phí nội bộ thấp hơn. Bước cuối chính là **hot potato routing**. Triển khai thực tế có thêm tiêu chí.
+|Tuyến|LOCAL_PREF • số AS • chi phí nội bộ tới lối ra
+|A|200 • 4 • 8
+|B|100 • 2 • 1
+|C|200 • 4 • 3
+>Loại B trước vì ưu tiên cục bộ thấp dù đường qua ít AS hơn. A và C có cùng ưu tiên và chiều dài AS-PATH nên C thắng nhờ chi phí nội bộ 3 thay vì 8. Sau khi đã chọn tuyến, router tra đường nội bộ tới NEXT-HOP để lập bảng chuyển tiếp.
+**IP anycast** cho phép nhiều vị trí quảng bá cùng một địa chỉ dịch vụ trong các tiền tố định tuyến thích hợp. Mạng đưa người dùng tới một vị trí được chọn theo thông tin định tuyến, không bảo đảm gần nhất theo khoảng cách địa lý.
+!Nếu hai tiền tố dài khác nhau cùng khớp một IP trong bảng chuyển tiếp, dùng LPM ở chương 4. Quy trình chọn tuyến BGP ở đây giải quyết nhiều đường ứng viên cho cùng một tiền tố.
+?Hai tuyến hợp lệ cùng tiền tố. A có LOCAL_PREF 150 và AS-PATH dài 4, B có LOCAL_PREF 100 và AS-PATH dài 2. Theo thứ tự giản lược, chọn gì?|A vì ưu tiên cục bộ cao hơn|B vì ít AS hơn|Luôn chọn đồng thời cả hai|Chỉ có thể chọn theo địa lý|Ưu tiên cục bộ được so trước độ dài AS-PATH trong mô hình này.
+?Hai tuyến cùng tiền tố đã hòa mọi tiêu chí xét trước hot potato. Chi phí nội bộ tới G1 là 9 và tới G2 là 3. Chọn gì?|G2|G1|Gateway bất kỳ ngoài AS|Không thể chọn khi thiếu khoảng cách địa lý|Hot potato ưu tiên đưa lưu lượng ra khỏi AS với chi phí nội bộ thấp hơn.
+?Nhiều cụm dịch vụ ở những nơi khác nhau quảng bá cùng một địa chỉ để mạng chọn một cụm cho gói đến. Đây là gì?|IP anycast|IP broadcast|Round Robin ở một cổng ra|ARP request|Anycast hướng tới một trong nhiều điểm công bố cùng địa chỉ. Broadcast gửi rộng trong một phạm vi.
+# Nếu muốn chia lưu lượng qua nhiều đường theo chính sách, phần mềm điều khiển đặt ở đâu?
+Trong **Software-Defined Networking**, thiết bị dữ liệu xử lý gói theo quy tắc đã cài. Logic điều phối được tách ra để ứng dụng điều khiển có thể quyết định dựa trên thông tin toàn mạng. Cách tách này giúp thay đổi chính sách mà không phải lập trình lại từng thiết bị một cách độc lập.
+|Thành phần|Công việc
+|Ứng dụng điều khiển|Tính tuyến, cân bằng tải, quyết định chính sách hoặc điều phối lưu lượng.
+|Northbound interface|Cung cấp cho ứng dụng góc nhìn mạng và cách yêu cầu controller thực hiện thay đổi.
+|SDN controller|Thu thập sự kiện, duy trì trạng thái liên kết và thiết bị, cung cấp dịch vụ cho ứng dụng, truyền quy tắc xuống dưới.
+|Southbound interface|Trao đổi với thiết bị, ví dụ dùng OpenFlow.
+|Data plane|Switch hoặc router thực thi match và action cho gói đến.
+>Hai luồng cùng đích cần qua hai tuyến khác nhau. Nếu bảng chỉ xét địa chỉ IP đích, rất khó phân biệt chúng. Ứng dụng có thể xét cả nguồn hoặc lớp lưu lượng, tính hai tập quy tắc rồi để controller cài xuống switch.
+Bộ điều khiển cần hoạt động ổn định và giữ trạng thái nhất quán. Vì thế một controller logic có thể chạy trên nhiều máy dự phòng. Có thể hình dung ba nhóm chức năng của controller là giao tiếp với thiết bị, quản lý trạng thái mạng và cung cấp giao diện cho ứng dụng.
+!Ứng dụng điều khiển mạng quyết định cách mạng vận hành. Nó khác với ứng dụng người dùng như trình duyệt đang tạo lưu lượng.
+?Ứng dụng tính đường muốn đọc đồ thị mạng từ controller. Nó thường dùng giao diện nào?|Northbound|Southbound|Cổng Ethernet vật lý phía khách|Kênh DNS đệ quy|Northbound là phía hướng tới ứng dụng điều khiển.
+?OpenFlow giữa controller và switch thường nằm ở giao diện nào?|Southbound|Northbound|Giao diện giữa hai trình duyệt|Giao diện ứng dụng thư với người dùng|Southbound nối controller với thiết bị ở mặt phẳng dữ liệu.
+?Sau khi đã có quy tắc khớp sẵn, thành phần nào thông thường chuyển từng frame đúng cổng trong SDN?|Thiết bị ở data plane|Ứng dụng quản lý chạy lại Dijkstra cho mọi frame|Máy cấp DHCP|Máy chủ DNS gốc|Switch có thể thực hiện quy tắc trực tiếp tại chỗ sau khi được cài.
+# Một cổng switch hỏng thì controller nhận tin và sửa bảng bằng cách nào?
+Chương 4 cho biết một dòng trong bảng luồng có thể khớp và xử lý gói ra sao. Ở đây ta quan tâm tới **giao thức OpenFlow** trao đổi giữa controller và switch. Hai bên có kênh điều khiển để lấy thông tin, cài đặt trạng thái và báo sự kiện.
+|Chiều bản tin|Ví dụ và chức năng
+|Switch → controller|Port-status báo thay đổi cổng. Packet-in chuyển thông tin về gói theo quy tắc. Flow-removed báo mục luồng bị loại trong trường hợp được cấu hình thông báo.
+|Controller → switch|Flow-mod thêm, sửa hoặc xóa quy tắc. Packet-out yêu cầu xử lý hoặc phát một gói cụ thể. Controller cũng có thể hỏi tính năng thiết bị.
+|Đối xứng|Bản tin phục vụ việc trao đổi chung như kiểm tra kết nối có thể do một trong hai bên khởi tạo.
+@Cổng đổi trạng thái|Port-status|Tính lại đường|Flow-mod|Bảng mới
+^Khi sự kiện đến, controller cập nhật góc nhìn mạng. Ứng dụng tính lại đường và các switch liên quan nhận quy tắc mới.
+>Gói đầu tiên của một luồng chưa có mục riêng tới S. Giả sử quy tắc mặc định yêu cầu báo controller. Switch gửi Packet-in. Controller có thể gửi Flow-mod cho gói sau và Packet-out để xử lý gói hiện tại. Nếu quy tắc mặc định là drop, kết quả sẽ khác.
+!Packet-out liên quan tới một gói. Muốn thay đổi cách xử lý các gói tiếp theo, cần thay đổi trạng thái bảng, chẳng hạn qua Flow-mod.
+?Switch báo cho controller rằng một cổng đã mất liên kết bằng nhóm thông báo nào?|Port-status|Packet-out|Flow-mod|HTTP 301|Port-status mô tả thay đổi trạng thái cổng ở phía thiết bị.
+?Controller muốn thêm quy tắc lâu dài vào bảng luồng. Chọn bản tin nào?|Flow-mod|Packet-in|Port-status|Packet-out chỉ cho một gói|Flow-mod thay đổi bảng. Packet-out riêng lẻ không mặc nhiên cài quy tắc cho gói sau.
+?Quy tắc đã cấu hình switch chuyển thông tin gói chưa có mục riêng tới controller. Bản tin nào đi theo chiều này?|Packet-in|Packet-out|DHCP Offer|BGP OPEN|Packet-in đi từ switch lên controller. Packet-out có chiều ngược lại.
+# Vì sao cùng gửi tới một đích mà traceroute lại nhìn thấy được nhiều router giữa đường?
+**ICMP** là giao thức thông báo điều khiển và lỗi liên quan đến IP. Nó được mang bên trong datagram IP. Ví dụ, Echo Request và Echo Reply được dùng khi đo khứ hồi bằng ping, Destination Unreachable báo một đích hoặc dịch vụ không tới được, Time Exceeded có thể báo TTL đã hết trên đường.
+## Đọc một kết quả theo từng chặng
+Một router giảm TTL của gói IPv4 khi chuyển tiếp. Nếu TTL hết, router loại gói và trong điều kiện thông thường có thể trả ICMP Time Exceeded. Traceroute dùng các gói với TTL tăng dần để lần lượt nhận phản hồi từ các chặng. Trong biến thể UDP của sách, máy đích có thể trả ICMP Port Unreachable khi gói tới cổng UDP không dùng. Các biến thể khác có phản hồi kết thúc khác.
+|Ví dụ kết quả|Ý nghĩa
+|Chặng 1 • 2 ms|Một lần khứ hồi từ nguồn đến router đầu tiên và trở lại.
+|Chặng 2 • 12 ms|Khứ hồi từ nguồn đến router thứ hai, bao gồm cả hành trình phía trước.
+|Chặng 3 • *|Không nhận được phản hồi trong thời hạn đo cho lần thử này.
+|Đích • 28 ms|RTT đo tới đích ở lần thử đó là 28 ms.
+>Không cộng 2 + 12 + 28 để tính RTT đến đích. Mỗi dòng đã đo từ nguồn. Một chặng không phản hồi nhưng chặng sau vẫn có số đo có thể do router không trả lời hoặc giới hạn phản hồi, chưa chứng minh nó ngừng chuyển tiếp.
+!RTT gồm cả chiều về. Hai chiều có thể đi đường khác nhau và thời gian chờ mỗi lần đo có thể thay đổi. Lấy hiệu hai dòng không luôn cho trễ chính xác của riêng một liên kết.
+?Router IPv4 nhận gói phải chuyển tiếp với TTL = 1. Thông báo ICMP thường gặp khi TTL hết là gì?|Time Exceeded|Echo Reply|DHCP ACK|BGP UPDATE|Khi giảm TTL xuống 0, router loại gói và thông thường có thể gửi Time Exceeded.
+?Các chặng có RTT lần lượt 3, 10 và 24 ms, chặng cuối là đích. RTT đo ở đích bằng bao nhiêu?|24 ms|37 ms|14 ms|12 ms|Mỗi dòng là phép đo từ nguồn tới chặng đó và trở lại. Không cộng dồn các dòng.
+?Cặp bản tin ICMP cơ bản của ping là gì?|Echo Request và Echo Reply|SYN và FIN|Discover và Offer|OPEN và UPDATE|Echo giúp kiểm tra phản hồi và đo thời gian khứ hồi trong ví dụ của chương.
+# Người quản trị theo dõi hàng nghìn cổng và thay đổi cấu hình bằng cách nào?
+Phân biệt quan sát và cấu hình. Muốn biết cổng nào đang nhiều lỗi, cần số đo từ thiết bị. Muốn đổi cấu hình có cấu trúc, cần cách biểu diễn dữ liệu cùng giao thức thao tác. Một số công cụ hỗ trợ cả đọc lẫn ghi nên cần phân biệt vai trò cụ thể trong câu hỏi.
+|Tên|Công việc cần nhớ
+|Manager|Hệ thống quản lý gửi yêu cầu và nhận thông báo.
+|Agent|Thành phần tại thiết bị được quản lý, cung cấp hoặc thay đổi thông tin theo quyền cho phép.
+|MIB|Tập hợp các đối tượng được quản lý như bộ đếm byte, lỗi và trạng thái cổng. OID định danh đối tượng.
+|SNMP|Giao thức trao đổi thông tin quản lý. Get đọc, Set yêu cầu thay đổi, Response trả lời, Trap thông báo chủ động.
+|NETCONF|Giao thức thao tác dữ liệu cấu hình theo RPC, ví dụ get-config và edit-config. Thông điệp dùng XML.
+|YANG|Ngôn ngữ mô hình hóa, mô tả kiểu, cấu trúc và ràng buộc dữ liệu mà giao thức có thể thao tác.
+>Manager lấy bộ đếm hai lần cách nhau 10 giây. Nếu số byte ra tăng 5.000.000 và bộ đếm không quay vòng hay bị đặt lại, tốc độ trung bình là 5.000.000 × 8 / 10 = 4 Mbps. Nếu cổng mất liên kết, agent có thể báo Trap mà không phải chờ lần hỏi kế tiếp.
+!MIB là nơi mô tả các đối tượng được quản lý, SNMP là cách trao đổi. YANG mô tả dữ liệu, NETCONF mang yêu cầu thao tác. Đừng hoán đổi vai trò của ngôn ngữ với giao thức.
+?Agent muốn chủ động báo một sự kiện qua SNMP mà không đợi manager hỏi. Chọn loại nào trong các lựa chọn?|Trap|GetRequest|GetNextRequest|SetRequest|Trap là thông báo chủ động từ agent tới hệ thống quản lý.
+?Thành phần nào mô tả kiểu và ràng buộc của dữ liệu cấu hình dùng với NETCONF?|YANG|BGP|Dijkstra|ARP|YANG là ngôn ngữ mô hình hóa dữ liệu. NETCONF thực hiện các thao tác trao đổi.
+?Bộ đếm tăng 3.000.000 byte trong 6 giây. Không có reset hay quay vòng. Tốc độ trung bình là bao nhiêu?|4 Mbps|0,5 Mbps|18 Mbps|24 Mbps|3.000.000 × 8 / 6 = 4.000.000 bit/s, tức 4 Mbps.

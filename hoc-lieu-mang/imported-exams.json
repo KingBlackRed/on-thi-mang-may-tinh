@@ -1,0 +1,2980 @@
+[
+  {
+    "id": "1",
+    "title": "CO3093 · Mã đề 2121 · 26/06/2022",
+    "questions": [
+      {
+        "n": "1",
+        "page": 2,
+        "stem": "Giao thức được dùng như thành phần chủ yếu trong các ứng dụng mạng. Giao thức quy định về…",
+        "options": [
+          "Định dạng, thứ tự dữ liệu được truyền tải",
+          "Phương thức kết nối giữa các đối tượng trao đổi dữ liệu",
+          "Hoạt động liên quan đến truyền nhận dữ liệu",
+          "Cả A, B và C đều đúng"
+        ]
+      },
+      {
+        "n": "2",
+        "page": 2,
+        "stem": "Ứng dụng nào là ví dụ điển hình nhất về chia sẻ tệp theo mô hình ngang hàng (P2P)?",
+        "options": [
+          "Website của Trường ĐHBK tại http://hcmut.edu.vn",
+          "Skype",
+          "BitTorrent",
+          "Cả A, B và C đều đúng"
+        ]
+      },
+      {
+        "n": "3",
+        "page": 2,
+        "stem": "Kết nối Wi-Fi được IEEE qui định bởi chuẩn tương ứng là:",
+        "options": [
+          "IEEE 802.3",
+          "IEEE 802.11",
+          "IEEE 802.15",
+          "IEEE 802.16"
+        ]
+      },
+      {
+        "n": "4",
+        "page": 2,
+        "stem": "Hai router dùng store-and-forward như hình dưới. Một gói dài L bit đi qua các liên kết cùng tốc độ R bit/s. Bỏ qua các loại trễ khác, cần bao lâu để gói đến máy bên phải?",
+        "options": [
+          "L/R",
+          "2L/R",
+          "3L/R",
+          "3R/L"
+        ],
+        "figure": "1.4"
+      },
+      {
+        "n": "5",
+        "page": 2,
+        "stem": "Chương trình Traceroute sử dụng thông tin phản hồi cung cấp bởi giao thức nào để biết được đường đi và độ trễ của các gói tin trong mạng?",
+        "options": [
+          "UDP",
+          "TCP",
+          "IP",
+          "ICMP"
+        ]
+      },
+      {
+        "n": "6",
+        "page": 2,
+        "stem": "Khi một đơn vị dữ liệu của một giao thức được chuyển từ một tầng (layer) cao hơn xuống một tầng thấp hơn theo mô hình TCP/IP, thì …",
+        "options": [
+          "Gói dữ liệu sẽ được bổ sung thêm header mới",
+          "Gói dữ liệu không bị thay đổi",
+          "Gói dữ liệu sẽ được loại bỏ bớt đi header",
+          "Tất cả (A), (B) và (C) đều đúng"
+        ]
+      },
+      {
+        "n": "7",
+        "page": 2,
+        "stem": "Trong mạng Ethernet, điều gì sẽ xảy ra khi hai máy đồng thời gửi dữ liệu, và đụng độ xảy ra?",
+        "options": [
+          "Switch tự động lưu trữ các gói tin bị đụng độ và sẽ gửi lại dữ liệu",
+          "Router tự động lưu trữ các gói tin bị đụng độ và sẽ gửi lại dữ liệu",
+          "Dữ liệu sẽ được tái tạo một cách tự động tại máy nhận",
+          "Các máy gửi sẽ gửi lại dữ liệu sau một thời gian chờ"
+        ]
+      },
+      {
+        "n": "8",
+        "page": 3,
+        "stem": "Với giao thức TCP, tính từ khi bắt đầu tiến hành thiết lập kết nối, sau ít nhất bao nhiêu gói tin được trao đổi giữa bên gửi (bên yêu cầu thiết lập kết nối) và bên nhận thì bên gửi có thể gửi dữ liệu đi nếu thiết lập kết nối thành công?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "n": "9",
+        "page": 3,
+        "stem": "Trong lĩnh vực mạng máy tính, một ứng dụng được xem như sử dụng mô hình Client-Server khi:",
+        "options": [
+          "Ứng dụng có một server chạy thường trực, và các client phải kết nối đến server này để trao đổi dữ liệu",
+          "Các thành phần của ứng dụng có vai trò như nhau, không cần thiết phải có một server chạy liên tục để ứng dụng hoạt động",
+          "Ứng dụng có một client chạy liên tục, và các server phải kết nối đến client để hoạt động",
+          "Các client có thể tương tác trực tiếp với nhau không cần đến sự tồn tại của một server trung tâm"
+        ]
+      },
+      {
+        "n": "10",
+        "page": 3,
+        "stem": "Giải thuật mã hóa công khai (public key cryptography) được sử dụng để tạo ra chữ ký số. Trong quá trình này, khóa nào (công khai (public key), riêng (private key)) được sử dụng để tạo ra chữ ký:",
+        "options": [
+          "Khóa công khai",
+          "Khóa riêng",
+          "Cả hai khóa đều được sử dụng",
+          "Không khóa nào được sử dụng"
+        ]
+      },
+      {
+        "n": "11",
+        "page": 3,
+        "stem": "Trường SYN trong gói tin TCP được sử dụng trong trường hợp nào dưới đây?",
+        "options": [
+          "Thiết lập kết nối",
+          "Gửi dữ liệu có đánh số thứ tự",
+          "Đóng kết nối",
+          "Được sử dụng cho cả ba trường hợp trên"
+        ]
+      },
+      {
+        "n": "12",
+        "page": 3,
+        "stem": "Cho hai đoạn tin TCP và UDP có cùng một kích thước, lượng dữ liệu mang bởi gói tin UDP nhiều hơn lượng dữ liệu trong gói tin TCP ít nhất là:",
+        "options": [
+          "4 byte",
+          "8 byte",
+          "12 byte",
+          "16 byte"
+        ]
+      },
+      {
+        "n": "13",
+        "page": 3,
+        "stem": "Trong giao thức TCP, thông số timeout được chọn thường có giá trị:",
+        "options": [
+          "Nhỏ hơn Round Trip Time",
+          "Bằng Round Trip Time",
+          "Lớn hơn Round Trip Time",
+          "Lớn hơn nhiều lần Round Trip Time"
+        ]
+      },
+      {
+        "n": "14",
+        "page": 3,
+        "stem": "Khi xem xét để xác định cổng ra cho các khung tin, địa chỉ nào được Switch sử dụng?",
+        "options": [
+          "Source MAC address",
+          "Destination MAC address",
+          "Network address",
+          "Subnetwork address"
+        ]
+      },
+      {
+        "n": "15",
+        "page": 3,
+        "stem": "Công nghệ mạng LAN nào sử dụng phương pháp CSMA/CD?",
+        "options": [
+          "Ethernet",
+          "Token Ring",
+          "ATM",
+          "MPLS"
+        ]
+      },
+      {
+        "n": "16",
+        "page": 3,
+        "stem": "Giao thức điều khiển truy cập (Multiple Access Control Protocol) nào sau đây cần có sự đồng bộ về thời gian giữa các máy:",
+        "options": [
+          "CSMA/CD",
+          "Token Ring",
+          "Slotted ALOHA",
+          "MPLS"
+        ]
+      },
+      {
+        "n": "17",
+        "page": 3,
+        "stem": "Điều gì xảy ra khi máy tính A gửi broadcast ARP request để tìm địa chỉ MAC của máy tính B trong cùng một mạng LAN?",
+        "options": [
+          "Máy chủ DNS sẽ trả lời A với địa chỉ MAC của B",
+          "Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) và tất cả sẽ trả lời A với địa chỉ MAC của B",
+          "Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) nhưng chỉ có B mới trả lời A với địa chỉ MAC của mình",
+          "Các Router gần nhất nhận được yêu cầu (ARP request) sẽ trả lời A với địa chỉ MAC của B hoặc sẽ gửi tiếp yêu cầu này tới các router khác"
+        ]
+      },
+      {
+        "n": "18",
+        "page": 3,
+        "stem": "Máy tính A và Z có địa chỉ IP trên 2 subnet khác nhau. Điều gì xảy ra nếu máy tính A gửi broadcast ARP request đi tìm địa chỉ MAC của máy tính Z.",
+        "options": [
+          "Không có trả lời (no response)",
+          "Router sẽ trả lời với địa chỉ MAC của Z",
+          "Router sẽ trả lời với địa chỉ MAC của mình",
+          "Router sẽ gửi tiếp yêu cầu (ARP request) tới subnet của Z và lúc đó Z có thể trả lời A"
+        ]
+      },
+      {
+        "n": "19",
+        "page": 4,
+        "stem": "Chọn mô tả đúng nhất về cách giao thức Ethernet quản lý việc sử dụng kênh truyền vật lý?",
+        "options": [
+          "Phân chia kênh truyền theo thời gian",
+          "Phân chia kênh truyền theo tần số",
+          "Phát hiện tranh chấp kênh truyền, khi có tranh chấp thì hoãn gửi, sẽ gửi lại sau một khoảng thời gian",
+          "Phát hiện tranh chấp kênh truyền, xếp lại thứ tự các nút gửi"
+        ]
+      },
+      {
+        "n": "20",
+        "page": 4,
+        "stem": "Trường nào sau đây không tồn tại trong phần header của một Frame Ethernet IEEE 802.3?",
+        "options": [
+          "Preamble",
+          "Địa chỉ MAC của máy nhận (đích)",
+          "Số thứ tự của Frame",
+          "Loại hình Frame"
+        ]
+      },
+      {
+        "n": "21",
+        "page": 4,
+        "stem": "Khi một khung dữ liệu (frame) được chuyển đến một LAN switch và địa chỉ đích đến không có trong bảng địa chỉ MAC (MAC address table) thì switch trên sẽ làm gì?",
+        "options": [
+          "Chuyển frame đến cổng đầu tiên sẵn sàng (available)",
+          "Chuyển frame đến tất cả các cổng ngoại trừ cổng mà frame đến",
+          "Gởi thông điệp ngược lại nguồn gởi frame để hỏi địa chỉ đích đến",
+          "Loại bỏ frame đó"
+        ]
+      },
+      {
+        "n": "22",
+        "page": 4,
+        "stem": "Đặc điểm nào mô tả KHÔNG ĐÚNG một kết nối trong mạng không dây:",
+        "options": [
+          "Cường độ tín hiệu sẽ suy giảm dần khi đi xa nguồn tín hiệu",
+          "Tốc độ truyền dữ liệu là một hằng số, không phụ thuộc khoảng cách giữa hai điểm truyền và nhận",
+          "Tín hiệu từ điểm nguồn có thể đến điểm đích bằng nhiều đường khác nhau",
+          "Chất lượng tín hiệu phụ thuộc rất nhiều vào môi trường xung quanh"
+        ]
+      },
+      {
+        "n": "23",
+        "page": 4,
+        "stem": "Cho sơ đồ mạng như hình vẽ: Có bao nhiêu bảng ARP (ARP table) trong bộ định tuyến (router) R?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "figure": "1.23"
+      },
+      {
+        "n": "24",
+        "page": 4,
+        "stem": "Multi-Thread được sử dụng trong mô hình lập trình khách chủ (client server) với mục đích gì?",
+        "options": [
+          "Để máy khách có thể được phục vụ đồng thời nhiều máy chủ",
+          "Để máy khách có thể được phục vụ bởi nhiều máy chủ",
+          "Để máy chủ có thể chạy nhiều ứng dụng mạng",
+          "Để máy chủ có thể phục vụ được đồng thời nhiều máy khách"
+        ]
+      },
+      {
+        "n": "25",
+        "page": 4,
+        "stem": "Router sử dụng giải thuật định tuyến dạng Vector khoảng cách (Distance Vector - DV) khác với router sử dụng giải thuật định tuyến dạng Trạng thái liên kết (Link State - LS) ở điểm:",
+        "options": [
+          "Router DV hiểu biết về tổng thể kết nối của toàn mạng.",
+          "Router DV tính toán đường đi tối ưu (best route) từ các routers LS.",
+          "Đường đi tối ưu sẽ được router DV tính toán dựa trên những đường đi được gởi đến từ các routers lân cận.",
+          "Dùng giải thuật tìm đường đi ngắn nhất (Shortest Path First) để xác định đường đi tối ưu."
+        ]
+      },
+      {
+        "n": "26",
+        "page": 5,
+        "stem": "Chọn phát biểu ĐÚNG về NAT?",
+        "options": [
+          "NAT dùng để ngăn chặn một máy tính từ Internet kết nối vào một mạng cục bộ nào đó",
+          "NAT chỉ sử dụng IP header cho công việc của mình",
+          "Chức năng của NAT tương tự như firewall",
+          "Sau khi được xử lý bởi NAT, một số trường trong header của một gói dữ liệu sẽ bị thay đổi"
+        ]
+      },
+      {
+        "n": "27",
+        "page": 5,
+        "stem": "Mục tiêu của tường lửa là gì?",
+        "options": [
+          "Bảo vệ một mạng máy tính trước các nguy cơ bảo mật từ bên ngoài",
+          "Ngăn chặn dữ liệu lưu thông ra khỏi mạng.",
+          "Giám sát lưu thông mạng",
+          "Xác thực người dùng"
+        ]
+      },
+      {
+        "n": "28",
+        "page": 5,
+        "stem": "Có bao nhiêu subnets trong sơ đồ mạng sau:",
+        "options": [
+          "1",
+          "3",
+          "6",
+          "10"
+        ],
+        "figure": "1.28"
+      },
+      {
+        "n": "29",
+        "page": 5,
+        "stem": "Nhà cung cấp muốn gộp bốn dải IP sau để rút gọn bảng định tuyến. Tuyến nào bao phủ chính xác cả bốn dải?",
+        "options": [
+          "200.23.16.0/20",
+          "200.23.16.0/21",
+          "200.23.18.0/23",
+          "200.23.22.0/20"
+        ],
+        "rows": [
+          [
+            "Cơ quan",
+            "Dải địa chỉ"
+          ],
+          [
+            "1",
+            "200.23.16.0/23"
+          ],
+          [
+            "2",
+            "200.23.18.0/23"
+          ],
+          [
+            "3",
+            "200.23.20.0/23"
+          ],
+          [
+            "4",
+            "200.23.22.0/23"
+          ]
+        ]
+      },
+      {
+        "n": "30",
+        "page": 5,
+        "stem": "Tại sao một truy vấn ARP (address resolution protocol) lại được gửi trong một frame quảng bá (broadcast frame)?",
+        "options": [
+          "Vì truy vấn ARP luôn được gửi trong frame quảng bá (broadcast frame)",
+          "Vì host gửi truy vấn ARP không xác định được địa chỉ MAC tương ứng với địa chỉ IP trong câu truy vấn.",
+          "Vì truy vấn ARP luôn được gửi đi từ một máy chủ",
+          "Vì truy vấn ARP luôn được gửi đi từ router"
+        ]
+      },
+      {
+        "n": "31",
+        "page": 5,
+        "stem": "Trong hạ tầng mạng máy tính, một trong những lợi ích của việc sử dụng phân tầng (layering) là:",
+        "options": [
+          "Giúp làm tăng tốc độ truyền tải dữ liệu qua mạng",
+          "Cấu trúc hệ thống được rõ ràng, giúp cho việc giải quyết các vấn đề liên quan đến một hệ thống phức tạp được dễ dàng hơn",
+          "Làm tăng tính an toàn của máy tính khi kết nối vào mạng",
+          "Hiệu quả truyền dữ liệu của hệ thống mạng được cao hơn"
+        ]
+      },
+      {
+        "n": "32",
+        "page": 6,
+        "stem": "Cho sơ đồ mạng như hình vẽ: Giả sử giải thuật Vector khoảng cách (Distance Vector) được sử dụng cho quá trình định tuyến. Tại thời điểm đang xét, vector khoảng cách của X là (0,2,7). Đây cũng chính là chi phí đo được của X đến các nút lân cận Y và Z. X nhận được hai vector từ Y(2,0,1) và Z(7,1,0). Vector khoảng cách của X sau khi được cập nhật là:",
+        "options": [
+          "(0,8,7)",
+          "(0,2,3)",
+          "(0,8,3)",
+          "(0,2,7)"
+        ],
+        "figure": "1.32"
+      },
+      {
+        "n": "33",
+        "page": 6,
+        "stem": "Chọn câu trả lời đúng với hàm băm h = H(x):",
+        "options": [
+          "Chuỗi x có độ dài khác nhau sẽ cho ra giá trị băm h cũng có độ dài khác nhau.",
+          "Từ giá trị băm h, có thể dễ dàng tính được giá trị x.",
+          "Hàm băm có thể được sử dụng để kiểm chứng tính toàn vẹn thông điệp",
+          "Tất cả các câu trả lời trên đều sai"
+        ]
+      },
+      {
+        "n": "34",
+        "page": 6,
+        "stem": "Dựa vào bảng định tuyến CIDR, router chọn cổng nào cho đích 196.109.49.46?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            "Mạng",
+            "Cổng ra"
+          ],
+          [
+            "196.80.0.0/12",
+            "D"
+          ],
+          [
+            "196.94.16.0/20",
+            "C"
+          ],
+          [
+            "196.96.0.0/12",
+            "B"
+          ],
+          [
+            "196.104.0.0/14",
+            "A"
+          ]
+        ]
+      },
+      {
+        "n": "35",
+        "page": 6,
+        "stem": "Áp dụng quy tắc khớp tiền tố dài nhất. Gói có IP đích 11001000 00010111 00010110 10100001 sẽ đi ra cổng nào?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "Tiền tố",
+            "Cổng"
+          ],
+          [
+            "11001000 00010111 00010",
+            "0"
+          ],
+          [
+            "11001000 00010111 00011000",
+            "1"
+          ],
+          [
+            "11001000 00010111 00011",
+            "2"
+          ],
+          [
+            "Khác",
+            "3"
+          ]
+        ]
+      },
+      {
+        "n": "36",
+        "page": 6,
+        "stem": "Trong không gian địa chỉ IPv6 có tối đa bao nhiêu địa chỉ IPv6?",
+        "options": [
+          "2³²",
+          "2¹²⁸",
+          "2⁴⁸",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "37",
+        "page": 6,
+        "stem": "WPA2 được dùng cho bảo mật cho:",
+        "options": [
+          "Ethernet",
+          "Bluetooth",
+          "Wireless LAN",
+          "Mobile phone systems"
+        ]
+      },
+      {
+        "n": "38",
+        "page": 6,
+        "stem": "Trong HTTP/1.1, vấn đề chặn HOL (Head-Of-Line) là một tập lớn trong trang web (ví dụ: video clip) sẽ mất nhiều thời gian để truyền tải trên liên kết bị thắt cổ chai và nó chặn các đối tượng (object) nhỏ khác phía sau nó. HTTP/2 cố gắng giải quyết vấn đề này như thế nào?",
+        "options": [
+          "bằng cách tạo các hàng đợi khác nhau cho các kích cỡ tập khác nhau.",
+          "bằng cách chia từng thông điệp thành các khung tin nhỏ và xen kẽ các thông điệp yêu cầu và phản hồi",
+          "bằng cách phân loại các yêu cầu khác nhau theo thứ tự trước.",
+          "bằng cách gửi tập nhỏ trước các tập lớn hơn"
+        ]
+      },
+      {
+        "n": "39",
+        "page": 7,
+        "stem": "SSL dùng cổng nào để mang HTTPS traffic?",
+        "options": [
+          "TCP port 80",
+          "UDP port 443",
+          "TCP port 443",
+          "TCP port 8080"
+        ]
+      },
+      {
+        "n": "40",
+        "page": 7,
+        "stem": "Ba trường trong IP header không thể \"match\" trong OpenFlow là gì?",
+        "options": [
+          "TTL, datagram length, và header checksum",
+          "IP source address, TCP source port, và source MAC address",
+          "TCP source port, source MAC address, và destination MAC address",
+          "TCP source port, source MAC address, và protocol type"
+        ]
+      },
+      {
+        "n": "41",
+        "page": 7,
+        "stem": "Trường nào trong 1 segment TCP được sử dụng để kiểm soát dòng dữ liệu giữa máy gửi và nhận?",
+        "options": [
+          "Sequence Number",
+          "Acknowledgement Number",
+          "Checksum",
+          "Receive Window"
+        ]
+      },
+      {
+        "n": "42",
+        "page": 7,
+        "stem": "Cho Sơ đồ mô hình network như hình vẽ sau Giả sử host A gửi một datagram tới host F. Hãy cho biết đâu là thông tin địa chỉ MAC và IP được đóng gói trong frame gửi từ A đến bên trái của Router 1 trong trường hợp này?",
+        "options": [
+          "MAC nguồn 00-00-00-00-00-00 · IP nguồn 111.111.111.001\nMAC đích 22-22-22-22-22-22 · IP đích 133.333.333.003",
+          "MAC nguồn 00-00-00-00-00-00 · IP nguồn 111.111.111.001\nMAC đích 22-22-22-22-22-22 · IP đích 111.111.111.002",
+          "MAC nguồn 00-00-00-00-00-00 · IP nguồn 111.111.111.001\nMAC đích 99-99-99-99-99-99 · IP đích 111.111.111.002",
+          "MAC nguồn 88-88-88-88-88-88 · IP nguồn 111.111.111.001\nMAC đích 55-55-55-55-55-55 · IP đích 111.111.111.002"
+        ],
+        "figure": "1.42"
+      },
+      {
+        "n": "43",
+        "page": 7,
+        "stem": "Cho mô hình network gồm có 6 host (được gán nhãn lần lượt là A, B, C, D, E, F) kết nối trực tiếp vào một switch (được gán nhãn S). Giả sử host A gửi một frame tới host C, host C phản hồi lại một frame tới host A; host A gửi một frame tới host B và host B cũng phản hồi lại một frame tới host A. Bạn hãy cho biết trong bảng MAC của S có bao nhiêu địa chỉ MAC được học, nếu biết rằng không có bất kỳ địa chỉ MAC nào ban đầu trong bảng MAC của S khi host A gửi frame cho host C.",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "n": "44",
+        "page": 7,
+        "stem": "Để tăng tính bảo mật trong việc truy cập những trang Web có thông tin nhạy cảm, người ta thường dùng giao thức HTTP ở dạng HTTPS, đây là giao thức?",
+        "options": [
+          "Kết hợp với SSL",
+          "Kết hợp với IPsec",
+          "Bắt buộc phải dùng chữ ký điện tử",
+          "Người sử dụng phải cung cấp Private key"
+        ]
+      },
+      {
+        "n": "45",
+        "page": 8,
+        "stem": "Để chuyển một gói tin đến đúng ứng dụng chạy trên một máy tính, địa chỉ nào sau đây cần phải được xem xét:",
+        "options": [
+          "MAC address",
+          "IP address",
+          "Port address",
+          "Cả A, B, C đều sai"
+        ]
+      },
+      {
+        "n": "46",
+        "page": 8,
+        "stem": "Giả sử có một gói tin ở tầng Mạng có kích thước 3000 byte được chuyển sang một mạng có MTU là 1500 byte. Vậy, gói tin sẽ được phân thành bao nhiêu gói tin nhỏ hơn?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "n": "47",
+        "page": 8,
+        "stem": "Tất cả các cổng trên hai switch đang ở chế độ access và cùng thuộc VLAN 1. Với các IP sau, phát biểu nào đúng?",
+        "options": [
+          "Laptop 1 và 3 không “ping” thấy nhau.",
+          "Laptop 3 và 4 “ping” thấy nhau.",
+          "Laptop 1 và 4 không “ping” thấy nhau.",
+          "Có 2 mạng LAN riêng biệt trong sơ đồ trên."
+        ],
+        "rows": [
+          [
+            "Laptop",
+            "Địa chỉ IP"
+          ],
+          [
+            "1",
+            "192.168.1.10/16"
+          ],
+          [
+            "2",
+            "192.168.2.20/16"
+          ],
+          [
+            "3",
+            "192.168.1.30/16"
+          ],
+          [
+            "4",
+            "192.168.2.40/16"
+          ]
+        ],
+        "figure": "1.47"
+      },
+      {
+        "n": "48",
+        "page": 8,
+        "stem": "Một dạng kết nối cho phép gởi và nhận thông tin, nhưng không thể thực hiện cùng lúc đồng thời cả 2 chiều, được gọi là:",
+        "options": [
+          "Half-duplex",
+          "Full-duplex",
+          "Simplex",
+          "Cả A, B, C đều sai"
+        ]
+      },
+      {
+        "n": "49",
+        "page": 8,
+        "stem": "Trong phương pháp mã khóa công khai (public-key algorithm), Bob muốn gởi thông điệp bí mật và người nhận chỉ là Alice. Để thực hiện việc này, Bob phải dùng đến:",
+        "options": [
+          "Public-key của Alice",
+          "Private-key của Alice",
+          "Public-key của Bob",
+          "Private-key của Bob"
+        ]
+      },
+      {
+        "n": "50",
+        "page": 8,
+        "stem": "Thực hiện bắt gói dùng Wireshark, thông tin cụ thể của một gói tin như hình bên dưới. Chọn phát biểu ĐÚNG:",
+        "options": [
+          "Địa chỉ IP của máy nhận gói tin là 172.28.13.99, địa chỉ IP của máy gửi gói tin là 74.125.128.83.",
+          "Gói tin được gửi trên port 443 của máy có địa chỉ IP 172.28.13.99.",
+          "Máy gửi sử dụng giao thức TCP, máy nhận sử dụng giao thức UDP.",
+          "Máy có địa chỉ IP 172.28.13.99 đã nhận được byte có số thứ tự 2860 của gói tin được gửi từ máy có địa chỉ IP 74.125.128.83."
+        ],
+        "figure": "1.50"
+      },
+      {
+        "n": "51",
+        "page": 9,
+        "stem": "Cơ chế truyền một-tới-nhiều (one-to-many) giữa một nguồn và một nhóm xác định được gọi là",
+        "options": [
+          "Unicast",
+          "Multicast",
+          "Broadcast",
+          "Anycast"
+        ]
+      },
+      {
+        "n": "52",
+        "page": 9,
+        "stem": "Lệnh nào sau đây cho ta thấy được địa chỉ vật lý của card mạng (NIC) trong MS Windows?",
+        "options": [
+          "ifconfig",
+          "ipconfig /?",
+          "ipconfig /all",
+          "ipconfig /renew"
+        ]
+      },
+      {
+        "n": "53",
+        "page": 9,
+        "stem": "Giao thức tầng liên kết (link layer) có thể cung cấp những dịch vụ nào trong các dịch vụ sau đây?",
+        "options": [
+          "Đóng khung dữ liệu (Framing)",
+          "Đường truy cập (Link access)",
+          "Phát hiện lỗi (Error detection)",
+          "Cả (A), (B) và (C) đều đúng"
+        ]
+      },
+      {
+        "n": "54",
+        "page": 9,
+        "stem": "Dịch vụ nào trong các dịch vụ sau có trong tầng liên kết (link-layer) và cũng có trong dịch vụ của tầng mạng (network layer) và tầng vận chuyển (transport layer)",
+        "options": [
+          "Truyền dữ liệu tin cậy",
+          "Kết nối có hướng",
+          "Kiểm soát đụng độ",
+          "Phát hiện lỗi và sữa lỗi"
+        ]
+      },
+      {
+        "n": "55",
+        "page": 9,
+        "stem": "Khi người sử dụng gõ vào trình duyệt web “http://www.test.com:8080”, chỉ số 8080 cho biết:",
+        "options": [
+          "Cổng muốn kết nối trên server là 8080",
+          "Cổng của client là 8080",
+          "Cổng của server là 80, cổng của client là 80",
+          "Cổng lớn nhất sử dụng cho kết nối là 8080"
+        ]
+      },
+      {
+        "n": "56",
+        "page": 9,
+        "stem": "Các thông điệp ICMP được gửi đi trong gói tin của giao thức:",
+        "options": [
+          "TCP",
+          "UDP",
+          "IP",
+          "FTP"
+        ]
+      },
+      {
+        "n": "57",
+        "page": 9,
+        "stem": "Trong hệ thống cơ sở dữ liệu của DNS, bản ghi (resource records) loại nào giúp phân giải từ hostname sang địa chỉ IP?",
+        "options": [
+          "A",
+          "NS",
+          "CNAME",
+          "MX"
+        ]
+      },
+      {
+        "n": "58",
+        "page": 9,
+        "stem": "SMTP sử dụng giao thức nào dưới đây của tầng Vận chuyển (Transport) để truyền tải email?",
+        "options": [
+          "TCP",
+          "UDP",
+          "FTP",
+          "RCTP"
+        ]
+      },
+      {
+        "n": "59",
+        "page": 9,
+        "stem": "Khi thực thi, dòng lệnh Java sau sẽ làm gì?",
+        "options": [
+          "Tạo ra một TCP socket ở cổng 9876",
+          "Tạo ra một TCP socket ở cổng 6789",
+          "Tạo ra một UDP socket ở cổng 9876",
+          "Tạo ra một UDP socket ở cổng 6789"
+        ],
+        "sample": "DatagramSocket xsocket = new DatagramSocket(9876);"
+      },
+      {
+        "n": "60",
+        "page": 9,
+        "stem": "Dạng hàng đợi nào trong số này: FIFO, Priority, Round Robin (RR) và Weighted Fair Queueing (WFQ), đảm bảo rằng tất cả các gói được gởi đi theo thứ tự mà chúng đến?",
+        "options": [
+          "FIFO",
+          "Priority",
+          "Round Robin (RR)",
+          "WFQ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "KHMT 2018–2019 · Mã đề 0132 · Bản 1",
+    "questions": [
+      {
+        "n": "1",
+        "page": 2,
+        "stem": "Một thông điệp (message) có kích thước 200 bytes được gửi thông qua mạng internet theo mô hình TCP/IP protocol. Giả sử rằng kích thước của header được thêm vào gói tin khi đi qua mỗi tầng là 20 bytes. Bạn hãy cho biết tổng số bytes tầng vật lý nhận được trước khi gửi đi là bao nhiêu?",
+        "options": [
+          "200 bytes",
+          "240 bytes",
+          "260 bytes",
+          "280 bytes"
+        ]
+      },
+      {
+        "n": "2",
+        "page": 2,
+        "stem": "Trong các giao thức: UDP, TCP, IP, Ethernet giao thức nào có khả năng kiểm tra lỗi và gửi lại gói tin?",
+        "options": [
+          "UDP",
+          "TCP",
+          "IP",
+          "Ethernet"
+        ]
+      },
+      {
+        "n": "3",
+        "page": 2,
+        "stem": "Giả sử ta có một gói tin truyền từ host A đến host B thông qua hai bộ chuyển mạch (switch) lắp nối tiếp nhau. Tốc độ truyền dữ liệu từ host A đến switch và từ switch về host B là R, tốc độ truyền dữ liệu giữa hai switch gấp 3 lần tốc độ truyền dữ liệu từ host đến switch. Giả sử rằng switch hoạt động theo cơ chế “store-and-forward packet switching”. Bạn hãy cho biết tổng thời gian để chuyển hết gói tin có chiều dài L từ A đến B là bao nhiêu? (bỏ qua tất các thời gian trễ tại switch và thời gian lan truyền tín hiệu trong dây dẫn)",
+        "options": [
+          "L /5R",
+          "7L/3R",
+          "5R /L",
+          "7R/5L"
+        ]
+      },
+      {
+        "n": "4",
+        "page": 2,
+        "stem": "Những thiết bị nào trong các thiết bị sau thuộc vùng ngoại vi mạng (network edge)",
+        "options": [
+          "Máy tính (computer), Điện thoại thông minh (smartphone), Laptop",
+          "Máy tinh (computer), Bộ chuyển mạch (switch), Bộ định tuyến (router)",
+          "Điện thoại thông minh (smartphone), Điểm đa truy cập (access point), Bộ định tuyến (router)",
+          "Bộ chuyển mạch (switch), Dây dẫn, Bộ định tuyến (router)"
+        ]
+      },
+      {
+        "n": "5",
+        "page": 2,
+        "stem": "Mất bao nhiêu thời gian để chuyển một đoạn dữ liệu có kích thước 1 280 000 bits từ host A sang host B trong network? Giả sử rằng tất cả các đường truyền trong network sử dụng phương thức chia kênh truyền theo thời gian (TDM) với 24 khung thời gian và tốc độ đường truyền là 7,680 Mbps (bỏ qua thời gian thiết lập kết nối từ host A đến host B).",
+        "options": [
+          "0.17 giây",
+          "4 giây",
+          "10 giây",
+          "17 giây"
+        ]
+      },
+      {
+        "n": "6",
+        "page": 2,
+        "stem": "Giả sử rằng có một nhóm 4 người sử dụng chung kênh truyền với tốc độ đường truyền là R Mbps, nhưng khi sử dụng kênh truyền thì tốc độ của một người dùng chỉ đạt R/4 Mbps và thời gian của một người sử dụng kênh truyền là 30%. Bạn hãy cho biết xác suất tại một thời điểm bất kỳ nào đó mà cả 4 người đều đồng thời sử dụng kênh tuyền là bằng bao nhiêu?",
+        "options": [
+          "0.0256",
+          "0.0081",
+          "0.3",
+          "0.09"
+        ]
+      },
+      {
+        "n": "7",
+        "page": 2,
+        "stem": "Trong một mạng (network), một tiến trình (process) đang chạy trên một thiết bị đầu cuối (host A) sử dụng thông tin nào trong các thông tin sau để xác định một tiến trình (process) đang chạy ở một thiết bị đầu cuối khác (host B).",
+        "options": [
+          "IP của host A và cổng (port) của socket trong process đang chạy ở host A",
+          "IP của host B và cổng (port) của socket trong process đang chạy ở host B",
+          "Cổng (port) của socket trong process đang chạy ở máy A",
+          "Cổng (port) của socket trong process đang chạy ở máy B"
+        ]
+      },
+      {
+        "n": "8",
+        "page": 3,
+        "stem": "Sử dụng phần mềm Wireshark để bắt gói tin ta thu được thông tin của gói tin (gói tin trong khung hình chữ nhật) như sau: Bạn hãy cho biết phát biểu nào sau đâu là đúng",
+        "options": [
+          "Đây là gói tin gửi yêu cầu nội dung của một trang Web",
+          "Đây là gói tin được sử dụng trong quá trình tạo kết nối",
+          "Đây là gói tin được sử dụng trong quá trình yêu cầu ngắt kết nối",
+          "Đây là gói tin quảng bá (broadcast)"
+        ],
+        "figure": "2.8"
+      },
+      {
+        "n": "9",
+        "page": 3,
+        "stem": "An có địa chỉ email tại máy chủ mail A, Bình có địa chỉ email tại máy chủ mail B. An sử dụng trình duyệt Web để truy cập vào email của mình và gửi email cho Bình. Bình sử dụng chương trình đọc mail có sử dụng giao thức POP3 để truy cập vào mail server của mình. Bạn hãy cho biết phát biểu nào sau đây có thể miêu tả đúng nhất về quá trình gửi và đọc email này.",
+        "options": [
+          "Email của An được gửi từ máy chủ mail A đến máy chủ mail B thông qua giao thức SMTP, ngay sau khi nhận được email, máy chủ mail B gửi nội dung email đến chương trình đọc mail của Bình thông qua giao thức POP3.",
+          "Email của An được gửi từ máy chủ mail A đến máy chủ mail B thông qua giao thức SMTP, ngay sau khi nhận được email, máy chủ mail B gửi nội dung email đến chương trình đọc mail của Bình thông qua giao thức HTTP hoặc HTTPS khi có yêu cầu từ chương trình đọc email.",
+          "Email của An được trình duyệt Web gửi lên máy chủ mail A thông qua giao thức HTTP hoặc HTTPS. Máy chủ mail A sẽ gửi nội dung email đến máy chủ mail B thông qua giao thức SMTP. Sau đó máy chủ mail B sẽ chuyển mail đến chương trình đọc mail của Bình thông qua giao thức POP3.",
+          "Email của An được trình duyệt Web gửi lên máy chủ mail A thông qua giao thức HTTP hoặc HTTPS. Máy chủ mail A sẽ gửi nội dung email đến máy chủ mail B thông qua giao thức SMTP. Sau đó máy chủ mail B sẽ chuyển mail đến chương trình đọc mail của Bình thông qua giao thức HTTPS hoặc HTTPS."
+        ]
+      },
+      {
+        "n": "10",
+        "page": 3,
+        "stem": "Cho model như hình sau: Bạn hãy cho biết đây có thể là model của ứng dụng nào trong các ứng dụng sau",
+        "options": [
+          "FTP",
+          "Web Server",
+          "Skype",
+          "Torrent"
+        ],
+        "figure": "2.10"
+      },
+      {
+        "n": "11",
+        "page": 3,
+        "stem": "Ứng dụng DNS sử dụng giao thức nào ở tầng Vận Chuyển?",
+        "options": [
+          "TCP",
+          "UDP",
+          "TCP hoặc UDP",
+          "DNS protocol"
+        ]
+      },
+      {
+        "n": "12",
+        "page": 3,
+        "stem": "Lệnh nslookup thihockymmt.hcmut.edu.vn cho kết quả bên dưới. Có thể kết luận điều gì?",
+        "options": [
+          "Địa chỉ IP 172.28.211.1 là của máy tính hiện tại",
+          "Địa chỉ IP 172.28.211.1 là của DNS server trả lời câu truy vấn",
+          "Địa chỉ IP 172.28.211.1 là của domain thihockymmt.hcmut.edu.vn",
+          "Domain thihockymmt.hcmut.edu.vn còn có tên khác là wifi-cse.hcmut.edu.vn"
+        ],
+        "sample": "Server: wifi-cse.hcmut.edu.vn\nAddress: 172.28.211.1\n*** wifi-cse.hcmut.edu.vn can't find thihockymmt.hcmut.edu.vn: Non-existent domain"
+      },
+      {
+        "n": "13",
+        "page": 4,
+        "stem": "Host A gửi 2 phân đoạn (segment) TCP back to back đến host B thông qua kết nối TCP. Phân đoạn thứ nhất có SEQ là 190, phân đoạn thứ 2 có SEQ là 210. Giả sử rằng phân đoạn thức nhất bị mất, phân đoạn thức 2 đến được host B. Bạn hãy cho biết giá trị của ACK phản hồi về máy A sau khi máy B nhận được phân đoạn thứ 2?",
+        "options": [
+          "190",
+          "210",
+          "20",
+          "Giá trị bất kỳ"
+        ]
+      },
+      {
+        "n": "14",
+        "page": 4,
+        "stem": "Chọn phát biểu đúng",
+        "options": [
+          "Kích thước của Receive Window (rwnd) trong phân đoạn TCP sẽ không thay đổi trong suốt thời gian kết nối.",
+          "Kích thước của Receive Window (rwnd) được lưu trong header của phân đoạn TCP.",
+          "Khi gửi một file có kích thước lớn từ host A đến host B qua kết nối TCP. Nếu SEQ của một gói tin có giá trị n thì SEQ của gói tin ngay sau nó phải có giá trị n + 1.",
+          "Giả sử rằng giá trị cuối cùng của SampleRTT trong kết nối TCP bằng 2, thì giá trị hiện tại của TimeoutInterval của kết nối TCP này phải lớn hơn 2."
+        ]
+      },
+      {
+        "n": "15",
+        "page": 4,
+        "stem": "Khi gửi một file có kích thước L = 2¹⁶ bytes từ host A sang host B thông qua kết nối TCP với kích thước lớn nhất của phân đoạn (MSS) là 512 bytes và tổng số bytes mào đầu (header) được thêm vào mỗi gói tin trong quá trình gửi dữ liệu là 56 bytes. Bạn hãy cho biết tổng số bytes được gửi từ host A sang host B trong trường hợp này là bao nhiêu?",
+        "options": [
+          "65536 bytes",
+          "65592 bytes",
+          "72704 bytes",
+          "70720 bytes"
+        ]
+      },
+      {
+        "n": "16",
+        "page": 4,
+        "stem": "Bạn hãy cho biết giá trị EstimatedRTT là bao nhiêu, nếu ta biết được giá trị của SampleRTT là 106 ms, alpha = 0,125 và EstimatedRTT của lần gửi gói tin trước đó là 100ms?",
+        "options": [
+          "120,99 ms",
+          "100,75 ms",
+          "5,06 ms",
+          "103,15 ms"
+        ]
+      },
+      {
+        "n": "17",
+        "page": 4,
+        "stem": "Giả sử DNS server có địa chỉ IP là X nhận được một yêu cầu từ DNS client thông qua UDP datagram và server cũng phản hồi lời yêu cầu đó bằng một gói tin thông qua UDP datagram. Nếu client B sử dụng IP giả mạo Y của một DNS client khác thay vì địa chỉ IP của mình là Z thì DNS server sẽ gửi gói tin phản hồi về IP nào?",
+        "options": [
+          "IP Y",
+          "DNS Server không gửi được gói tin về client vì xác định được IP giả mạo",
+          "IP Z",
+          "DNS server không phản hồi vì DNS server không sử dụng giao thức UDP"
+        ]
+      },
+      {
+        "n": "18",
+        "page": 4,
+        "stem": "UDP header có giá trị ở dạng hexa như sau: CB84000D001C001C Bạn hãy cho biết giá trị của cổng nguồn (source port) trong trường hợp này là bao nhiêu?",
+        "options": [
+          "8400",
+          "84",
+          "52100",
+          "3201"
+        ]
+      },
+      {
+        "n": "19",
+        "page": 4,
+        "stem": "UDP header có giá trị ở dạng hexa như sau: CB84000D001C001C. Bạn hãy cho biết tổng kích thước của gói tin UDP trong trường hợp này là bao nhiêu?",
+        "options": [
+          "8",
+          "10",
+          "28",
+          "18"
+        ]
+      },
+      {
+        "n": "20",
+        "page": 4,
+        "stem": "Kích thước của gói tin UDP không thể lớn hơn bao nhiêu bytes?",
+        "options": [
+          "1028 bytes",
+          "2048 bytes",
+          "6000 bytes",
+          "65536 bytes"
+        ]
+      },
+      {
+        "n": "21",
+        "page": 4,
+        "stem": "Trường dữ liệu nào có trong header của UDP và cả trong header của TCP?",
+        "options": [
+          "Cổng nguồn, cổng đích và checksum",
+          "Cổng nguồn, cổng đích và số ACK",
+          "Cổng nguồn, cổng đích và số SEG",
+          "Cổng nguồn, cổng đích và chiều dài của header"
+        ]
+      },
+      {
+        "n": "22",
+        "page": 4,
+        "stem": "UDP socket có thể nhận dữ liệu từ:",
+        "options": [
+          "Chỉ một UDP socket",
+          "Nhiều UDP socket",
+          "Chỉ một TCP socket",
+          "TCP hoặc UDP socket"
+        ]
+      },
+      {
+        "n": "23",
+        "page": 5,
+        "stem": "Áp dụng thuật toán Dijkstra trên sơ đồ. Đường đi ngắn nhất từ Z đến U là đường nào?",
+        "options": [
+          "Z → Y → T → U",
+          "Z → Y → V → U",
+          "Z → X → W → U",
+          "Z → X → V → U"
+        ],
+        "figure": "2.23"
+      },
+      {
+        "n": "24",
+        "page": 5,
+        "stem": "Router có bốn cổng đánh số 0 đến 3. Khi một gói tin có địa chỉ IP của đích đến là 200.23.24.170 đi vào router thì sẽ được router chuyển qua interface nào?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "Dải đích (32 bit)",
+            "Cổng"
+          ],
+          [
+            "11001000 00010111 00010000 00000000\n→ 11001000 00010111 00010111 11111111",
+            "0"
+          ],
+          [
+            "11001000 00010111 00011000 00000000\n→ 11001000 00010111 00011000 11111111",
+            "1"
+          ],
+          [
+            "11001000 00010111 00011001 00000000\n→ 11001000 00010111 00011111 11111111",
+            "2"
+          ],
+          [
+            "Khác",
+            "3"
+          ]
+        ]
+      },
+      {
+        "n": "25",
+        "page": 5,
+        "stem": "Hãy cho biết sự khác nhau cơ bản giữa router và link-layer switch:",
+        "options": [
+          "Địa chỉ MAC được sử dụng trong việc xác định cổng ra của gói tin trong link-layer switch. Địa chỉ IP đích được sử dụng trong việc xác định cổng ra của gói tin trong router",
+          "Bảng liên kết giữa địa chỉ MAC và cổng ra trong link-layer switch do nhà quản trị mạng thiết lập. Bảng định tuyến trong router luôn luôn được tạo ra bằng giải thuật RIP.",
+          "Trong link-layer switch cổng ra của gói tin được xác định ngẫu nhiên. Trong router địa chỉ IP của cổng nguồn được sử dụng trong việc xác định cổng ra của gói tin",
+          "Router là một tên gọi khác của link-layer switch."
+        ]
+      },
+      {
+        "n": "26",
+        "page": 5,
+        "stem": "Hãy cho biết đâu là 3 chức năng quan trọng trong virtual-circuit network?",
+        "options": [
+          "call setup, forwarding và routing",
+          "forwarding, routing và sending",
+          "sending, network control và congestion control",
+          "Không tồn tại virtual-circuit network"
+        ]
+      },
+      {
+        "n": "27",
+        "page": 5,
+        "stem": "Giao thức OSPF (Open Shortest Path First) sử dụng giải thuật:",
+        "options": [
+          "Distance vector",
+          "Link state",
+          "Cả Distance vector và Link state",
+          "Không sử dụng các giải thuật trên"
+        ]
+      },
+      {
+        "n": "28",
+        "page": 5,
+        "stem": "Phát biểu nào sau đây SAI khi nói về IPv6 header:",
+        "options": [
+          "Độ dài của IPv6 header không thay đổi so với độ dài của IPv4.",
+          "Header của IPv6 có ít trường dữ liệu hơn header của IPv4.",
+          "Header của IPv6 sử dụng 128 bit để chứa địa chỉ của nguồn.",
+          "Cả (A), (B) và (C) đều đúng."
+        ]
+      },
+      {
+        "n": "29",
+        "page": 5,
+        "stem": "Cookies thường không dùng để chứa nội dung gì trong các nội dung sau?",
+        "options": [
+          "Thông tin ủy quyền",
+          "Mã lỗi trả về từ phía máy chủ",
+          "Giỏ mua sắm trực tuyến",
+          "Trạng thái phiên làm việc người dùng (Web e-mail)"
+        ]
+      },
+      {
+        "n": "30",
+        "page": 6,
+        "stem": "Phát biểu nào sau đây là ĐÚNG khi đề cập đến giao thức định tuyến RIP:",
+        "options": [
+          "Router sẽ gửi gói tin quảng bá thông tin định tuyến đến tất cả các router khác trong cùng AS",
+          "Router chỉ gửi gói tin quảng bá thông tin định tuyến đến các router hàng xóm của nó",
+          "Router sẽ gửi gói tin quảng bá thông tin định tuyến ra các router ngoài AS",
+          "Router chỉ gửi gói tin quảng bá thông tin cho những router nào mới gia nhập vào AS"
+        ]
+      },
+      {
+        "n": "31",
+        "page": 6,
+        "stem": "Địa chỉ IP đầu và địa chỉ IP cuối của một network tương ứng là 146.102.29.0 và 146.102.32.255. Bạn hãy cho biết số lượng IP trong network trên là bao nhiêu?",
+        "options": [
+          "255",
+          "256",
+          "512",
+          "1024"
+        ]
+      },
+      {
+        "n": "32",
+        "page": 6,
+        "stem": "Cho địa chỉ IP 12.23.24.78/8. Bạn hãy cho biết đâu là subnet mask của IP trên?",
+        "options": [
+          "255.255.255.0",
+          "255.255.0.0",
+          "255.0.0.0",
+          "0.0.0.255"
+        ]
+      },
+      {
+        "n": "33",
+        "page": 6,
+        "stem": "Cho network như hình sau: Giả sử đây là mạng chuyển mạch (virtual circuit network). Bạn hãy cho biết forwarding table nào dưới đây trong router A, sao cho tất cả các gói tin đi từ H1 đến H3 phải đi qua interface 3 trong khi đó tất cả các gói tin từ H2 đi tới H3 phải đi qua interface 4. Mỗi cặp số trong đáp án ghi (cổng, mã VC), theo chiều vào → ra.",
+        "options": [
+          "Không thể thiết lập forwarding table thỏa mãn điều kiện trên",
+          "(1, 24) → (3, 31)\n(2, 13) → (4, 22)",
+          "(3, 12) → (1, 22)\n(4, 23) → (2, 18)",
+          "(3, 12) → (3, 22)\n(3, 23) → (4, 18)"
+        ],
+        "figure": "2.33"
+      },
+      {
+        "n": "34",
+        "page": 6,
+        "stem": "Địa chỉ IP trong một dãy IP là 110.23.120.14/20. Bạn hãy cho biết đâu là địa chỉ IP đầu của network",
+        "options": [
+          "110.23.120.0/20",
+          "110.23.112.0/20",
+          "110.23.120.14/20",
+          "110.23.112.14/20"
+        ]
+      },
+      {
+        "n": "35",
+        "page": 6,
+        "stem": "Địa chỉ IP trong một dãy IP là 110.23.120.14/20. Bạn hãy cho biết đâu là địa chỉ IP cuối của network",
+        "options": [
+          "110.23.120.255/20",
+          "110.23.127.255/20",
+          "110.23.120.14/20",
+          "110.23.112.255/20"
+        ]
+      },
+      {
+        "n": "36",
+        "page": 6,
+        "stem": "Đâu không phải là format của IPv4",
+        "options": [
+          "11.10.10.20",
+          "111.56.45.78",
+          "221.34.7.8",
+          "192.168.256.255"
+        ]
+      },
+      {
+        "n": "37",
+        "page": 6,
+        "stem": "Địa chỉ IP nào trong các địa chỉ IP sau thuộc Class C",
+        "options": [
+          "227.12.14.87",
+          "200.14.56.22",
+          "14.23.120.8",
+          "252.5.15.111"
+        ]
+      },
+      {
+        "n": "38",
+        "page": 6,
+        "stem": "Câu lệnh nào trong các câu lệnh sau có thể được sử dụng để cấu hình định tuyến RIP trong router",
+        "options": [
+          "rip router",
+          "network 192.168.1.0",
+          "the end",
+          "show running-config"
+        ]
+      },
+      {
+        "n": "39",
+        "page": 7,
+        "stem": "Số hop tối đa mà gói tin định tuyến RIP có thể đi được là bao nhiêu?",
+        "options": [
+          "10",
+          "15",
+          "25",
+          "không xác định"
+        ]
+      },
+      {
+        "n": "40",
+        "page": 7,
+        "stem": "Giao thức định tuyến nào trong các giao thức sau có thể được sử dụng trong các router thuộc AS khác nhau?",
+        "options": [
+          "RIP",
+          "OSPF",
+          "BGP",
+          "IP"
+        ]
+      },
+      {
+        "n": "41",
+        "page": 7,
+        "stem": "Câu lệnh nào trong các câu lệnh sau được sử dụng để cấu hình định tuyến theo giao thức OSPF trong router cho network 172.28.1.0/24?",
+        "options": [
+          "network 172.28.1.0 255.255.255.0",
+          "network 172.28.1.0 0.0.0.255",
+          "network 172.28.1.0",
+          "network 172.28.1.0 24"
+        ]
+      },
+      {
+        "n": "42",
+        "page": 7,
+        "stem": "Câu lệnh nào có thể được sử dụng để hiển thị thông tin chung về các tiến trình định tuyến OSPF (OSPF routing processes) của router?",
+        "options": [
+          "show interface brief",
+          "show ospf",
+          "show ospf neighbor",
+          "show ospf interface"
+        ]
+      },
+      {
+        "n": "43",
+        "page": 7,
+        "stem": "Trong khi cấu hình định tuyến theo OSPF ta sử dụng câu lệnh: network 192.168.0.0 0.0.0.3. Bạn hãy cho biết có bao nhiêu IP được đưa vào tiến trình đinh tuyến OSPF trong hợp này?",
+        "options": [
+          "2",
+          "3",
+          "65534",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "44",
+        "page": 7,
+        "stem": "Giả sử rằng X là số của vlan (vlan number). Câu lệnh nào có thể được sử dụng trong quá trình cấu hình VLAN cho interface?",
+        "options": [
+          "vlan X",
+          "switchport access vlan X",
+          "vlan name",
+          "show vlan X"
+        ]
+      },
+      {
+        "n": "45",
+        "page": 7,
+        "stem": "Trong bốn dòng được đánh số của kết quả show ip route, dòng nào cho biết router đã học tuyến qua OSPF?",
+        "options": [
+          "dòng 1",
+          "dòng 2",
+          "dòng 3",
+          "dòng 4"
+        ],
+        "figure": "2.45"
+      },
+      {
+        "n": "46",
+        "page": 7,
+        "stem": "Địa chỉ IPv6 nào sau đây hợp lệ?",
+        "options": [
+          "2043::1685:2123::1428:57ab",
+          "2043:99:ab:1:99:2:1:9",
+          "2043:1428:57ab:1685:2123:1428:57ab",
+          "2043:99:ab:1:99:2:1:9h"
+        ]
+      },
+      {
+        "n": "47",
+        "page": 7,
+        "stem": "Nguyên nhân nào sau đây có thể dẫn đến sự mất gói và độ trễ trong bộ định tuyến?",
+        "options": [
+          "Các gói tin cạnh tranh nhau trong qua trình truyền tải",
+          "Tốc độ đầu vào vượt quá tốc độ đầu ra",
+          "Bộ định tuyến không tương thích với các thiết bị còn lại",
+          "Trong mạng có quá nhiều thiết bị sử dụng mạng"
+        ]
+      },
+      {
+        "n": "48",
+        "page": 7,
+        "stem": "Trong mạng Ethernet sử dụng CSMA/CD sau lần đụng độ thứ 4 thì xác suất để một node chọn hệ số K = 2 là bao nhiêu?",
+        "options": [
+          "1/2",
+          "1/16",
+          "1/4",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "49",
+        "page": 7,
+        "stem": "Trong mạng Ethernet sử dụng CSMA/CD sau lần đụng độ thứ 5, nếu một node chọn K = 8 thì thời gian chờ của node đó là bao nhiêu nếu tốc độ mạng là 5 Mbps?",
+        "options": [
+          "8,01 micro giây",
+          "104,2 micro giây",
+          "819,2 micro giây",
+          "200,4 micro giây"
+        ]
+      },
+      {
+        "n": "50",
+        "page": 7,
+        "stem": "Không gian địa chỉ IPv6 có thể có là bao nhiêu?",
+        "options": [
+          "2³²",
+          "2⁴⁸",
+          "2⁶⁴",
+          "2¹²⁸"
+        ]
+      },
+      {
+        "n": "51",
+        "page": 7,
+        "stem": "Kích thước nhỏ nhất của Ethernet frame là bao nhiêu?",
+        "options": [
+          "18 bytes",
+          "46 bytes",
+          "64 bytes",
+          "128 bytes"
+        ]
+      },
+      {
+        "n": "52",
+        "page": 8,
+        "stem": "Bạn hãy cho biết đâu là địa chỉ đích multicast trong các địa chỉ Ethernet MAC sau đây?",
+        "options": [
+          "4A:30:10:21:10:1A",
+          "47:20:1B:2E:08:EE",
+          "FF:FF:FF:FF:FF:FF",
+          "00.00.00.00.00.00"
+        ]
+      },
+      {
+        "n": "53",
+        "page": 8,
+        "stem": "Phương pháp truy cập nào được sử dụng trong Standard Ethernet?",
+        "options": [
+          "CSMA",
+          "CSMA/CD",
+          "CSMA/CA",
+          "CSMA/AB"
+        ]
+      },
+      {
+        "n": "54",
+        "page": 8,
+        "stem": "Phương pháp truy cập nào được sử dụng trong Wireless LAN?",
+        "options": [
+          "CSMA",
+          "CSMA/CD",
+          "CSMA/CA",
+          "CSMA/AB"
+        ]
+      },
+      {
+        "n": "55",
+        "page": 8,
+        "stem": "Trong định dạng tổng quát, một frame dữ liệu 802.11 có tối đa bao nhiêu trường địa chỉ?",
+        "options": [
+          "0",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "n": "56",
+        "page": 8,
+        "stem": "Trojan có thể được lây nhiễm như thế nào?",
+        "options": [
+          "Là phần ẩn của một phần mềm hữu dụng khi người dùng cài đặt",
+          "Lây nhiễm qua việc nhận thụ động đối tượng và có thể tự kích hoạt bản thân",
+          "Lây nhiễm qua việc nhận các đối tượng (vd: tệp đính kèm trong e-mail), chạy độc lập và chủ động",
+          "Trojan không lây nhiễm"
+        ]
+      },
+      {
+        "n": "57",
+        "page": 8,
+        "stem": "Được biết, giải thuật mã hóa công khai (public key cryptography) được sử dụng để tạo ra chữ ký số. Trong qui trình này, khóa nào (công khai (public key), cá nhân (private key)) được sử dụng để tạo ra chữ ký?",
+        "options": [
+          "Công khai",
+          "Cả hai khóa đều được sử dụng",
+          "Cá nhân",
+          "Không khóa nào được sử dụng"
+        ]
+      },
+      {
+        "n": "58",
+        "page": 8,
+        "stem": "Secure Socket Layer (SSL) sử dụng?",
+        "options": [
+          "Duy nhất giải thuật Public-key",
+          "Sử dụng cả hai giải thuật Public-key và Symmetric-key",
+          "Duy nhất giải thuật Symmetric-key",
+          "Không sử dụng cả Public-key lẫn Symmetric-key"
+        ]
+      },
+      {
+        "n": "59",
+        "page": 8,
+        "stem": "Giả sử có một nhóm N người. Mỗi người trong nhóm muốn giao tiếp với ( N – 1 ) người khác bằng cách sử dụng mã hóa khóa đối xứng. Tất cả các dữ liệu trao đổi giữa bất kỳ hai người bất kỳ m, n đều hiển thị cho tất cả những người khác trong nhóm N người này nhưng không ai khác ngoại trừ hai người m, n này có thể giải mã được giao tiếp. Bạn hãy cho biết có ít nhất bao nhiêu khóa được sử dụng trong hệ thống?",
+        "options": [
+          "N",
+          "N*(N-1)/2",
+          "2N",
+          "1"
+        ]
+      },
+      {
+        "n": "60",
+        "page": 8,
+        "stem": "Giả sử có một nhóm N người. Mỗi người trong nhóm muốn giao tiếp với ( N – 1 ) người khác bằng cách sử dụng mã hóa khóa công khai. Tất cả các dữ liệu trao đổi giữa bất kỳ hai người bất kỳ m, n đều hiển thị cho tất cả những người khác trong nhóm N người này nhưng không ai khác ngoại trừ hai người m, n này có thể giải mã được giao tiếp. Bạn hãy cho biết có ít nhất bao nhiêu khóa được sử dụng trong hệ thống?",
+        "options": [
+          "N",
+          "N*(N-1)/2",
+          "2N",
+          "1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "CNTT366 · Bộ câu hỏi ôn tập có ghi chú",
+    "questions": [
+      {
+        "n": "1",
+        "page": 2,
+        "stem": "Phát biểu nào sau đây là mô tả tốt nhất về cách thức hoạt động (nói chung) của một router:",
+        "options": [
+          "Khi nhận được một packet, Router sẽ chuyển packet đó tới tất cả các mạng nối đến nó.",
+          "Khi nhận được một packet, Router đọc địa chỉ vật lý chứa trong packet và chuyển tiếp đi ở ngõ ra thích hợp.",
+          "Khi nhận được một packet, Router đọc địa chỉ tầng mạng chứa trong packet và chuyển tiếp đi ở ngõ ra thích hợp",
+          "Khi nhận được một packet, Router thay thế địa chỉ tầng mạng chứa trong packet bằng địa chỉ vật lý của nó và chuyển tiếp đi ở ngõ ra thích hợp."
+        ]
+      },
+      {
+        "n": "2",
+        "page": 2,
+        "stem": "Cho sơ đồ mạng như hình vẽ: Các giá trị của từng liên kết đại diện cho khoảng cách giữa các bộ định tuyến. Khi dùng thuật toán Dijkstra, con đường đi ngắn nhất từ A đến D tìm được là:",
+        "options": [
+          "A → B → C → D",
+          "A → E → F → D",
+          "A → C → D",
+          "Tất cả các câu trên đều sai."
+        ],
+        "figure": "3.2"
+      },
+      {
+        "n": "3",
+        "page": 2,
+        "stem": "Lựa chọn nào mô tả chính xác nhất chức năng của ARP?",
+        "options": [
+          "Được dùng ở tầng Datalink.",
+          "Dùng cho việc ánh xạ địa chỉ IP sang địa chỉ ở tầng Datalink(MAC) như địa chỉ Ethernet.",
+          "Dùng cho việc ánh xạ địa chỉ ở tầng Datalink như địa chỉ Ethernet sang địa chỉ IP.",
+          "Các câu trên đều đúng."
+        ]
+      },
+      {
+        "n": "4",
+        "page": 2,
+        "stem": "Thông tin nào sau đây là địa chỉ IPv4 hợp lệ:",
+        "options": [
+          "191.255.33.7",
+          "208.151.256.0",
+          "127.191.233.300",
+          "Tất cả đều đúng."
+        ]
+      },
+      {
+        "n": "5",
+        "page": 3,
+        "stem": "Địa chỉ IPv4 nào sau đây thuộc cùng một subnet với địa chỉ 192.168.1.28/27?",
+        "options": [
+          "192.168.1.98",
+          "192.168.1.65",
+          "192.168.1.40",
+          "192.168.1.10"
+        ]
+      },
+      {
+        "n": "6",
+        "page": 3,
+        "stem": "Địa chỉ IPv4 nào sau đây là hợp lệ cho một host thuộc mạng 172.28.2.128/255.255.255.192?",
+        "options": [
+          "172.28.2.30",
+          "172.28.2.126",
+          "172.28.2.190",
+          "172.28.2.240"
+        ]
+      },
+      {
+        "n": "7",
+        "page": 3,
+        "stem": "Địa chỉ IPv4 nào sau đây không thể dùng để gán cho một host thuộc mạng […]?",
+        "options": [
+          "10.0.129.1",
+          "10.0.126.0",
+          "10.0.94.255",
+          "10.0.65.10"
+        ]
+      },
+      {
+        "n": "8",
+        "page": 3,
+        "stem": "Dựa vào bảng định tuyến CIDR dưới đây, router chuyển gói có IP đích 135.46.63.10 đến đâu?",
+        "options": [
+          "Interface 0",
+          "Interface 1",
+          "Router 1",
+          "Router 2"
+        ],
+        "rows": [
+          [
+            "Mạng",
+            "Chặng kế tiếp"
+          ],
+          [
+            "135.46.56.0/22",
+            "Interface 0"
+          ],
+          [
+            "135.46.60.0/22",
+            "Interface 1"
+          ],
+          [
+            "192.53.40.0/23",
+            "Router 1"
+          ],
+          [
+            "Mặc định",
+            "Router 2"
+          ]
+        ]
+      },
+      {
+        "n": "9",
+        "page": 3,
+        "stem": "Dựa vào bảng định tuyến CIDR dưới đây, router chuyển gói có IP đích 192.53.43.10 đến đâu?",
+        "options": [
+          "Interface 0",
+          "Interface 1",
+          "Router 1",
+          "Router 2"
+        ],
+        "rows": [
+          [
+            "Mạng",
+            "Chặng kế tiếp"
+          ],
+          [
+            "135.46.56.0/22",
+            "Interface 0"
+          ],
+          [
+            "135.46.60.0/22",
+            "Interface 1"
+          ],
+          [
+            "192.53.40.0/23",
+            "Router 1"
+          ],
+          [
+            "Mặc định",
+            "Router 2"
+          ]
+        ]
+      },
+      {
+        "n": "10",
+        "page": 4,
+        "stem": "Đối với tầng Transport trong mô hình TCP/IP, phát biểu nào sau đây là sai:",
+        "options": [
+          "Port dùng để kết nối giữa các đối tượng client/server.",
+          "Port xác định ứng dụng truyền/ nhận dữ liệu.",
+          "Port được dùng cho UDP và TCP.",
+          "Port có giá trị từ 1 đến 1023."
+        ]
+      },
+      {
+        "n": "11",
+        "page": 4,
+        "stem": "Cổng nào sau đây không phải cổng mặc định của SMTP, POP3, FTP hay WWW?",
+        "options": [
+          "25",
+          "53",
+          "20",
+          "110"
+        ]
+      },
+      {
+        "n": "12",
+        "page": 4,
+        "stem": "Khi thực hiện lệnh nslookup www.vnn.vn , ta nhận được kết quả trả về là :",
+        "options": [
+          "Địa chỉ IP của tên miền www.vnn.vn",
+          "Địa chỉ của Name server quản lý domain vnn.com",
+          "Địa chỉ IP của Mail eXchange của www.vnn.vn",
+          "Các câu trên đều sai."
+        ]
+      },
+      {
+        "n": "13",
+        "page": 4,
+        "stem": "Cho biết kiểu truy vấn sử dụng với dịch vụ DNS khi Name Server cục bộ phải gởi các truy vấn đến từng Name Server khác nhau như Root Name Servers, Remote Name Servers, … khi nhận được một yêu cầu từ người dùng:",
+        "options": [
+          "Truy vấn lặp (iterated query).",
+          "Truy vấn đệ quy (recursive query).",
+          "Truy vấn đơn giản (simple query).",
+          "Các câu trên đều sai."
+        ]
+      },
+      {
+        "n": "14",
+        "page": 4,
+        "stem": "Tập lệnh nào sau đây được dùng khi tương tác với POP3 Server:",
+        "options": [
+          "USERNAME, PASS, LIST, RETR, QUIT",
+          "USERNAME, PASSWORD, LIST, QUIT",
+          "USER, PASSWORD, LIST, RETR, QUIT",
+          "USER, PASS, LIST, RETR, QUIT"
+        ]
+      },
+      {
+        "n": "15",
+        "page": 4,
+        "stem": "Trong giao thức HTTP 1.1, khi Web Server trả về một Response Message với giá trị trạng thái (status code) và để báo hiệu thành công thì giá trị trạng thái này nằm trong khoảng nào:",
+        "options": [
+          "200 – 299",
+          "300 – 399",
+          "400 – 499",
+          "500 – 599"
+        ]
+      },
+      {
+        "n": "16",
+        "page": 5,
+        "stem": "Trong giao thức HTTP 1.1, Web server trả về giá trị trạng thái trong khoảng nào nếu Web Client gửi một Request Message bị sai (Bad Request)?",
+        "options": [
+          "200 – 299",
+          "300 – 399",
+          "400 – 499",
+          "500 -599"
+        ]
+      },
+      {
+        "n": "17",
+        "page": 5,
+        "stem": "Dùng lệnh nào sau đây để xem địa chỉ mạng của máy trên hệ điều hành Linux:",
+        "options": [
+          "ibconfig",
+          "ifconfig",
+          "ipconfig",
+          "itconfig"
+        ]
+      },
+      {
+        "n": "18",
+        "page": 5,
+        "stem": "Lệnh nào dưới đây được dùng để xác định địa chỉ ip của một server trên mạng (hệ điều hành Windows)",
+        "options": [
+          "nslookup",
+          "route",
+          "telnet",
+          "tracert"
+        ]
+      },
+      {
+        "n": "19",
+        "page": 5,
+        "stem": "Khi thông điệp truyền qua mạng bị phân mảnh thành nhiều IP datagram, kết quả nào dưới đây được dùng để chỉ đây là IP datagram cuối cùng:",
+        "options": [
+          "MF=0, Fragment Offset=0",
+          "MF=0, Fragment Offset=1024",
+          "MF=1, Fragment Offset=0",
+          "MF=1, Fragment Offset=1024"
+        ]
+      },
+      {
+        "n": "20",
+        "page": 5,
+        "stem": "Loại cáp xoắn đôi được sử dụng phổ biến nhất trong các mạng Ethernet LAN là:",
+        "options": [
+          "UTP CAT5",
+          "STP",
+          "Cáp đồng trục",
+          "Cáp quang"
+        ]
+      },
+      {
+        "n": "21",
+        "page": 5,
+        "stem": "ICMP là giao thức điều khiển của tầng IP, sử dụng để thông báo:",
+        "options": [
+          "Lỗi và các thông tin trạng thái khác",
+          "Độ tin cậy của giao thức",
+          "Kiểm soát luồng",
+          "Khi các gói tin không theo thứ tự"
+        ]
+      },
+      {
+        "n": "22",
+        "page": 6,
+        "stem": "Lệnh PING dùng để:",
+        "options": [
+          "Kiểm tra các máy tính có đĩa cứng hay không",
+          "Kiểm tra các máy tính có hoạt động tốt hay không",
+          "Kiểm tra các máy tính trong mạng có liên thông không",
+          "Kiểm tra các máy tính có truy cập vào Internet không"
+        ]
+      },
+      {
+        "n": "23",
+        "page": 6,
+        "stem": "Trong phương pháp tạo chữ ký điện tử sử dụng public key, để tạo chữ ký người gửi sẽ:",
+        "options": [
+          "Sử dụng public key của mình",
+          "Sử dụng private key của mình",
+          "Sử dụng public key của người nhận",
+          "Sử dụng private key của người nhận"
+        ]
+      },
+      {
+        "n": "24",
+        "page": 6,
+        "stem": "Trong kiến trúc public key, để bảo mật dữ liệu trong quá trình gửi tin, người gửi sẽ:",
+        "options": [
+          "Sử dụng public key của mình",
+          "Sử dụng private key của mình",
+          "Sử dụng public key của người nhận",
+          "Sử dụng private key của người nhận"
+        ]
+      },
+      {
+        "n": "25",
+        "page": 6,
+        "stem": "Chọn phát biểu đúng về quan hệ giữa Internet và World Wide Web:",
+        "options": [
+          "World Wide Web là hạ tầng, Internet là ứng dụng trên hạ tầng World Wide Web",
+          "Internet là hạ tầng, World Wide Web là ứng dụng trên hạ tầng Internet",
+          "Internet và World Wide Web là 2 hạ tầng mạng độc lập",
+          "Internet và World Wide Web là một"
+        ]
+      },
+      {
+        "n": "26",
+        "page": 6,
+        "stem": "Trong hệ thống Email, các transfer agent (máy chủ mail của A và B, A B gọi là user agent) gửi email cho nhau với nhau sử dụng giao thức:",
+        "options": [
+          "SMTP",
+          "POP3",
+          "IMAP",
+          "HTTP"
+        ]
+      },
+      {
+        "n": "27",
+        "page": 6,
+        "stem": "Ưu điểm của giao thức IMAP khi so sánh với POP3 là:",
+        "options": [
+          "Nội dung email đọc được ngay cả khi máy tính không nối mạng",
+          "Đòi hỏi ít thời gian kết nối hơn",
+          "Thích hợp cho người di chuyển nhiều, dùng nhiều máy tính khác nhau",
+          "Dễ hiện thực"
+        ]
+      },
+      {
+        "n": "28",
+        "page": 7,
+        "stem": "Giao thức nào dưới đây được sử dụng cho Ethernet LAN",
+        "options": [
+          "CSMA/CD",
+          "Bit-Map",
+          "Binary Countdown",
+          "Aloha"
+        ]
+      },
+      {
+        "n": "29",
+        "page": 8,
+        "stem": "Sau khi cấu hình VLAN, lệnh nào sau đây được dùng để để xem thông tin về các VLAN, giả sử đang ở privileged EXEC mode",
+        "options": [
+          "print vlan",
+          "show vlan",
+          "shows v-lan",
+          "printf v-lan"
+        ]
+      },
+      {
+        "n": "30",
+        "page": 8,
+        "stem": "Chọn phát biểu đúng về lệnh cấu hình static route sau: HQ(config)#ip route 172.28.10.0 255.255.255.0 10.11.12.13",
+        "options": [
+          "Router HQ khi nhận gói tin có địa chỉ đích 172.28.10.0/24 sẽ đẩy sang địa chỉ 10.11.12.13",
+          "Thiết lập đường kết nối giữa máy có địa chỉ 172.28.10.0 và máy có địa chỉ 10.11.12.13",
+          "Thiết lập kết nối giữa mạng 172.28.10.0/24 và máy có địa chỉ 10.11.12.13",
+          "Router HQ khi nhận gói tin có địa chỉ đích 10.11.12.13 sẽ đẩy sang mạng 172.28.10.0/24"
+        ]
+      },
+      {
+        "n": "31",
+        "page": 8,
+        "stem": "Sử dụng Wireshark, phân tích một gói dữ liệu TCP có được thông tin sau: “Transmission Control Protocol, Src Port: 80 (80), Dst Port: 60025 (60025), Seq: 1, Ack: 644, Len: 0” Cho biết số thứ tự (Seq) của byte cuối cùng ứng dụng chạy ở cổng 80 đã nhận được là bao nhiêu:",
+        "options": [
+          "0",
+          "1",
+          "643",
+          "644"
+        ]
+      },
+      {
+        "n": "32",
+        "page": 8,
+        "stem": "Sử dụng Wireshark, phân tích một gói dữ liệu TCP có được thông tin sau: “.... 0000 0001 0010 = Flags: 0x012 (SYN, ACK)” Phát biểu nào sau đây đúng:",
+        "options": [
+          "Đây là một gói dữ liệu trong quá trình thiết lập kết nối TCP",
+          "Đây là một gói dữ liệu trong quá trình đóng kết nối TCP",
+          "Đây là một gói dữ liệu trong quá trình truyền nhận dữ liệu",
+          "Không có câu nào đúng"
+        ]
+      },
+      {
+        "n": "33",
+        "page": 9,
+        "stem": "Sử dụng Wireshark, phân tích một gói dữ liệu TCP có được thông tin sau: “.... 0000 0001 0001 = Flags: 0x011 (FIN, ACK)” Phát biểu nào sau đây đúng",
+        "options": [
+          "Đây là một gói dữ liệu trong quá trình thiết lập kết nối TCP",
+          "Đây là một gói dữ liệu trong quá trình đóng kết nối TCP",
+          "Đây là một gói dữ liệu trong quá trình truyền nhận dữ liệu",
+          "Không có câu nào đúng"
+        ]
+      },
+      {
+        "n": "34",
+        "page": 9,
+        "stem": "Mục đích của máy chủ DHCP (DHCP server) là gì?",
+        "options": [
+          "Chứa email của người dùng",
+          "Dịch URLs thành địa chỉ IP",
+          "Dịch địa chỉ IP thành địa chị MAC",
+          "Cấp phát cấu hình IP cho các host (máy tính)"
+        ]
+      },
+      {
+        "n": "35",
+        "page": 9,
+        "stem": "Theo mô hình địa chỉ IP phân lớp, địa chỉ nào trong các địa chỉ sau thuộc lớp C",
+        "options": [
+          "227.12.14.87",
+          "193.14.56.22",
+          "14.23.120.8",
+          "252.5.15.111"
+        ]
+      },
+      {
+        "n": "36",
+        "page": 9,
+        "stem": "Cho một địa chỉ 110.23.120.14/20 . Địa chỉ đầu và địa chỉ cuối của subnet chứa địa chỉ này lần lượt là?",
+        "options": [
+          "110.23.120.0/20 ; 110.23.120.255/20",
+          "110.23.120.0/20 ; 110.23.127.255/20",
+          "110.23.120.14/20 ; 110.23.120.255/20",
+          "110.23.127.0/20; 110.23.127.14/20"
+        ]
+      },
+      {
+        "n": "37",
+        "page": 10,
+        "stem": "Kết quả show ip interface brief dưới đây cho biết điều gì về cổng FastEthernet0/0?",
+        "options": [
+          "Có vấn đề ở tầng vật lý (physical layer) của cổng này",
+          "Có vấn đề về việc trao đổi thông tin định tuyến ở cổng này",
+          "Có vấn đề ở giao thức vận chuyển và ở tầng vật lý.",
+          "Cổng này chưa kết nối được bình thường."
+        ],
+        "rows": [
+          [
+            "Trường",
+            "Kết quả"
+          ],
+          [
+            "Interface",
+            "FastEthernet0/0"
+          ],
+          [
+            "IP-Address",
+            "192.168.1.1"
+          ],
+          [
+            "OK? / Method",
+            "YES / manual"
+          ],
+          [
+            "Status",
+            "up"
+          ],
+          [
+            "Protocol",
+            "down"
+          ]
+        ]
+      },
+      {
+        "n": "38",
+        "page": 10,
+        "stem": "Giao thức IP thuộc tầng nào trong mô hình OSI?",
+        "options": [
+          "Ứng dụng (Application)",
+          "Vận chuyển (Transport)",
+          "Mạng (Network)",
+          "Liên kết dữ liệu (Data Link)"
+        ]
+      },
+      {
+        "n": "39",
+        "page": 10,
+        "stem": "Giao thức PPPoE hoạt động ở tầng nào trong mô hình OSI?",
+        "options": [
+          "Ứng dụng (Application)",
+          "Vận chuyển (Transport)",
+          "Mạng (Network)",
+          "Liên kết dữ liệu (Data Link)"
+        ]
+      },
+      {
+        "n": "40",
+        "page": 10,
+        "stem": "Giả sử có một đường truyền Internet với tốc độ truyền dữ liệu 1 Mbps được dùng chung cho một nhóm 35 người sử dụng. Mỗi người, trung bình chỉ hoạt động trong khoảng 10% thời gian, và khi sử dụng thì có nhu cầu truyền dữ liệu ở mức 100 Kbps. Giả sử các người dùng hoạt động độc lập. Hỏi xác suất kênh truyền không đáp ứng được nhu cầu truyền dữ liệu của mỗi người sử dụng là bao nhiêu?",
+        "options": [
+          "~ 0,0003",
+          "~ 0,0004",
+          "~ 0,0005",
+          "~0,0006"
+        ]
+      },
+      {
+        "n": "41",
+        "page": 10,
+        "stem": "Ứng dụng nào sau đây phù hợp với dịch vụ hướng không kết nối (Connectionless service)?",
+        "options": [
+          "Hệ thống thanh toán qua mạng",
+          "Hệ thống hội thảo video trực tuyến",
+          "Email",
+          "Trình duyệt web"
+        ]
+      },
+      {
+        "n": "42",
+        "page": 11,
+        "stem": "Tất cả các cổng trên hai switch đang ở chế độ access và cùng thuộc VLAN 1. Với các IP sau, phát biểu nào đúng?",
+        "options": [
+          "Laptop 1 và 3 không “ping” thấy nhau.",
+          "Laptop 3 và 4 “ping” thấy nhau.",
+          "Laptop 1 và 4 không “ping” thấy nhau.",
+          "Có 2 mạng LAN riêng biệt trong sơ đồ trên."
+        ],
+        "rows": [
+          [
+            "Laptop",
+            "Địa chỉ IP"
+          ],
+          [
+            "1",
+            "192.168.1.10/16"
+          ],
+          [
+            "2",
+            "192.168.2.20/16"
+          ],
+          [
+            "3",
+            "192.168.1.30/16"
+          ],
+          [
+            "4",
+            "192.168.2.40/16"
+          ]
+        ],
+        "figure": "3.42"
+      },
+      {
+        "n": "43",
+        "page": 11,
+        "stem": "Giả sử máy A gửi cho máy B 8 bytes dữ liệu trong 1 segment có số thứ tự (sequence number) là 92, cho biết giá trị của số acknowledgement (ACK number) của segment kế tiếp mà máy B sẽ gửi cho máy A:",
+        "options": [
+          "92",
+          "99",
+          "100",
+          "101"
+        ]
+      },
+      {
+        "n": "44",
+        "page": 11,
+        "stem": "Ở giai đoạn Bắt đầu chậm (Slow Start) trong kiểm soát tắc nghẽn TCP thì",
+        "options": [
+          "CongWin được gán bằng một giá trị cố định và không thay đổi",
+          "CongWin được gán bằng 1 MSS (Maximum Segment Size) và tăng thêm 1 MSS sau mỗi ACK nhận được",
+          "CongWin được gán bằng 1 MSS (Maximum Segment Size) sau đó tăng gấp đôi sau mỗi ACK nhận được",
+          "CongWin được ứng dụng thay đổi theo nhu cầu sử dụng đường truyền của nó"
+        ]
+      },
+      {
+        "n": "45",
+        "page": 11,
+        "stem": "Trong mô hình TCP Reno cơ bản, sau khi nhận ba ACK trùng lặp và hoàn tất phục hồi nhanh, cửa sổ tắc nghẽn thay đổi thế nào?",
+        "options": [
+          "CongWin giảm một nửa và chuyển sang trạng thái tăng tuyến tính",
+          "CongWin = 1 MSS (Maximum Segment Size) và chuyển sang tăng tuyến tính",
+          "CongWin = 1 MSS (Maximum Segment Size) và chuyển sang trạng thái tăng theo hàm mũ",
+          "CongWin giảm một nửa và chuyển sang trạng thái tăng theo hàm mũ"
+        ]
+      },
+      {
+        "n": "46",
+        "page": 12,
+        "stem": "Giao thức RIP (Routing Information Protocol) sử dụng giải thuật:",
+        "options": [
+          "Distance vector",
+          "Link state",
+          "Cả Distance vector và Link state",
+          "Cả (a) và (b) đều sai"
+        ]
+      },
+      {
+        "n": "47",
+        "page": 12,
+        "stem": "Cho một subnet có sơ đồ như hình vẽ: Giả sử giải thuật định tuyến Distance Vector Routing được sử dụng. Router C nhận được các vector thông tin về delay (khoảng cách) từ các router B (5, 0, 8, 12, 6, 2), từ D (16, 12, 6, 0, 9, 10) và từ F (7, 6, 3, 9, 4, 0). Mỗi vector biểu diễn thông tin về delay từ chính router gửi đến các router trong mạng theo thứ tự ABCDEF. Delay từ C đến B, D và F đo được lần lượt là 6, 3 và 5. Hỏi, trong bảng routing của C sau khi được cập nhật lại, delay từ C đến E là bao nhiêu, và đường đi phải qua router nào trước?",
+        "options": [
+          "12 – đi qua B",
+          "12 – đi qua D",
+          "9 – đi qua F",
+          "7 – đi qua F"
+        ],
+        "figure": "3.47"
+      },
+      {
+        "n": "48",
+        "page": 12,
+        "stem": "Trong header IPv4, thông tin nào sau đây KHÔNG được cung cấp?",
+        "options": [
+          "Địa chỉ IP nguồn (Source IP address)",
+          "Địa chỉ IP đích (Destination IP address)",
+          "Số thứ tự gói tin (Sequence number)",
+          "Header Checksum"
+        ]
+      },
+      {
+        "n": "49",
+        "page": 13,
+        "stem": "Chọn cách viết rút gọn hợp lệ cho địa chỉ IPv6 8000:0000:0000:0123:0000:4567:89AB:CDEF.",
+        "options": [
+          "8000::123:0:4567:89AB:CDEF",
+          "8::123:0:4567:89AB:CDEF",
+          "8000::123::4567:89AB:CDEF",
+          "Cả 3 câu trên đều sai"
+        ]
+      },
+      {
+        "n": "50",
+        "page": 13,
+        "stem": "Cho biết địa chỉ IPv6 nào là hợp lệ:",
+        "options": [
+          "2001::1685:2123::1428:57ab",
+          "2001:99:ab:1:99:2:1:9",
+          "2001:1428:57ab:1685:2123:1428:57ab",
+          "2001:99:ab:1:99:2:1:9h"
+        ]
+      },
+      {
+        "n": "51",
+        "page": 13,
+        "stem": "Chọn phát biểu ĐÚNG về NAT?",
+        "options": [
+          "NAT dùng để ngăn chặn một máy tính từ Internet kết nối vào một mạng cục bộ nào đó",
+          "NAT chỉ sử dụng IP header cho công việc của mình",
+          "Chức năng của NAT tương tự như firewall",
+          "Sau khi được xử lý bởi NAT, IP header của một gói dữ liệu sẽ bị thay đổi"
+        ]
+      },
+      {
+        "n": "52",
+        "page": 13,
+        "stem": "Khi di chuyển máy tính từ một mạng LAN A sang mạng LAN B thuộc hai subnet khác nhau:",
+        "options": [
+          "Địa chỉ MAC của máy sẽ bị thay đổi",
+          "Cả địa chỉ MAC lẫn địa chỉ IP sẽ không bị thay đổi",
+          "Cả địa chỉ MAC lẫn địa chỉ IP sẽ bị thay đổi",
+          "Chỉ địa chỉ IP của máy sẽ bị thay đổi"
+        ]
+      },
+      {
+        "n": "53",
+        "page": 13,
+        "stem": "Chuỗi nào sau đây là biểu diễn đúng của một địa chỉ MAC?",
+        "options": [
+          "59:A1:FG:C5:D2",
+          "78:B5:FF:DG:65:93",
+          "78:B5:FF:FF:65",
+          "10:A1:FF:C5:D2:93"
+        ]
+      },
+      {
+        "n": "54",
+        "page": 14,
+        "stem": "Chọn mô tả đúng về CDMA (Code Division Multiple Access):",
+        "options": [
+          "CDMA là một giải pháp cụ thể của TDMA (Time Division Multiple Access)",
+          "CDMA là một giải pháp cụ thể của FDMA (Frequency Division Multiple Access)",
+          "Trong CDMA, tất cả người sử dụng dùng chung một dải tần số, và có thể gửi dữ liệu đồng thời",
+          "CDMA là chuẩn được sử dụng cho Ethernet LAN"
+        ]
+      },
+      {
+        "n": "55",
+        "page": 14,
+        "stem": "Vì sao Wi-Fi IEEE 802.11 sử dụng CSMA/CA thay cho CSMA/CD?",
+        "options": [
+          "Quá trình đụng độ có thể được phát hiện một cách chắc chắn, nhưng không thể khắc phục",
+          "Một máy trên mạng không thể nào chắc chắn được rằng các máy đang gửi dữ liệu cho nhau",
+          "Đụng độ không có khả năng xảy ra trong mạng không dây",
+          "Không thể phát hiện đụng độ trong sóng vô tuyến"
+        ]
+      },
+      {
+        "n": "56",
+        "page": 14,
+        "stem": "Bluetooth được thiết kế chủ yếu cho mạng:",
+        "options": [
+          "MAN (Metropolitan Area Network)",
+          "LAN (Local Area Network)",
+          "WAN (Wide Area Network)",
+          "PAN (Personal Area Network)"
+        ]
+      },
+      {
+        "n": "57",
+        "page": 14,
+        "stem": "Đặc điểm nào mô tả KHÔNG đúng một kết nối trong mạng không dây:",
+        "options": [
+          "Cường độ tín hiệu sẽ suy giảm dần khi đi xa nguồn tín hiệu",
+          "Tốc độ truyền dữ liệu là một hằng số, không phụ thuộc khoảng cách giữa hai điểm truyền và nhận",
+          "Tín hiệu từ điểm nguồn có thể đến điểm đích bằng nhiều đường khác nhau",
+          "Chất lượng tín hiệu phụ thuộc rất nhiều vào môi trường xung quanh"
+        ]
+      },
+      {
+        "n": "58",
+        "page": 14,
+        "stem": "Trong các ứng dụng sau, ứng dụng nào chịu ảnh hưởng nghiêm trọng nhất khi độ trễ mạng lớn?",
+        "options": [
+          "Gởi một thư điện tử email",
+          "Copy một file dữ liệu",
+          "Sử dụng trình duyệt Web",
+          "Sử dụng chat voice qua mạng"
+        ]
+      },
+      {
+        "n": "58b",
+        "page": 15,
+        "stem": "Khi một khung dữ liệu (frame) được chuyển đến một LAN switch và địa chỉ đích đến không có trong bảng địa chỉ MAC (MAC address table) thì switch trên sẽ làm gì?",
+        "options": [
+          "Chuyển frame đến cổng đầu tiên sẵn sàng (available)",
+          "Chuyển frame đến tất cả các cổng ngoại trừ cổng mà frame đến",
+          "Gởi thông điệp ngược lại nguồn gởi frame để hỏi địa chỉ đích đến",
+          "Loại bỏ frame đó"
+        ]
+      },
+      {
+        "n": "59",
+        "page": 15,
+        "stem": "Địa chỉ nào được SWITCH sử dụng khi quyết định chuyển dữ liệu sang cổng ra (output port) nào?",
+        "options": [
+          "Source MAC address",
+          "Destination MAC address",
+          "Network address",
+          "Subnetwork address"
+        ]
+      },
+      {
+        "n": "60",
+        "page": 15,
+        "stem": "Xem xét sơ đồ mạng như trên hình với các nodes A,C,D. Giả sử ban đầu, tất cả các Bridge (tên gọi khác của Switch) B1 – B4 có MAC Table trống. Các Bridges đang trong quá trình học địa chỉ. Kết quả sẽ thế nào sau các bước sau: ■ A sends to C ■ C sends to A ■ D sends to C",
+        "options": [
+          "Tất cả các Switches đều biết địa chỉ MAC của tất cả các máy tính",
+          "B1 không biết địa chỉ MAC của máy tính C",
+          "B1 không biết địa chỉ MAC của máy tính D",
+          "B3 không biết địa chỉ MAC của máy tính D"
+        ],
+        "figure": "3.60"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Cuối kỳ 2018–2019 · Mã đề 0132 · Bản 2",
+    "questions": [
+      {
+        "n": "1",
+        "page": 2,
+        "stem": "Trong các ứng dụng hội thoại trực tuyến (video conferencing), thông số nào là quan trọng nhất để đảm bảo chất lượng dịch vụ tối ưu?",
+        "options": [
+          "Độ tin cậy (Reliability).",
+          "Phần mềm tiện lợi (Software).",
+          "Thiết bị chất lượng tốt (Devices).",
+          "Độ trễ của dữ liệu (Delay)."
+        ]
+      },
+      {
+        "n": "2",
+        "page": 2,
+        "stem": "Phương pháp nào dùng để ngăn chặn các thâm nhập trái phép từ mạng và có thể lọc bỏ các gói tin?",
+        "options": [
+          "Encryption",
+          "Bảo vệ hạ tầng vật lý",
+          "Firewall",
+          "Login/ password"
+        ]
+      },
+      {
+        "n": "3",
+        "page": 2,
+        "stem": "Giả sử ta có một gói tin truyền từ host A đến host B thông qua bộ chuyển mạch (switch). Tốc độ truyền dữ liệu từ A đến switch là R1 và từ switch đến B là R2. Tổng thời gian để chuyển hết gói tin có chiều dài là L từ A đến B là bao nhiêu? (bỏ qua tất các thời gian trễ tại switch và thời gian lan truyền tín hiệu trong dây dẫn)",
+        "options": [
+          "L /(R1+R2)",
+          "L/R1 + L/R2",
+          "(R1 + R2) /L",
+          "R1/L + R2/L"
+        ]
+      },
+      {
+        "n": "4",
+        "page": 2,
+        "stem": "Mạng chuyển mạch có ưu điểm gì so mới mạng chuyển gói?",
+        "options": [
+          "Không có ưu điểm gì nổi trội so với mạng chuyển gói",
+          "Có khả năng đảm bảo lượng băng thông nhất định cho mỗi kết nối",
+          "Có thể cho phép số lượng người sử dụng lớn hơn",
+          "Có khả năng bảo mật cao"
+        ]
+      },
+      {
+        "n": "5",
+        "page": 2,
+        "stem": "TDM ưu điểm gì so với FDM trong mạng chuyển mạch?",
+        "options": [
+          "Không đòi hỏi yêu cầu cao về phần cứng so với FDM",
+          "Không có ưu điểm gì so với FDM",
+          "Tốc độ truyền dẫn nhanh hơn",
+          "Đảm bảo được độ trễ"
+        ]
+      },
+      {
+        "n": "6",
+        "page": 2,
+        "stem": "Giả sử ta có host A gửi một file 4000000 byte đến host B. Đường đi từ A đến B gồm 3 liên kết (link) tương ứng với tốc độ truyền dẫn R1 = 500 kbps, R2 = 2 Mbps và R3 = 1 Mbps. Bạn hãy cho biết mất bao lâu để gói tin đi đến B (trong điều kiện không có host nào khác tham gia đường truyền, bỏ qua thời gian đợi ở các router và thời gian lan truyền dữ liệu trong dây dẫn)?",
+        "options": [
+          "64 giây",
+          "20 giây",
+          "256 giây",
+          "16 giây"
+        ],
+        "figure": "4.6"
+      },
+      {
+        "n": "7",
+        "page": 2,
+        "stem": "Hãy cho biết đâu là thứ tự các tầng theo thứ tự từ trên xuống dưới (top-down) trong mô hình Internet:",
+        "options": [
+          "Message, Segment, Datagram, Fragment, Physical",
+          "Application, Transport, Network, Data Link, Physical",
+          "Physical, Link, Network, Transport, Application",
+          "Physical, Fragment, Datagram, Segment, Message"
+        ]
+      },
+      {
+        "n": "8",
+        "page": 2,
+        "stem": "Phát biểu nào sau đây SAI khi đề cập đến ứng dụng chia sẻ file P2P:",
+        "options": [
+          "Các máy trong mạng P2P không có vai trò server hay client một cách rõ ràng",
+          "Các máy trong mạng P2P có vai trò tương tự nhau, nhưng phải có một số máy chạy thường trực",
+          "Các máy trong mạng P2P đều có server process và client process",
+          "Cả (A), (B) và (C) đều sai"
+        ]
+      },
+      {
+        "n": "9",
+        "page": 2,
+        "stem": "Lý do nào trong các lý do sau giải thích cho câu hỏi “Tại sao các ứng dụng sử dụng giao thức HTTP, POP3, SMTP ở tầng ứng dụng phù hợp hơn với giao thức TCP ở tầng Vận chuyển so với giao thức UDP?”",
+        "options": [
+          "Tất cả các ứng dụng trên đều đòi hỏi dữ liệu phải Vận chuyển theo thứ tự và không bị mất gói",
+          "Tất cả các ứng dụng trên do người lập trình tạo ra",
+          "Dữ liệu của tất cả các ứng dụng trên cần được bảo mật",
+          "Cả (A), (B) và (C) đều sai."
+        ]
+      },
+      {
+        "n": "10",
+        "page": 3,
+        "stem": "Giả sử rằng bạn An đăng nhập vào email của trường ĐH Bách khoa thông qua trình duyệt Web để gửi thư cho Bình, Bình thường đọc mail trên điện thoại thông qua ứng dụng sử dụng giao thức POP3 để kết nối với mail server. Bạn hãy cho biết đâu là giao thức ở tầng Vận chuyển (Transport) được sử dụng trong tình huống trên?",
+        "options": [
+          "UDP",
+          "TCP",
+          "Cả UDP và TCP",
+          "Không dùng UDP lẫn TCP"
+        ]
+      },
+      {
+        "n": "11",
+        "page": 3,
+        "stem": "Giao thức TCP có thể kế hợp với giao thức SSL để cung cấp dịch vụ bảo mật thông tin từ tiến trình đến tiến trình (process to process) bằng cách mã hóa thông tin. Bạn hãy cho biết SSL được hiện thực tại tầng nào trong các tầng sau:",
+        "options": [
+          "Tầng ứng dụng",
+          "Tầng vận chuyển",
+          "Tầng mạng",
+          "Tầng data link"
+        ]
+      },
+      {
+        "n": "12",
+        "page": 3,
+        "stem": "Một TCP server cần bao nhiêu socket để có thể hỗ trợ đồng thời N kết nối từ N client khác nhau?",
+        "options": [
+          "1",
+          "n",
+          "n + 1",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "13",
+        "page": 3,
+        "stem": "HTTP Client muốn tải nội dụng của một trang Web theo địa chỉ URL với tên miền xác định, nhưng địa chỉ IP tương ứng với URL chưa được xác định. Bạn hãy cho biết giao thức nào được sử dụng ở tầng Vận chuyển trong trường hợp này để xác định địa chỉ IP tương ứng với trang Web?",
+        "options": [
+          "UDP",
+          "TCP",
+          "Có thể UDP hoặc TCP",
+          "DNS và TCP"
+        ]
+      },
+      {
+        "n": "14",
+        "page": 3,
+        "stem": "Dịch vụ DNS sẽ được sử dụng khi bạn sử dụng trình duyệt Web để truy cập vào trang Web theo một địa chỉ URL lần đầu tiên. Giả sử rằng n DNS server được truy vấn trước khi trình duyệt của bạn nhận được địa chỉ IP từ hệ thống DNS với thời gian truy vấn lần lượt là RTT1, RTT2,…RTTn và RTT0 là Round Trip Time (RTT) giữa trình duyệt Web và server chứa trang Web. Bạn hãy cho biết sau bao nhiêu lâu bạn sẽ có được nội dung của trang Web nếu trên trang Web đó chỉ có một đoạn văn nhỏ với 20 ký tự?",
+        "options": [
+          "RTT0 + RTT1 + …+ RTTn",
+          "2RTT0 + RTT1 + .. RTTn",
+          "RTT1 + RTT2 + …+ RTTn",
+          "RTT0"
+        ]
+      },
+      {
+        "n": "15",
+        "page": 3,
+        "stem": "Chọn phát biểu ĐÚNG:",
+        "options": [
+          "Khi người dùng sử dụng Web browser để truy cập vào một trang Web có một vài dòng văn bản và 4 tấm hình thì Web browser chỉ gửi một nội dung yêu cầu đến server và sẽ nhận được 5 nội dung phản hồi từ server tương ứng với các đối tượng trên trang Web đó.",
+          "Nội dung phản hồi trong gói tin HTTP trả lời từ server (HTTP response) đến Web browser sẽ luôn luôn có nội dung (phần body sẽ luôn luôn có dữ liệu).",
+          "Nội dung của hai đối tượng khác nhau của một trang Web có thể được gửi từ Web server về Web browser trên cùng một kết nối TCP .",
+          "Cả (A), (B) và (C) đều sai."
+        ]
+      },
+      {
+        "n": "16",
+        "page": 3,
+        "stem": "Cho hình vẽ Hãy cho biết những giá trị của địa chỉ IP và cổng trong gói tin trả về từ phía server đến client A?",
+        "options": [
+          "cổng nguồn: 80, IP nguồn: B; cổng đích: 26145, IP đích: A",
+          "cổng nguồn: 26145, IP nguồn: A; cổng đích 80, IP đích: B",
+          "cổng nguồn 80, IP nguồn: A; cổng đích: 26145, IP đích: B",
+          "cổng nguồn 80, IP nguồn C; cổng đích: 7532, IP đích: B"
+        ],
+        "figure": "4.16"
+      },
+      {
+        "n": "17",
+        "page": 4,
+        "stem": "Giả sử host A gửi 2 TCP segment kế tiếp nhau cho host B. Segment thứ nhất có SEQ là 120, segment thứ 2 có SEQ là 140. Bạn hãy cho biết có bao nhiêu byte dữ liệu trong segment thứ nhất?",
+        "options": [
+          "120 byte",
+          "20 byte",
+          "140 byte",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "18",
+        "page": 4,
+        "stem": "Giả sử host A gửi 2 segment kế tiếp nhau cho host B theo qua kết nối TCP. Segment thứ nhất có SEQ là 100, segment thứ 2 có SEQ là 110. Gói tin thứ nhất không đến được B, nhưng gói tin thứ 2 đến được B. Bạn hãy cho biết giá trị ACK được host B trả về cho host A khi nhận được gói tin thứ 2 là bao nhiêu?",
+        "options": [
+          "100",
+          "101",
+          "110",
+          "111"
+        ]
+      },
+      {
+        "n": "19",
+        "page": 4,
+        "stem": "Chọn phát biểu ĐÚNG trong các phát biểu sau:",
+        "options": [
+          "Host A gửi dữ liệu cho host B thông qua kết nối TCP. Nếu host B không có dữ liệu gửi cho host A thì sẽ không có bất kỳ gói dữ liệu từ host B gửi về host A.",
+          "Kích thước của gói tin TCP (segment) không bao giờ thay đổi trong suốt thời gian kết nối.",
+          "Khi gửi dữ liệu từ host A đến host B thông qua kết nối TCP thì kích thước của gói dữ liệu (segment) không được lớn hơn kích thước bộ nhớ đệm dùng để tiếp nhận dữ liệu của host B.",
+          "Khi gửi dữ liệu từ host A đến host B thông qua kết nối TCP, nếu số SEQ của segment X là m thì số thứ tự của segment tiếp theo X phải là m + 1."
+        ]
+      },
+      {
+        "n": "20",
+        "page": 4,
+        "stem": "Host A và host B trao đổi dữ liệu thông qua kết nối TCP và host B đã nhận được tất cả các byte dữ liệu từ 0 cho đến byte thứ 126 từ host A. Giả sử rằng host A sau đó gửi 2 segment kế tiếp nhau cho host B chứa lần lượt 80 byte và 40 byte dữ liệu. Trong segment đầu tiên có số SEQ là 127, số cổng nguồn là 3033 và số cổng đích là 80. Bạn hãy cho biết segment thứ 2 từ host A gửi về cho host B có chứa SEQ, cổng nguồn, cổng đích là bao nhiêu?",
+        "options": [
+          "SEQ: 207, cổng nguồn: 3033, cổng đích: 80",
+          "SEQ: 207, cổng nguồn: 80, cổng đích: 3033",
+          "SEQ: 247, cổng nguồn: 3033, cổng đích: 80",
+          "SEQ: 247, cổng nguồn: 80, cổng đích: 3033"
+        ]
+      },
+      {
+        "n": "21",
+        "page": 4,
+        "stem": "Host A và host B trao đổi dữ liệu thông qua kết nối TCP và host B đã nhận được tất cả các byte dữ liệu từ 0 cho đến byte thứ 126 từ host A. Giả sử rằng host A sau đó gửi 2 segment kế tiếp nhau cho host B chứa lần lượt 80 byte và 40 byte dữ liệu. Trong segment đầu tiên có số SEQ là 127, số cổng nguồn là 3033 và số cổng đích là 80. Nếu host B nhận được phân đoạn thứ 2 trước khi nhận phân đoạn thứ nhất thì trong gói tin trả về cho host A có ACK bằng bao nhiêu?",
+        "options": [
+          "127",
+          "207",
+          "247",
+          "167"
+        ]
+      },
+      {
+        "n": "22",
+        "page": 4,
+        "stem": "Giả sử ta có 3 giá trị tương ứng của SampleRTT theo thứ tự lần lượt là 106 ms, 120 ms, 140 ms. Bạn hãy cho biết giá trị EstimatedRTT của lần sau cùng là bao nhiêu, nếu ta biết được giá trị alpha = 0.125, EstimatedRTT của lần gửi trước khi gửi gói đầu tiên trong 3 gói trên là 100ms?",
+        "options": [
+          "106,71 ms",
+          "105,45 ms",
+          "107,67 ms",
+          "103,15 ms"
+        ]
+      },
+      {
+        "n": "23",
+        "page": 4,
+        "stem": "Giả sử ta có 2 giá trị tương ứng của SampleRTT theo thứ tự lần lượt là 106 ms, 120 ms. Bạn hãy cho biết giá trị DevRTT của lần sau cùng là bao nhiêu, nếu ta biết được giá trị alpha = 0.125, beta = 0.25, EstimatedRTT, DevRTT của lần gửi trước khi gửi gói đầu tiên trong 2 gói trên tương ứng là 100ms và 5 ms?",
+        "options": [
+          "8 ms",
+          "5 ms",
+          "0,12 ms",
+          "10 ms"
+        ]
+      },
+      {
+        "n": "24",
+        "page": 4,
+        "stem": "Giả sử server A nhận được một yêu cầu từ client B thông qua UDP datagram và server cũng phản hồi lời yêu cầu đó bằng một gói tin thông qua UDP datagram. Nếu client B sử dụng IP giả mạo Y thay vì sử dụng IP thật là X thì server A sẽ gửi gói tin phản hồi về IP nào?",
+        "options": [
+          "IP Y",
+          "Server không gửi được gói tin về client vì xác định được IP giả mạo",
+          "IP X",
+          "Server không phản hồi yêu cầu vì đó là gói tin UDP"
+        ]
+      },
+      {
+        "n": "25",
+        "page": 4,
+        "stem": "Hãy cho biết sự khác nhau cơ bản giữa router và link-layer switch:",
+        "options": [
+          "Trong router gói tin được chuyển đi dựa vào địa chỉ IP, trong link-layer switch gói tin được chuyển đi dựa vào địa chỉ MAC.",
+          "Bảng định tuyến trong router do người quản trị thiết lập, bảng định tuyến trong link-layer switch do nhà sản xuất thiết lập.",
+          "Trong router có bảng map giữa cổng ra và IP, trong link-layer switch không có bảng map giữa MAC và cổng ra.",
+          "Router và link-layer switch là một."
+        ]
+      },
+      {
+        "n": "26",
+        "page": 4,
+        "stem": "Host A kết nối với host B thông qua 3 router. Một gói tin IP datagram được gửi từ host A tới host B sẽ đi qua bao nhiêu network interface nếu bỏ qua việc phân mảnh IP daragram.",
+        "options": [
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "figure": "4.26"
+      },
+      {
+        "n": "27",
+        "page": 5,
+        "stem": "Host A kết nối với host B thông qua 3 router. Có bao nhiêu bảng định tuyến (forwarding table) được sử dụng để chuyển một gói tin IP datagram được gửi từ host A tới host B .",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "figure": "4.27"
+      },
+      {
+        "n": "28",
+        "page": 5,
+        "stem": "Phát biểu nào sau đây SAI khi nói về IPv6 header:",
+        "options": [
+          "Độ dài của IPv6 header thay đổi tùy theo kích thước gói tin.",
+          "Header của IPv6 có ít trường dữ liệu hơn header của IPv4.",
+          "Header của IPv6 sử dụng 128 bit để chứa địa chỉ của nguồn.",
+          "Cả (A), (B) và (C) đều đúng."
+        ]
+      },
+      {
+        "n": "29",
+        "page": 5,
+        "stem": "Phát biểu nào sau đây ĐÚNG khi đề cập đến các router trong cùng một AS (Autonomous System):",
+        "options": [
+          "Các router dùng chung giao thức định tuyến trong nội bộ AS (intra-AS routing protocol).",
+          "Các router có chung giao thức định tuyến đi ra ngoài AS (extra-AS routing protocol).",
+          "Các router có chung chi phí khi đi ra ngoài AS.",
+          "Cả (A), (B) và (C) đều sai."
+        ]
+      },
+      {
+        "n": "30",
+        "page": 5,
+        "stem": "Phát biểu nào sau đây là ĐÚNG khi đề cập đến giao thức định tuyến OSPF:",
+        "options": [
+          "Router sẽ gửi gói tin quảng bá thông tin định tuyến đến tất cả các router khác trong cùng AS",
+          "Router chỉ gửi gói tin quảng bá thông tin định tuyến đến các router hàng xóm của nó",
+          "Router sẽ gửi gói tin quảng bá thông tin định tuyến ra các router ngoài AS",
+          "Router chỉ gửi gói tin quảng bá thông tin cho những router nào mới gia nhập vào AS"
+        ]
+      },
+      {
+        "n": "31",
+        "page": 5,
+        "stem": "Router dùng địa chỉ 8 bit và quy tắc khớp tiền tố dài nhất. Bao nhiêu địa chỉ được chuyển qua cổng 2?",
+        "options": [
+          "32",
+          "64",
+          "96",
+          "128"
+        ],
+        "rows": [
+          [
+            "Tiền tố",
+            "Cổng"
+          ],
+          [
+            "00",
+            "0"
+          ],
+          [
+            "010",
+            "1"
+          ],
+          [
+            "011",
+            "2"
+          ],
+          [
+            "10",
+            "2"
+          ],
+          [
+            "11",
+            "3"
+          ]
+        ]
+      },
+      {
+        "n": "32",
+        "page": 5,
+        "stem": "Cho network như hình vẽ (sử dụng cho câu 32 và câu 33) Giả sử đây là mạng chuyển gói (datagram network). Bạn hãy thiết lập forwarding table trong router A, sao cho tất cả các gói tin đi từ H1 đến H3 phải đi qua interface 3 trong khi đó tất cả các gói tin từ H2 đi tới H3 phải đi qua interface 4.",
+        "options": [
+          "Không thể thiết lập bảng thỏa mãn yêu cầu",
+          "Đích H3 → cổng 3",
+          "Đích H2 → cổng 2",
+          "Đích H1 → cổng 1"
+        ],
+        "figure": "4.32"
+      },
+      {
+        "n": "33",
+        "page": 6,
+        "stem": "Sử dụng sơ đồ mạng như Câu 32, giả sử đây là mạng chuyển mạch (virtual circuit network). Bạn hãy thiết lập forwarding table trong router A, sao cho tất cả các gói tin đi từ H1 đến H3 phải đi qua interface 3 trong khi đó tất cả các gói tin từ H2 đi tới H3 phải đi qua interface 4. Mỗi cặp số trong đáp án ghi (cổng, mã VC), theo chiều vào → ra.",
+        "options": [
+          "Không thể thiết lập forwarding table thỏa mãn điều kiện trên",
+          "(1, 12) → (3, 22)\n(2, 23) → (4, 18)",
+          "(3, 12) → (1, 22)\n(4, 23) → (2, 18)",
+          "(3, 12) → (3, 22)\n(3, 23) → (4, 18)"
+        ],
+        "figure": "4.32"
+      },
+      {
+        "n": "34",
+        "page": 6,
+        "stem": "Router có bốn cổng đánh số 0 đến 3. Bạn hãy cho biết khi gói tin đến có địa chỉ: 11100001 01000000 11000011 00111100 sẽ được chuyển đến cổng ra nào?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "Dải đích (32 bit)",
+            "Cổng"
+          ],
+          [
+            "11100000 00000000 00000000 00000000\n→ 11100000 00111111 11111111 11111111",
+            "0"
+          ],
+          [
+            "11100000 01000000 00000000 00000000\n→ 11100000 01000000 11111111 11111111",
+            "1"
+          ],
+          [
+            "11100000 01000000 00000000 00000000\n→ 11100000 01000000 11111111 11111111",
+            "2"
+          ],
+          [
+            "Khác",
+            "3"
+          ]
+        ]
+      },
+      {
+        "n": "35",
+        "page": 6,
+        "stem": "Cho một subnet có prefix 223.1.17/24 có thể hỗ trợ được 90 interface. Bạn hãy cho biết địa chỉ nào sau đây thỏa mãn điều kiện trên?",
+        "options": [
+          "192.168.1.192/25",
+          "192.168.1.128/25",
+          "223.1.17.128/25",
+          "223.1.17.192/28"
+        ]
+      },
+      {
+        "n": "36",
+        "page": 6,
+        "stem": "Router có bốn cổng đánh số 0 đến 3. Bạn hãy cho biết đâu là câu trả lời đúng khi ta sử dụng định dạng a.b.c.d/x để mô tả khung địa chỉ đi qua interface 0",
+        "options": [
+          "224.0/10",
+          "224.64/24",
+          "224/8",
+          "225.1.128/9"
+        ],
+        "rows": [
+          [
+            "Dải đích (32 bit)",
+            "Cổng"
+          ],
+          [
+            "11100000 00000000 00000000 00000000\n→ 11100000 00111111 11111111 11111111",
+            "0"
+          ],
+          [
+            "11100000 01000000 00000000 00000000\n→ 11100000 01000000 11111111 11111111",
+            "1"
+          ],
+          [
+            "11100000 01000000 00000000 00000000\n→ 11100000 01000000 11111111 11111111",
+            "2"
+          ],
+          [
+            "Khác",
+            "3"
+          ]
+        ]
+      },
+      {
+        "n": "37",
+        "page": 6,
+        "stem": "Cho subnet có prefix 128.119.40.128/26. Bạn hãy cho biết địa chỉ IP nào sau đây thuộc subnet trên?",
+        "options": [
+          "128.119.40.182",
+          "128.119.40.192",
+          "128.119.40.202",
+          "128.119.40.222"
+        ]
+      },
+      {
+        "n": "38",
+        "page": 6,
+        "stem": "Có bao nhiêu fragment được tạo ra khi gửi 2600 byte datagram vào đường truyền có MTU 600 byte?",
+        "options": [
+          "5",
+          "4",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "n": "39",
+        "page": 7,
+        "stem": "Bạn hãy cho biết kích thước của fragment (bao gồm cả header) cuối cùng được tạo ra khi gửi một datagram có 2400 byte vào đường truyền có MTU là 700 byte?",
+        "options": [
+          "360",
+          "700",
+          "680",
+          "340"
+        ]
+      },
+      {
+        "n": "40",
+        "page": 7,
+        "stem": "Bạn hãy cho biết offset của fragment cuối cùng được tạo ra khi gửi một datagram có 2400 byte vào đường truyền có MTU là 700 byte?",
+        "options": [
+          "255",
+          "254",
+          "240",
+          "360"
+        ]
+      },
+      {
+        "n": "41",
+        "page": 7,
+        "stem": "Kích thước của một datagram bao gồm header được gửi từ host A đến host B là 1500 byte. Bạn hãy cho biết có bao nhiêu datagram được tạo ra khi ta gửi một file có kích thước 5000000 byte, biết rằng IP header có kích thước 20 byte?",
+        "options": [
+          "3425",
+          "3334",
+          "3379",
+          "3340"
+        ]
+      },
+      {
+        "n": "42",
+        "page": 7,
+        "stem": "Áp dụng thuật toán Dijkstra trên sơ đồ. Đường đi ngắn nhất từ Z đến U là đường nào?",
+        "options": [
+          "Z → X → V → U",
+          "Z → Y → V → U",
+          "Z → X → W → U",
+          "Z → Y → T → U"
+        ],
+        "figure": "4.42"
+      },
+      {
+        "n": "43",
+        "page": 7,
+        "stem": "AS3 và AS2 dùng OSPF nội bộ, AS1 và AS4 dùng RIP nội bộ. Các router trao đổi thông tin tuyến đến các AS khác qua BGP. Không có liên kết trực tiếp AS4–AS2. Router 3c học tuyến đến x qua giao thức nào?",
+        "options": [
+          "OSPF",
+          "eBGP",
+          "iBGP",
+          "RIP"
+        ],
+        "figure": "4.43"
+      },
+      {
+        "n": "44",
+        "page": 7,
+        "stem": "AS3 và AS2 dùng OSPF nội bộ, AS1 và AS4 dùng RIP nội bộ. Các router trao đổi thông tin tuyến đến các AS khác qua BGP. Không có liên kết trực tiếp AS4–AS2. Router 3a học tuyến đến x qua giao thức nào?",
+        "options": [
+          "OSPF",
+          "eBGP",
+          "iBGP",
+          "RIP"
+        ],
+        "figure": "4.43"
+      },
+      {
+        "n": "45",
+        "page": 7,
+        "stem": "Trong mạng Ethernet sử dụng CSMA/CD sau lần đụng độ thứ 5 thì xác suất để một node chọn hệ số K = 4 là bao nhiêu?",
+        "options": [
+          "1/32",
+          "1/5",
+          "1/4",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "46",
+        "page": 7,
+        "stem": "Trong mạng Ethernet sử dụng CSMA/CD sau lần đụng độ thứ 5, nếu một node chọn K = 4 thì thời gian chờ của node đó là bao nhiêu nếu tốc độ mạng là 10 Mbps?",
+        "options": [
+          "204,8 micro giây",
+          "120,4 micro giây",
+          "40,8 micro giây",
+          "200,4 micro giây"
+        ]
+      },
+      {
+        "n": "47",
+        "page": 8,
+        "stem": "Không gian địa chỉ MAC có thể có là bao nhiêu?",
+        "options": [
+          "2⁴⁸",
+          "2³²",
+          "2¹²⁸",
+          "2¹⁶"
+        ]
+      },
+      {
+        "n": "48",
+        "page": 8,
+        "stem": "Số lượng VLAN tối đa có thể cấu hình trên switch hỗ trợ 802.1Q protocol là bao nhiêu?",
+        "options": [
+          "2¹²",
+          "2⁸",
+          "2¹⁶",
+          "Không xác định"
+        ]
+      },
+      {
+        "n": "49",
+        "page": 8,
+        "stem": "Câu lệnh nào trong các câu lệnh sau được sử dụng trong cấu hình định tuyến OSPF trên router?",
+        "options": [
+          "ip address 192.168.1.1 255.255.255.0",
+          "network 192.168.0.0 255.255.255.0",
+          "network 192.168.123.1 0.0.0.0 area 0",
+          "default-router 192.168.2.254"
+        ]
+      },
+      {
+        "n": "50",
+        "page": 8,
+        "stem": "Câu lệnh nào trong các câu lệnh sau được sử dụng trong cấu hình DHCP trên router?",
+        "options": [
+          "ip address 192.168.1.1 255.255.255.0",
+          "network 192.168.0.0 255.255.255.0",
+          "vlan 10",
+          "no shutdown"
+        ]
+      },
+      {
+        "n": "51",
+        "page": 8,
+        "stem": "Câu lệnh nào trong các câu lệnh sau được sử dụng để cấu hình định tuyến RIP trên router?",
+        "options": [
+          "network 192.168.12.0",
+          "network 192.168.12.1",
+          "ip address 192.168.24.2 255.255.255.0",
+          "no shutdown"
+        ]
+      },
+      {
+        "n": "52",
+        "page": 8,
+        "stem": "Dựa vào hình, mạng này có bao nhiêu subnet?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "figure": "4.52"
+      },
+      {
+        "n": "53",
+        "page": 8,
+        "stem": "Trong bốn dòng được đánh số của kết quả show ip route, dòng nào cho biết router đã học tuyến qua OSPF?",
+        "options": [
+          "dòng 1",
+          "dòng 2",
+          "dòng 3",
+          "dòng 4"
+        ],
+        "figure": "4.53"
+      },
+      {
+        "n": "54",
+        "page": 8,
+        "stem": "Secure Socket Layer (SSL) sử dụng?",
+        "options": [
+          "Duy nhất giải thuật Public-key",
+          "Sử dụng cả hai giải thuật Public-key và Symmetric-key",
+          "Duy nhất giải thuật Symmetric-key",
+          "Không sử dụng cả Public-key lẫn Symmetric-key"
+        ]
+      },
+      {
+        "n": "55",
+        "page": 8,
+        "stem": "Lệnh nào trong các lệnh sau được sử dụng để thiết lập hostname cho Router trong Packet Tracer?",
+        "options": [
+          "Router(config)#name R1",
+          "Router#hostname R1",
+          "Router(config)#hostname R1",
+          "Router#name R1"
+        ]
+      },
+      {
+        "n": "56",
+        "page": 9,
+        "stem": "Host 1 đang thử tạo kết nối với Host 2. Nhưng e0 interface của router C không hoạt động vì một lý do nào đó Hảy chọn câu trả lời đúng:",
+        "options": [
+          "Router C sẽ gửi một gói tin ICMP thông báo đến Host 1 rằng Host 2 không trả lời",
+          "Router C sẽ gửi gói tin ICMP thông báo đến Router B rằng Host 2 không trả lời",
+          "Router C sẽ gửi gói tin ICMP thông báo đến Router A và Router B rằng Host 2 không trả lời",
+          "Cả (A), (B) và (C) đều sai."
+        ],
+        "figure": "4.56"
+      },
+      {
+        "n": "57",
+        "page": 9,
+        "stem": "Khi ping google.com, bạn nhận được kết quả dưới đây. Có thể kết luận điều gì?",
+        "options": [
+          "Domain google.com không tồn tại",
+          "Không có hồi đáp trả về từ máy chủ có domain google.com",
+          "Không có hồi đáp trả về từ máy chủ làm host cho domain google.com",
+          "Không thể kết nối đến máy chủ"
+        ],
+        "sample": "Pinging google.com [221.133.0.238] with 32 bytes of data:\nRequest timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\nPackets: Sent = 4, Received = 0, Lost = 4 (100% loss)"
+      },
+      {
+        "n": "58",
+        "page": 9,
+        "stem": "Trong kỹ thuật mã hóa đối xứng:",
+        "options": [
+          "Nếu khóa Ka được sử dụng để mã hóa thì phải có một khóa Kb ( Khóa Kb khác Ka) để giải mã",
+          "Nếu khóa Kb được sử dụng để mã hóa thì phải có một khóa Ka ( Khóa Ka khác Kb) để giải mã",
+          "Nếu khóa Ka được sử dụng để mã hóa thì cũng chính khóa Ka được sử dụng để giải mã",
+          "Mã hóa đối xứng không sử dụng key để mã hóa và giải mã."
+        ]
+      },
+      {
+        "n": "59",
+        "page": 9,
+        "stem": "Chức năng của Default gateway trong bảng định tuyến (Routing Table) là:",
+        "options": [
+          "Chỉ định đến địa chỉ IP tiếp theo (next hop) của gói dữ liệu nếu router hay host không biết đường gởi đến đích",
+          "Dùng để ấn định subnet mặc định cho mạng LAN",
+          "Dùng xác định địa chỉ nguồn cho tất cả các gói dữ liệu gởi ra ngoài",
+          "Là địa chỉ NAT của firewall khi kết nối các máy tính vào Internet"
+        ]
+      },
+      {
+        "n": "60",
+        "page": 9,
+        "stem": "Trong hệ thống cơ sở dữ liệu của DNS, các resource record loại nào giúp phân giải từ hostname sang địa chỉ IP?",
+        "options": [
+          "A",
+          "NS",
+          "MX",
+          "CNAME"
+        ]
+      }
+    ]
+  }
+]

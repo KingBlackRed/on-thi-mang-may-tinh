@@ -1,0 +1,208 @@
+# Máy bạn mở nhiều ứng dụng cùng một lúc. IP đã giao gói đến máy, ai giao tiếp cho đúng chương trình?
+**Lớp mạng** cung cấp liên lạc logic giữa các host. **Lớp vận chuyển** mở rộng dịch vụ đó để các tiến trình ở hai đầu trao đổi dữ liệu. Gọi là logic vì ứng dụng thấy như có một kênh trực tiếp, dù các gói thật phải đi qua nhiều router.
+Ở nguồn, hệ điều hành nhận dữ liệu từ ứng dụng qua socket, thêm header vận chuyển rồi giao cho IP. Ở đích, hệ điều hành dùng thông tin trong header để đưa dữ liệu đến socket thích hợp. Trong mô hình cơ bản, router trung gian chuyển datagram IP, hai đầu mới thực hiện chức năng vận chuyển.
+|TCP|UDP
+|Cần thiết lập kết nối, giao luồng byte đúng thứ tự|Không bắt tay, chuyển các datagram độc lập
+|Có ACK, cơ chế truyền lại, kiểm soát luồng và tắc nghẽn|Không tự truyền lại, sắp thứ tự hay kiểm soát tắc nghẽn
+|Ứng dụng tự xác định ranh giới thông điệp|Mỗi datagram giữ ranh giới bản tin
+>IP có thể làm mất một datagram. TCP ở máy gửi có thể phát hiện thiếu xác nhận rồi truyền lại dữ liệu. Nhờ vậy ứng dụng nhận có thể đọc dữ liệu đủ và đúng thứ tự dù mạng bên dưới không bảo đảm điều đó.
+!Độ tin cậy của TCP không tạo ra hạn chót giao hàng. Nếu đường truyền bị gián đoạn kéo dài, ứng dụng vẫn có thể nhận lỗi kết nối.
+?Cặp nào phản ánh đúng phạm vi dịch vụ logic của lớp vận chuyển?|Tiến trình với tiến trình|Chỉ các cổng vật lý trên cùng switch|Hai nút kề nhau trên một sợi cáp|Hai tín hiệu vô tuyến|Transport phục vụ các tiến trình. IP cung cấp liên lạc ở mức host.
+?TCP tạo dịch vụ tin cậy trên IP best-effort nhờ cơ chế nào?|Số thứ tự, xác nhận và truyền lại ở hai đầu|Buộc mọi router lưu mọi gói đến vô hạn|Đặt băng thông cố định cho từng ứng dụng|Đổi mọi datagram thành ARP|Các đầu cuối dùng thông tin phản hồi và bộ định thời để phát hiện, khắc phục dữ liệu thiếu.
+?Tính chất nào đúng cho cả TCP và UDP trong mô hình bài học?|Dùng số cổng để hỗ trợ giao đúng ứng dụng|Luôn giữ nguyên ranh giới lần ghi|Tự động truyền lại dữ liệu mất|Cần bắt tay ba bước|Cả hai có trường cổng nguồn và cổng đích. Các đặc điểm còn lại không đồng thời đúng với cả hai.
+# Tại sao một máy chủ chỉ công bố cổng 80 mà vẫn phục vụ nhiều người cùng lúc?
+**Multiplexing** ở bên gửi là lấy dữ liệu từ nhiều socket, thêm thông tin vận chuyển và chuyển xuống IP. **Demultiplexing** ở bên nhận là đọc thông tin liên quan và chọn socket nhận. Hai thao tác cùng dùng số cổng nhưng ngược chiều.
+## So sánh hai ví dụ cùng đích
+|Gói đến máy S|Cách phân biệt
+|UDP từ A cổng 4100 và B cổng 5200 cùng đến S cổng 9000|Trong mô hình một socket UDP thông thường gắn với địa chỉ và cổng đích đó, hai bản tin có thể vào cùng socket. Ứng dụng nhận được thông tin nguồn để trả lời.
+|TCP từ A cổng 4100 và B cổng 5200 cùng đến S cổng 80|Hai kết nối riêng. Mỗi socket kết nối được nhận diện theo IP nguồn, cổng nguồn, IP đích và cổng đích.
+|TCP từ A cổng 4100 và A cổng 4101 cùng đến S cổng 80|Vẫn là hai kết nối vì cổng phía A khác nhau.
+>Server có một socket lắng nghe và đã accept ba kết nối TCP, chưa đóng socket nào. Khi đếm toàn bộ socket phía server trong mô hình này có 4. Nếu chỉ hỏi số socket kết nối thì là 3.
+!Bộ bốn TCP dùng để phân biệt các kết nối đã thiết lập. Cổng lắng nghe có thể giống nhau. Số cổng TCP 80 và UDP 80 thuộc hai không gian giao thức khác nhau.
+?Hai client khác IP cùng dùng cổng nguồn 5000, kết nối TCP tới S cổng 80. Server đã accept cả hai. Có bao nhiêu socket kết nối phía server?|2|1|3|4|IP nguồn khác nhau tạo hai bộ bốn. Đề chỉ đếm socket kết nối nên không cộng socket lắng nghe.
+?Trong mô hình UDP của slide, S chỉ có một socket UDP không kết nối tại cổng 9000. Hai datagram đến cùng IP và cổng này từ hai nguồn khác nhau sẽ thế nào?|Đều có thể được chuyển vào socket đó|Mỗi gói tạo một socket đã accept|Cả hai bị loại vì khác nguồn|Chỉ gói có cổng nguồn 9000 được nhận|UDP trong ví dụ phân kênh theo điểm nhận cục bộ. Nguồn khác nhau vẫn có thể vào cùng socket.
+?Một TCP server có một socket listen và đã accept 5 kết nối đang mở. Tổng số socket phía server theo mô hình đơn giản là bao nhiêu?|6|5|10|1|Có năm socket kết nối và một socket lắng nghe.
+# UDP có thể phát hiện dữ liệu hỏng mà vẫn được gọi là không tin cậy. Vì sao?
+Phát hiện lỗi và phục hồi lỗi là hai nhiệm vụ tách biệt. UDP có checksum để phát hiện nhiều trường hợp sai bit. Khi dữ liệu thiếu hoặc lỗi, UDP không tự xây dựng quy trình ACK, chờ và truyền lại như TCP.
+|Trường header UDP|Kích thước và ý nghĩa
+|Source port|16 bit, cổng nguồn để hỗ trợ trả lời.
+|Destination port|16 bit, cổng của bên nhận.
+|Length|16 bit, tổng số byte của header UDP và dữ liệu UDP.
+|Checksum|16 bit, giá trị kiểm tra lỗi.
+## Tính Internet checksum
+Header gồm 4 × 16 bit = 8 byte. Khi tính checksum UDP, xét cả phần giả tiêu đề (pseudo-header) chứa thông tin từ IP, header UDP và dữ liệu. Đặt trường checksum bằng 0 khi tính ở nguồn. Chia dữ liệu cần cộng thành từ 16 bit, đệm một byte 0 vào cuối chỉ để tính nếu cần. Cộng các từ, đưa bit nhớ tràn ở đầu cao quay lại đầu thấp, sau đó đảo mọi bit của tổng 16 bit.
+>Ví dụ rút gọn chỉ cộng hai từ 0xFFFF và 0x0001. Tổng thường là 0x10000. Cộng vòng bit nhớ được 0x0001. Đảo 16 bit ta có 0xFFFE. Khi cộng cả giá trị kiểm tra, tổng bù một mong đợi là 0xFFFF.
+!Checksum khớp nghĩa là phép kiểm tra không phát hiện lỗi. Một số mẫu thay đổi có thể triệt tiêu nhau trong phép cộng. UDP cũng không thể dùng checksum để biết một datagram chưa từng đến.
+?Một UDP datagram chứa 512 byte dữ liệu ứng dụng. Trường Length có giá trị nào?|520|512|532|540|UDP header dài 8 byte. Trường này không cộng header IP nên kết quả là 512 + 8.
+?Chỉ xét phép tính checksum trên hai từ 0xFFFF và 0x0002. Sau cộng vòng và đảo bit, kết quả là gì?|0xFFFD|0x0002|0xFFFE|0x0001|Tổng 0x10001, cộng vòng được 0x0002. Bù một của 0x0002 là 0xFFFD.
+?Khi kiểm tra Internet checksum cho kết quả hợp lệ, kết luận nào chặt chẽ nhất?|Không phát hiện lỗi bằng phép kiểm tra này|Dữ liệu chắc chắn chưa bao giờ sai bit|UDP đã truyền lại mọi gói thất lạc|Người gửi đã được xác thực danh tính|Một số lỗi có thể cho cùng kết quả checksum. Đây là cơ chế phát hiện lỗi chứ không xác nhận danh tính.
+# Thêm từng cơ chế nào để truyền dữ liệu tin cậy khi kênh bắt đầu có lỗi?
+Các phiên bản **rdt** là mô hình học tập. Mỗi phiên bản thêm một giả thiết khó hơn. Trong stop-and-wait, bên gửi chỉ có một gói chưa được xác nhận. ACK báo đã nhận đúng, NAK báo cần gửi lại.
+|Mô hình|Vấn đề và cách xử lý
+|rdt1.0|Kênh hoàn hảo. Gửi và giao dữ liệu trực tiếp.
+|rdt2.0|Dữ liệu có thể sai bit. Thêm checksum, ACK, NAK và gửi lại khi có NAK. Phản hồi bị hỏng vẫn gây mơ hồ.
+|rdt2.1|ACK hoặc NAK cũng có thể hỏng. Bên gửi phát lại nếu không chắc. Bên nhận dựa vào số thứ tự 0 và 1 để loại bản trùng.
+|rdt2.2|Chỉ dùng ACK có số. Khi nhận gói lỗi hoặc trùng, bên nhận lặp ACK của gói đúng gần nhất theo thứ tự.
+## Cách đọc sơ đồ trạng thái FSM
+Mỗi vòng tròn biểu diễn điều máy đang chờ. Khi có một sự kiện, đọc điều kiện chuyển, thực hiện hành động trên mũi tên rồi chuyển sang trạng thái đích. Hãy theo riêng bên gửi và bên nhận vì chúng không nhất thiết biết trạng thái của nhau.
+>Gói 0 đến đúng và ứng dụng đã nhận dữ liệu. ACK 0 bị sai bit. Bên gửi phát lại gói 0. Bên nhận đang chờ 1 nên biết đây là bản trùng, xác nhận lại 0 và không giao dữ liệu lần thứ hai.
+!ACK sai bit vẫn là một sự kiện đến. Nếu ACK mất hẳn, bên gửi có thể chờ mãi. Đó là lý do mô hình kế tiếp phải có timer.
+?Vì sao rdt2.0 gặp khó khi phản hồi bị lỗi bit?|Bên gửi không biết gói đã được nhận đúng hay chưa|Bên nhận không thể tính checksum dữ liệu|Mọi gói dữ liệu đều bị mất|rdt2.0 dùng cửa sổ quá lớn|Nếu phát lại tùy tiện, dữ liệu có thể được giao trùng. Số thứ tự giúp bên nhận nhận ra bản lặp.
+?rdt2.1 đã giao dữ liệu gói 0 và đang chờ gói 1, rồi nhận lại gói 0 nguyên vẹn. Cần làm gì?|Xác nhận lại và không giao trùng|Giao thêm một lần lên ứng dụng|Đổi gói vừa nhận thành gói 1|Xóa dữ liệu đã giao trước đó|Số thứ tự chỉ ra đây là gói trùng do phía gửi chưa nhận được phản hồi rõ ràng.
+?rdt2.2 thay NAK bằng cơ chế nào khi gói mong đợi bị lỗi?|Lặp ACK có số của gói đúng gần nhất theo thứ tự|Gửi FIN|Tự tăng số thứ tự bên nhận|Mở thêm một kết nối TCP|ACK lặp cho bên gửi biết gói mong đợi chưa được xác nhận đúng.
+# Nếu gói hoặc ACK biến mất, bên gửi biết lúc nào cần thử lại?
+**rdt3.0** khởi động timer khi phát gói. Nếu ACK đúng đến kịp, bên gửi dừng timer và chuyển sang số thứ tự kế tiếp. Nếu hết giờ, nó gửi lại cùng gói và khởi động lại timer. Cả mất gói, mất ACK lẫn ACK đến muộn đều có thể gây timeout. Bên nhận dùng số thứ tự để tránh giao trùng.
+## Tại sao chờ từng gói lại chậm?
+Cho thời gian phát một gói là t = L/R. Giả sử ACK rất nhỏ, đường không mất gói và RTT trong mô hình này không tính thời gian phát gói dữ liệu. Một chu kỳ chờ dài t + RTT nhưng đường truyền phía gửi chỉ bận t. Cho phép nhiều gói đang chờ ACK cùng lúc gọi là **pipelining**.
+=U₁ = t / (RTT + t). Với cửa sổ N gói, Uₙ ≈ min(1, N × t / (RTT + t)) trong mô hình lý tưởng.
+>Gói 10.000 bit qua đường 10 Mbps mất 1 ms để phát. Nếu RTT = 49 ms, bên gửi bận 1 trong 50 ms, tức 2%. Cửa sổ 10 gói nâng hiệu suất lên 20%. Cần ít nhất 50 gói để lấp đầy khoảng chờ trong ví dụ này.
+!Cửa sổ lớn giúp tận dụng liên kết khi chờ phản hồi, nhưng không làm tăng tốc độ vật lý R. Hiệu suất không thể vượt 100%.
+?Trong rdt3.0, ACK mất hoàn toàn sau khi dữ liệu đã đến. Cơ chế nào giúp bên gửi thoát khỏi chờ đợi?|Timer hết hạn|Tăng kích thước checksum|Đổi IP đích|Tăng tốc độ lan truyền|Không còn phản hồi đến để kích hoạt hành động. Hết giờ tạo sự kiện để phát lại.
+?Một gói phát trong 2 ms, RTT ngoài thời gian phát là 18 ms. ACK rất nhỏ, đường không lỗi. Hiệu suất stop-and-wait là bao nhiêu?|10%|11,1%|20%|90%|U = 2/(18 + 2) = 0,1. Phải tính cả khoảng bận phát trong một chu kỳ.
+?Trong mô hình lý tưởng, t = 2 ms, RTT ngoài thời gian phát là 17 ms. Cửa sổ nguyên tối thiểu để hiệu suất đạt 100% là bao nhiêu gói?|10|8|9|19|Cần N × 2 ≥ 19. Làm tròn 9,5 lên 10.
+# Khi mất gói 2 trong một loạt năm gói, vì sao Go-Back-N có thể gửi lại cả gói 3 và 4?
+Cửa sổ gửi rộng N cho phép tối đa N số thứ tự liên tiếp đã gửi nhưng chưa được xác nhận. **base** là số nhỏ nhất chưa có ACK, **nextseqnum** là số sẽ dùng cho gói mới. Khi nextseqnum chạm base + N, bên gửi phải chờ cửa sổ trượt.
+**ACK(n) trong GBN theo slide xác nhận tất cả gói liên tục đến hết n.** Bên gửi có một timer cho gói cũ nhất chưa được xác nhận. Khi timer này hết hạn, nó gửi lại tất cả các gói đã gửi còn chưa được xác nhận, từ base đến ngay trước nextseqnum.
+@Gói 0 ✓|Gói 1 ✓|Gói 2 mất|Gói 3 đến|Gói 4 đến
+^Ví dụ dùng bên nhận GBN cổ điển loại gói sai thứ tự. Xét tình huống không gửi thêm gói mới trước timeout.
+>Gói 0 và 1 đến đúng. Bên nhận phát ACK 0 rồi ACK 1. Gói 2 mất nên gói 3, 4 đến sau đều khiến bên nhận lặp ACK 1. Khi timer gói 2 hết, bên gửi phát lại 2, 3 và 4. Nếu ACK 0 bị mất nhưng ACK 1 tới, cả 0 và 1 vẫn đã được xác nhận.
+Với số thứ tự k bit, có 2ᵏ giá trị. Trong mô hình GBN chuẩn với cửa sổ nhận 1, chọn N ≤ 2ᵏ − 1 để tránh nhầm giữa hai vòng số thứ tự.
+!Không phát lại các vị trí cửa sổ chưa hề gửi. Slide cho phép cách lưu gói ngoài thứ tự tùy triển khai, nhưng ACK tích lũy vẫn chỉ tiến qua phần liên tục.
+?Theo quy ước GBN của slide, ACK 6 mới nhất đã tới và không quấn số. base mới là bao nhiêu?|7|6|5|0|ACK 6 xác nhận cả gói 6. Gói chưa xác nhận đầu tiên là 7.
+?GBN đã gửi 0 đến 6 và chỉ nhận ACK tích lũy đến hết 2. Không gửi thêm. Khi timer cũ nhất hết, gửi lại gói nào?|3, 4, 5, 6|Chỉ 3|2, 3, 4, 5, 6|0 đến 6|base = 3 và nextseqnum = 7. Mọi gói đã gửi từ 3 đến 6 đều chưa được xác nhận.
+?GBN chuẩn có số thứ tự 3 bit, cửa sổ nhận 1. Cửa sổ gửi lớn nhất an toàn là bao nhiêu?|7|3|4|8|Có 8 số thứ tự. GBN chuẩn chừa một vị trí nên N tối đa bằng 7.
+# Bên nhận có thể giữ gói tới sớm để tiết kiệm việc truyền lại không?
+Trong **Selective Repeat (SR)**, bên nhận xác nhận riêng từng gói hợp lệ trong cửa sổ nhận và có thể lưu gói tới sai thứ tự. Nếu ứng dụng cần dữ liệu đúng thứ tự, các gói tới sớm chỉ được giao khi khoảng trống phía trước đã được lấp. Bên gửi theo dõi trạng thái và thời hạn của từng gói.
+|Sự kiện|GBN cổ điển và SR
+|Đã nhận 0, 1. Gói 2 mất, 3 và 4 tới.|GBN lặp ACK 1. SR lưu 3, 4 và gửi ACK riêng cho từng gói.
+|Gói 2 hết giờ, các ACK nói trên đều đã tới|GBN gửi lại 2, 3, 4. SR chỉ gửi lại 2.
+|Gói 2 tới đúng|SR có thể giao liền 2, 3, 4 và trượt cửa sổ nhận.
+## Vì sao cửa sổ không thể tùy ý lớn?
+Số thứ tự hữu hạn sẽ quay vòng. Nếu cửa sổ quá rộng, một bản phát lại cũ có thể mang số trùng với gói mới hợp lệ. Với cửa sổ gửi và nhận bằng nhau, cần đủ chỗ cho hai cửa sổ không chồng lẫn khi so sánh các thế hệ gói.
+=Với k bit và hai cửa sổ SR cùng kích thước N, 2N ≤ 2ᵏ, tức N ≤ 2ᵏ⁻¹.
+>Hai bit chỉ cho 0, 1, 2, 3. Nếu cửa sổ rộng 3 và bên nhận đã nhận 0, 1, 2, cửa sổ mới là 3, 0, 1. Bản 0 cũ phát lại vì mất ACK có thể bị hiểu là 0 mới. Cửa sổ tối đa 2 tránh trường hợp này trong mô hình đang xét.
+!ACK riêng cho gói 4 không xác nhận gói 2. Nếu base vẫn là 2, cửa sổ gửi chưa trượt qua 2 dù các gói sau đã được xác nhận.
+?SR đã gửi 0 đến 4. ACK cho 0, 1, 3, 4 đều tới. Chỉ timer 2 hết hạn. Gửi lại gói nào?|Chỉ 2|2, 3, 4|Chỉ 4|0 đến 4|SR theo dõi từng gói nên chỉ truyền lại gói có timer hết hạn.
+?SR có số thứ tự 4 bit, hai cửa sổ bằng nhau. Kích thước tối đa mỗi cửa sổ là bao nhiêu?|8|4|15|16|Có 16 số thứ tự và cần 2N ≤ 16 nên N tối đa là 8.
+?SR có base = 5, đã gửi 5 đến 8. Chỉ ACK 6, 7 và 8 đã tới. base hiện tại là bao nhiêu?|5|6|8|9|Gói 5 vẫn chưa được xác nhận. ACK các gói sau chỉ đánh dấu chúng đã tới.
+# Hai máy đếm byte như thế nào để biết đoạn dữ liệu nào còn thiếu?
+TCP là kết nối hai chiều (full-duplex). Mỗi chiều có một dãy số thứ tự riêng. Trong segment mang dữ liệu thông thường, **Seq** là số thứ tự của byte đầu tiên đang gửi. **ACK** của chiều ngược lại là số thứ tự tiếp theo đang chờ nhận liên tục. ACK mang ý nghĩa tích lũy khi cờ ACK được bật.
+|Trường cần đọc|Cách dùng
+|Cổng nguồn và đích|Ghép với hai địa chỉ IP để nhận diện kết nối.
+|Sequence number, acknowledgment number|Theo dõi dữ liệu đang gửi và dữ liệu đã nhận ở chiều ngược lại. Mỗi trường dài 32 bit.
+|Header length, flags, receive window|Tìm đầu dữ liệu, nhận diện thao tác điều khiển và khoảng trống bên nhận quảng bá.
+|Checksum, options|Phát hiện lỗi và mang các tùy chọn. Header TCP tối thiểu 20 byte khi không có tùy chọn.
+## Tự vẽ trục byte
+Giả sử B đã nhận đủ đến byte 999. A gửi ba đoạn, mỗi đoạn 500 byte. Đoạn thứ hai đến muộn, B giữ lại đoạn thứ ba. Các gói không chứa SYN hay FIN.
+|Dữ liệu đến B|ACK tích lũy nếu phản hồi ngay
+|1000–1499|1500, vì đã nhận đủ đến 1499.
+|2000–2499|Vẫn 1500. Còn thiếu 1500–1999.
+|1500–1999|2500, vì khoảng thiếu đã được lấp và phần sau được giữ sẵn.
+>Seq 200 mang 60 byte thì byte cuối là 259, số kế tiếp là 260. Header TCP không được tính vào 60 byte. ACK thuần không tiêu thụ số thứ tự. SYN và FIN mỗi cờ chiếm một vị trí trong không gian số thứ tự.
+!GBN trong slide gọi ACK n là đã nhận đến hết gói n. TCP dùng ACK n để báo đang chờ byte n. Phải xem đề nói về giao thức nào trước khi cộng một.
+?B chờ byte 700. Segment không có SYN hoặc FIN mang Seq 700 và 120 byte dữ liệu đến đúng. Không có dữ liệu phía sau đã lưu. ACK kế tiếp là gì?|820|819|821|701|Các byte nhận được là 700 đến 819, nên byte kế tiếp là 820.
+?B đang chờ byte 300. Segment Seq 500 mang 100 byte đến trước. Không có dữ liệu lấp khoảng thiếu. ACK tích lũy gửi ngay là gì?|300|500|600|301|ACK tích lũy dừng ở byte đầu tiên còn thiếu dù đã nhận dữ liệu cao hơn.
+?Segment TCP không có tùy chọn, không có SYN hay FIN, tổng độ dài TCP gồm header là 220 byte. Seq = 400. Nếu bên nhận đã có đủ dữ liệu trước đó và không có dữ liệu sau, ACK tiếp theo là gì?|600|620|599|601|Trừ header TCP 20 byte còn 200 byte dữ liệu. ACK = 400 + 200.
+?A chỉ gửi một ACK thuần, không kèm dữ liệu, SYN hay FIN. Số thứ tự kế tiếp của A thay đổi thế nào?|Giữ nguyên|Tăng 1|Tăng 20|Tăng theo giá trị ACK vừa gửi|ACK thuần không tiêu thụ không gian số thứ tự của bên gửi.
+# Đặt đồng hồ chờ ACK bao lâu để vừa phát hiện mất gói vừa tránh truyền lại thừa?
+**SampleRTT** là một lần đo từ khi gửi segment tới khi nhận ACK liên quan. Khi một đoạn được truyền lại, có thể khó biết ACK xác nhận bản nào. Trong mô hình cơ bản, bỏ qua các mẫu mơ hồ đó. Mạng thay đổi liên tục nên dùng trung bình có trọng số thay vì chỉ lấy mẫu cuối.
+## Ba phép tính phải tách riêng
+Gọi E là EstimatedRTT, D là DevRTT, S là SampleRTT. E biểu diễn mức trễ điển hình, D phản ánh độ biến động. Hệ số thường dùng trong bài là α = 0,125 và β = 0,25. Khi đề cho hệ số khác, dùng đúng số đề cho.
+=E mới = (1 − α) × E cũ + α × S. D mới = (1 − β) × D cũ + β × độ lệch tuyệt đối. TimeoutInterval = E mới + 4 × D mới.
+>Cho E cũ = 100 ms, D cũ = 10 ms, S = 140 ms. Quy ước ví dụ này lấy độ lệch so với E cũ. E mới = 0,875 × 100 + 0,125 × 140 = 105 ms. D mới = 0,75 × 10 + 0,25 × 40 = 17,5 ms. Khoảng chờ theo công thức là 105 + 4 × 17,5 = 175 ms.
+Nếu bài yêu cầu lấy độ lệch so với E vừa cập nhật, độ lệch sẽ là 35 ms, D mới = 16,25 ms và kết quả là 170 ms. Vì vậy khi làm bài nhiều bước, hãy ghi rõ giá trị dùng trong dấu trị tuyệt đối. Ví dụ trên chỉ tính công thức trong giáo trình, chưa áp dụng các giới hạn timer của một hệ thống cụ thể.
+!Timeout quá ngắn gây truyền lại dù dữ liệu chỉ đến muộn. Quá dài làm phục hồi chậm khi mất thật. Cùng E nhưng D lớn thì cần biên an toàn lớn hơn.
+?E cũ 80 ms, mẫu mới 120 ms, α = 0,125. E mới bằng bao nhiêu?|85 ms|100 ms|115 ms|95 ms|E mới = 80 + 0,125 × (120 − 80) = 85 ms.
+?E và D đã cập nhật lần lượt là 90 ms và 8 ms. Theo công thức sách và không áp dụng giới hạn timer khác, khoảng chờ bằng bao nhiêu?|122 ms|98 ms|360 ms|392 ms|Cộng bốn lần độ biến động vào E, được 90 + 32 = 122 ms.
+?E cũ 100 ms, D cũ 12 ms, mẫu mới 80 ms. Với β = 0,25 và lấy độ lệch so với E cũ, D mới là bao nhiêu?|14 ms|4 ms|17 ms|8 ms|Độ lệch tuyệt đối là 20 ms. D mới = 0,75 × 12 + 0,25 × 20 = 14 ms.
+# TCP có thể biết cần gửi lại một đoạn trước khi đồng hồ hết giờ không?
+Bên gửi theo dõi dữ liệu đã gửi nhưng chưa được xác nhận. Trong TCP giản lược, một timer bảo vệ phần cũ nhất chưa được xác nhận. Khi ACK tích lũy tiến lên, bên gửi dịch mốc và quản lý lại timer. Khi hết giờ, bên gửi phát lại đoạn chưa xác nhận sớm nhất và thường tăng khoảng chờ tiếp theo, chẳng hạn gấp đôi trong mô hình bài học.
+## Hai nguyên nhân phát lại
+|Tín hiệu|Cách hiểu và hành động
+|Timeout|Không có tiến triển đúng hạn. Phát lại đoạn cũ nhất còn thiếu xác nhận.
+|Ba ACK trùng (triple duplicate ACK)|Các đoạn sau có thể đã tới nhưng còn một khoảng trống. TCP cổ điển có thể phát lại nhanh (fast retransmit) mà chưa phải đợi timeout.
+Người nhận có thể trì hoãn ACK trong một khoảng ngắn khi dữ liệu đến đúng thứ tự để xác nhận gộp. Khi phát hiện khoảng trống, phản hồi ACK lặp giúp bên gửi phát hiện sớm. Cần đếm số ACK trùng so với ACK trước, chứ không chỉ đếm tổng số bản có cùng giá trị.
+>Ban đầu ACK 1001 đã tới và làm mốc xác nhận tiến lên. Sau đó bên gửi lại nhận 1001, 1001, 1001. Đây là ba ACK trùng, tổng cộng bốn lần thấy số 1001. Nếu đủ điều kiện trong mô hình cổ điển, phát nhanh đoạn bắt đầu tại byte 1001.
+!Mất một ACK không đồng nghĩa phải phát lại ngay dữ liệu. ACK tích lũy lớn hơn có thể đến kịp và xác nhận cả phần đã gửi trước đó.
+?ACK 501 lần đầu làm mốc tiến lên. Tiếp theo lại nhận 501, 501, 501. Theo mô hình fast retransmit cổ điển, hành động nào phù hợp?|Phát lại đoạn bắt đầu tại 501|Chỉ mới có một ACK trùng|Phát lại đoạn bắt đầu tại 500|Đóng kết nối bằng FIN|Ba bản lặp theo sau ACK ban đầu gợi ý khoảng trống bắt đầu ở 501.
+?ACK 200 bị mất, nhưng ACK 400 hợp lệ đến trước timeout. TCP đã có thể suy ra điều gì?|Bên kia nhận liên tục qua byte 399|Byte 200 chắc chắn đã mất|Bên kia đã nhận qua byte 400|Phải gửi lại toàn bộ kết nối|ACK tích lũy 400 bao phủ tất cả byte trước 400, kể cả phần mà ACK cũ xác nhận.
+?Trong TCP giản lược của bài, timer hết khi còn ba đoạn chưa xác nhận. Đoạn nào được ưu tiên phát lại do lần hết giờ đó?|Đoạn cũ nhất chưa xác nhận|Mọi đoạn chưa được xác nhận như khi GBN hết giờ|Đoạn được phát gần đây nhất|Đoạn có độ dài lớn nhất trong cửa sổ|Mô hình TCP ở đây theo dõi timer cho đoạn cũ nhất, không áp dụng quy tắc phát lại toàn cửa sổ của GBN.
+# Nếu máy nhận đọc dữ liệu quá chậm, làm thế nào để bộ đệm của nó không bị tràn?
+Dữ liệu có thể đến card mạng nhanh hơn chương trình đọc từ socket. TCP lưu phần đã nhận nhưng ứng dụng chưa đọc vào **receive buffer**. Bên nhận quảng bá **rwnd** để báo lượng dữ liệu bổ sung nó có thể tiếp nhận trong mô hình cửa sổ đơn giản.
+=rwnd = RcvBuffer − (LastByteRcvd − LastByteRead). Đơn vị là byte khi xét dữ liệu liên tục, bỏ qua chi tiết triển khai.
+|Đại lượng|Đọc theo tình huống
+|rwnd|Giới hạn xuất phát từ bộ đệm phía nhận.
+|cwnd|Giới hạn do bên gửi tính theo tình trạng tắc nghẽn mạng.
+|FlightSize|Lượng dữ liệu đã gửi còn chưa được xác nhận tích lũy trong mô hình đơn giản.
+|Dữ liệu mới có thể gửi|Tối đa max(0, min(rwnd, cwnd) − FlightSize) nếu còn dữ liệu ứng dụng sẵn sàng.
+>Bộ đệm 8.000 byte đang chứa 3.000 byte chưa đọc, nên rwnd = 5.000 byte. Nếu cwnd = 4.000 byte và còn 1.500 byte đang chờ ACK, chỉ có thể gửi thêm 2.500 byte. Lúc này mạng là giới hạn chặt hơn.
+!Khi rwnd = 0, bên gửi phải dừng truyền dữ liệu mới theo cách thông thường. TCP có cơ chế thăm dò để không mắc kẹt nếu thông tin cập nhật cửa sổ bị mất.
+?Bộ đệm nhận 12.000 byte, dữ liệu đã nhận nhưng chưa đọc là 4.500 byte. rwnd theo mô hình đơn giản bằng bao nhiêu?|7.500 byte|4.500 byte|12.000 byte|16.500 byte|Khoảng trống là 12.000 − 4.500 = 7.500 byte.
+?rwnd = 9.000 byte, cwnd = 6.000 byte, đang chờ ACK cho 2.000 byte. Bên gửi có thể gửi thêm tối đa bao nhiêu byte theo mô hình cửa sổ?|4.000|6.000|7.000|9.000|Giới hạn nhỏ hơn là 6.000, trong đó đã dùng 2.000. Còn 4.000 byte.
+?Ứng dụng nhận đọc chậm dù mạng rất rảnh. Đại lượng nào trực tiếp thông báo khả năng nhận thêm của TCP phía nhận?|rwnd|cwnd|TTL|MSS|rwnd được phía nhận quảng bá dựa trên chỗ trống. cwnd được phía gửi điều chỉnh theo mạng.
+# Vì sao thiết lập kết nối TCP thường cần ba lần trao đổi?
+Mỗi chiều phải thông báo số thứ tự khởi đầu của mình và biết phía kia đã nhận con số đó. Gọi số ban đầu bên khách là x và bên chủ là y. Ở ví dụ này các gói bắt tay không mang dữ liệu. Cờ SYN tiêu thụ một vị trí trong không gian số thứ tự.
+|Lượt trao đổi|Seq và ACK
+|1. Client → Server, SYN|Seq = x. Client đề nghị mở kết nối.
+|2. Server → Client, SYN-ACK|Seq = y, ACK = x + 1. Server xác nhận SYN của client và đưa số của mình.
+|3. Client → Server, ACK|Seq = x + 1, ACK = y + 1. Client xác nhận SYN của server.
+Bắt tay ba bước giúp tránh nhầm một yêu cầu cũ đến muộn với một kết nối đang được cả hai đầu mong muốn. Sau đó hai đầu có thể gửi và nhận đồng thời. ACK thuần ở lượt cuối không chiếm thêm số thứ tự.
+>Cho x = 120, y = 700. Server gửi Seq 700, ACK 121. Client đáp Seq 121, ACK 701. Nếu sau đó client gửi 40 byte từ Seq 121, server nhận đủ và không có khoảng thiếu thì ACK tiếp theo là 161.
+## Đóng kết nối
+Cờ FIN báo một bên không còn dữ liệu để gửi. Chiều kia vẫn có thể tiếp tục gửi cho đến khi cũng đóng. Mỗi FIN cần xác nhận và dùng một số thứ tự. Sơ đồ quen thuộc là FIN, ACK, FIN, ACK. Hai tín hiệu có thể đi cùng một segment nên số segment quan sát được có thể khác. TIME_WAIT cho phép xử lý FIN lặp và giảm nhầm lẫn với dữ liệu của kết nối cũ.
+!SYN và FIN dùng mỗi cờ một số thứ tự. ACK thuần không dùng thêm. Luôn theo dõi hai chiều riêng biệt.
+?Client gửi SYN Seq 40, server chọn số ban đầu 90. Không có dữ liệu trong bắt tay. SYN-ACK phải có cặp nào?|Seq 90, ACK 41|Seq 41, ACK 90|Seq 90, ACK 40|Seq 91, ACK 41|SYN server dùng số ban đầu 90. Nó xác nhận SYN phía client bằng 40 + 1.
+?Server gửi SYN-ACK với Seq 500, ACK 701 và không có dữ liệu. ACK thuần hoàn tất bắt tay từ client có giá trị nào?|Seq 701, ACK 501|Seq 702, ACK 501|Seq 701, ACK 500|Seq 501, ACK 701|Client dùng số tiếp theo là 701 và xác nhận SYN của server bằng 501.
+?B đang chờ số thứ tự 900. A gửi FIN Seq 900 không mang dữ liệu. B nhận đúng thứ tự. ACK phải là bao nhiêu?|901|900|920|902|FIN chiếm một vị trí, nên B xác nhận 901.
+# Tại sao gửi nhiều hơn đôi khi lại làm lượng dữ liệu hữu ích nhận được giảm?
+**Tắc nghẽn (congestion)** xảy ra khi nhiều nguồn đưa dữ liệu vào vượt khả năng xử lý hoặc truyền của tài nguyên dùng chung. Lúc đầu, gói chờ lâu hơn. Nếu bộ đệm hết chỗ, một số gói bị loại. Phát lại chiếm thêm dung lượng và có thể làm hàng đợi kéo dài.
+|Tình huống|Hậu quả
+|Bộ đệm rất lớn, tốc độ vào gần tốc độ phục vụ|Trễ xếp hàng có thể lớn dù ít mất gói.
+|Bộ đệm hữu hạn, tải đến quá cao|Mất gói, cần phát lại khi giao thức yêu cầu tin cậy.
+|Timeout quá ngắn|Bản gốc vẫn tới nhưng bản phát lại chiếm dung lượng thừa.
+|Gói bị loại gần đích|Các liên kết trước đó đã tiêu tốn tài nguyên cho gói chưa tới nơi.
+**Goodput** chỉ tính dữ liệu hữu ích mới được giao. Khi đo tổng lưu lượng trên đường dây, header và các bản lặp cũng có thể được tính vào. Vì vậy một đường bận 100% chưa chắc truyền được nhiều dữ liệu hữu ích.
+>Hai máy cùng đưa 7 Mbps vào cổng 10 Mbps trong 2 giây. Nếu ban đầu hàng đợi rỗng, bỏ qua overhead, phần dư là (14 − 10) × 2 = 8 Mb = 1 MB. Nếu bộ đệm chỉ chứa được 0,5 MB thì một phần dữ liệu phải bị loại trong mô hình này.
+!Điều khiển tắc nghẽn bảo vệ mạng. Kiểm soát luồng bảo vệ máy nhận. Bên gửi có thể tự suy ra tắc nghẽn từ trễ, mất gói hoặc nhận tín hiệu đánh dấu từ mạng.
+?Ba luồng cùng gửi 4 Mbps vào một cổng 9 Mbps đang rỗng, liên tục 2 giây. Nếu bộ đệm đủ lớn, tồn đọng thêm bao nhiêu?|6 Mb|3 Mb|18 Mb|24 Mb|Tốc độ dư bằng 12 − 9 = 3 Mbps, trong 2 giây tạo 6 Mb tồn đọng.
+?Vì sao một gói bị loại ở router cuối gây lãng phí tài nguyên trên các chặng trước?|Nó đã chiếm dung lượng các chặng trước mà chưa giao được đến đích|Các chặng trước phải tự tắt|Mỗi router trước đó đều phải cấp một địa chỉ IP mới|Tất cả dữ liệu trước đó luôn bị hủy|Dung lượng vận chuyển bản gói bị mất đã được tiêu dùng. Có thể cần dùng thêm dung lượng để truyền lại.
+?Tại sao một đường truyền luôn bận nhưng goodput vẫn thấp?|Nhiều byte là dữ liệu truyền lại hoặc chi phí phụ|Goodput cộng thêm toàn bộ header vào số byte hữu ích|Đường bận đồng nghĩa dữ liệu mới được giao đủ ngay lập tức|Goodput chỉ đo tốc độ danh định của liên kết chậm nhất|Goodput chỉ tính dữ liệu hữu ích mới đến đích.
+# Đọc đồ thị cửa sổ tắc nghẽn bằng cách nào?
+**cwnd** giới hạn lượng dữ liệu đang bay theo đánh giá của bên gửi. **MSS** là kích thước dữ liệu TCP tối đa trong một segment theo ngữ cảnh bài. Nếu cwnd = 8 MSS và mạng là giới hạn chính, có thể hình dung khoảng 8 segment đầy đang chờ xác nhận. Khi đề cho cwnd theo byte, nhớ đổi đơn vị.
+|Giai đoạn của mô hình cổ điển|Dấu hiệu trên đồ thị
+|Slow start|Khi dưới ngưỡng ssthresh, với ACK cho từng segment đầy và luôn có dữ liệu, cửa sổ xấp xỉ gấp đôi mỗi RTT.
+|Congestion avoidance|Tăng cộng, xấp xỉ thêm 1 MSS mỗi RTT. Với đồ thị lý tưởng, tại ngưỡng bắt đầu tăng tuyến tính.
+|Timeout|Trong bài Reno hoặc Tahoe cổ điển, đặt lại cwnd về 1 MSS. Ngưỡng mới thường lấy nửa lượng đang bay, tối thiểu 2 MSS.
+|Ba ACK trùng|Reno phát lại nhanh rồi vào fast recovery. Tahoe cổ điển quay về 1 MSS. Kiểm tra phiên bản đề cho.
+## Một ví dụ theo vòng
+Giả sử cwnd ban đầu 1 MSS, ssthresh = 8 MSS và dùng mô hình tăng lý tưởng. Đầu các vòng liên tiếp là 1, 2, 4, 8, 9, 10, 11. Tên slow start nói về xuất phát điểm nhỏ, dù sau đó tăng theo lũy thừa.
+>Giả sử Reno đang có 16 MSS đang bay, phát hiện mất qua ba ACK trùng. ssthresh mới bằng 8 MSS. Trong mô hình Reno chi tiết, lúc vào fast recovery, cwnd tạm bằng 8 + 3 = 11 MSS. Khi ACK mới xác nhận toàn bộ dữ liệu cần phục hồi, cwnd trở lại 8 MSS. Nếu thay bằng timeout thì cwnd về 1 MSS.
+=Trong mô hình răng cưa tăng tuyến tính từ W/2 đến W byte, RTT cố định và bỏ qua slow start, thông lượng trung bình xấp xỉ 0,75 × W / RTT byte/s.
+!AIMD nghĩa là tăng cộng và giảm theo tỉ lệ. Cần phân biệt thời điểm vừa vào phục hồi với thời điểm đã ra khỏi phục hồi. Nếu đề không chỉ phiên bản, tránh coi mọi TCP có cùng một đồ thị.
+?Ban đầu cwnd = 1 MSS, ssthresh = 8 MSS. Tăng gấp đôi mỗi RTT đến 8, sau đó thêm 1 mỗi RTT. Sau 5 RTT thành công, cwnd bằng bao nhiêu?|10 MSS|8 MSS|9 MSS|16 MSS|Từ lúc ban đầu lần lượt đạt 2, 4, 8, 9, 10 sau năm lần cập nhật.
+?Trong Reno cổ điển, 20 MSS đang bay khi xảy ra timeout. Theo mô hình bài, cặp cwnd và ssthresh ngay sau xử lý là gì?|1 và 10 MSS|10 và 10 MSS|13 và 10 MSS|1 và 20 MSS|Timeout đưa cửa sổ về 1 MSS và ngưỡng về một nửa lượng đang bay, tức 10.
+?TCP Reno có 16 MSS đang bay. Khi nhận ACK trùng thứ ba và vừa vào fast recovery, chưa có ACK bổ sung, cwnd tạm thời là bao nhiêu theo mô hình chi tiết?|11 MSS|8 MSS|1 MSS|16 MSS|Ngưỡng mới 8 MSS. Khi vừa vào phục hồi, cwnd bằng ssthresh + 3 MSS. Ra khỏi phục hồi mới về 8.
+?Mô hình răng cưa có cửa sổ lớn nhất 40.000 byte và RTT 0,1 giây. Từ W/2 tăng tuyến tính đến W, bỏ qua slow start. Thông lượng trung bình xấp xỉ bao nhiêu?|300.000 byte/s|400.000 byte/s|30.000 byte/s|200.000 byte/s|Trung bình cửa sổ là 30.000 byte. Chia cho 0,1 giây được 300.000 byte/s.
+# Làm sao giữ đường truyền bận mà không chất đầy hàng đợi?
+Tích băng thông và trễ (**BDP**) cho biết lượng dữ liệu cần có trên đường để duy trì tốc độ mong muốn khi chờ phản hồi. Trong ví dụ dưới, dùng tốc độ nút thắt và RTT cơ sở khi hàng đợi gần rỗng. Khi lượng đang bay vượt mức cần thiết kéo dài, phần dư có thể chỉ làm trễ hàng đợi tăng thêm.
+=BDP theo bit = tốc độ nút thắt theo bit/s × RTT cơ sở theo giây.
+|Cơ chế|Điều cần phân biệt
+|CUBIC|Điều chỉnh cửa sổ theo hàm bậc ba của thời gian từ lần giảm trước. Tăng thận trọng gần mức cực đại cũ rồi thăm dò cao hơn.
+|BBR|Ước lượng tốc độ nút thắt từ tốc độ dữ liệu được giao và RTT nhỏ nhất để điều chỉnh tốc độ phát và lượng đang bay.
+|ECN|Khi được hỗ trợ, router đánh dấu để báo tắc nghẽn. Đầu nhận phản hồi cho đầu gửi điều chỉnh, không cần dựa hoàn toàn vào mất gói.
+>Đường 100 Mbps, RTT cơ sở 40 ms. BDP = 100 × 0,04 = 4 Mb, tức 500.000 byte. Nếu có bốn kết nối dài cùng đặc tính chia đều nút thắt 100 Mbps, mốc so sánh công bằng là 25 Mbps mỗi kết nối.
+!Công bằng theo kết nối khác công bằng theo người dùng. Một người mở ba kết nối và người khác mở một kết nối có thể nhận tổng thông lượng khác nhau ngay khi mọi kết nối được chia đều.
+?Một luồng muốn lấp đầy đường 40 Mbps với RTT cơ sở 50 ms. BDP là bao nhiêu?|2 Mb|800 Mb|2 MB|0,8 Mb|40 Mb/s × 0,05 s = 2 Mb, tức 250.000 byte theo hệ thập phân.
+?Cơ chế nào cho phép thiết bị mạng báo tắc nghẽn bằng đánh dấu gói có hỗ trợ?|ECN|ARP|ICMP Echo|DNS|ECN cho phép báo tắc nghẽn mà không nhất thiết cần loại gói để phát tín hiệu đó.
+?Thuật toán nào đặc biệt dựa vào ước lượng tốc độ nút thắt và RTT nhỏ nhất?|BBR|CUBIC|Go-Back-N|Selective Repeat|BBR dùng mô hình tốc độ và trễ. CUBIC có đường tăng cửa sổ theo thời gian dạng bậc ba.
+# Nếu UDP không tự truyền lại, vì sao HTTP/3 vẫn có thể tải đúng một tệp?
+Hãy tách dịch vụ nền và chức năng bên trên. UDP chuyển datagram giữa hai đầu. **QUIC** triển khai cơ chế vận chuyển phía trên UDP, bao gồm bắt tay tích hợp bảo mật, quản lý nhiều luồng, phát hiện mất, phục hồi dữ liệu, kiểm soát luồng và tắc nghẽn. HTTP/3 dùng các luồng này để trao đổi thông điệp.
+@HTTP/3|QUIC|UDP|IP|Liên kết
+^Thứ tự đóng gói từ ứng dụng xuống mạng. QUIC cung cấp chức năng vận chuyển dù có thể triển khai trong phần mềm phía ứng dụng.
+## Thứ tự được đảm bảo ở đâu?
+Trong luồng QUIC tin cậy, ứng dụng đọc dữ liệu đúng thứ tự của chính luồng đó. Nhiều luồng cùng chung một kết nối. Nếu một phần luồng A bị thiếu, luồng B độc lập đã có đủ dữ liệu vẫn có thể tiến lên. Các luồng vẫn chia sẻ tài nguyên mạng nên khắc phục chặn đầu hàng giữa các luồng không xóa được tắc nghẽn.
+>Máy chủ gửi ảnh trên luồng A và nội dung văn bản trên B. Mất dữ liệu chỉ thuộc A. Nếu B đã tới đủ và ứng dụng không phụ thuộc A, văn bản có thể được hiển thị trong khi ảnh đang được phục hồi.
+!QUIC có thể tích hợp bắt tay bảo mật với thiết lập vận chuyển. Không phải mọi lần mở kết nối đều gửi sớm 0-RTT được. Chức năng tin cậy ở đây thuộc QUIC, không phải tính chất mới của UDP.
+?Ai thực hiện phục hồi dữ liệu của luồng QUIC tin cậy khi một UDP datagram bị mất?|QUIC ở hai đầu|UDP dùng bộ đếm thời gian riêng để phát lại|TCP bên dưới QUIC thực hiện truyền lại|IP bảo đảm giao đủ từng datagram theo thứ tự|QUIC có cơ chế xác nhận, phát hiện mất và truyền lại dữ liệu cần thiết trên dịch vụ UDP.
+?Chỉ một phần luồng QUIC A mất, luồng B độc lập đã đủ dữ liệu. Điều nào phù hợp?|B có thể được giao mà không chờ A phục hồi|Mọi luồng đều phải đợi byte của A như TCP chung|UDP buộc ứng dụng bỏ cả A lẫn B|Phải mở lại toàn bộ kết nối|Thứ tự được quản lý riêng theo luồng. Các phụ thuộc ứng dụng hoặc tài nguyên chung vẫn có thể gây chậm.
+?Thứ tự nào đúng từ trên xuống trong ngăn xếp HTTP/3 của bài?|HTTP/3 → QUIC → UDP → IP|HTTP/3 → TCP → QUIC → IP|UDP → HTTP/3 → IP → QUIC|HTTP/3 → IP → TCP → UDP|QUIC đóng gói dữ liệu vào UDP datagram, UDP đi trong IP.

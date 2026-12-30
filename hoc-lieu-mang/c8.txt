@@ -1,0 +1,113 @@
+# Một bảng điểm công khai có còn cần bảo mật không?
+Có. Trường có thể chủ động công khai một kết quả nhưng vẫn cần chứng minh đó là kết quả do trường phát hành, chưa bị sửa và có thể truy cập đúng lúc. Khi gặp một tình huống, hãy chỉ ra điều gì cần được bảo đảm trước khi chọn công nghệ.
+|Mục tiêu|Câu hỏi kiểm tra
+|Bí mật · Confidentiality|Chỉ những người được phép mới hiểu được nội dung hay không?
+|Toàn vẹn · Integrity|Dữ liệu nhận được có còn đúng như dữ liệu được bảo vệ ban đầu không?
+|Xác thực · Authentication|Bên đang giao tiếp hoặc nguồn phát hành có đúng danh tính đã nêu không?
+|Sẵn sàng · Availability|Người dùng hợp lệ có sử dụng được dịch vụ khi cần không?
+**Xác thực** trả lời bạn là ai. **Phân quyền** trả lời sau khi đã biết bạn là ai, bạn được phép làm gì. Nhiều dịch vụ cần cả hai.
+>Sinh viên đăng nhập thành công vào cổng trường. Đó là bước xác thực. Máy chủ chỉ cho xem điểm cá nhân theo quyền đã cấp. Nếu bản điểm bị đổi từ 8 thành 3 ngoài ý muốn, vấn đề là toàn vẹn. Nếu cổng không phục vụ được người dùng trong giờ đăng ký, vấn đề là sẵn sàng.
+!Mã hóa để giữ bí mật chưa tự chứng minh danh tính người gửi. Một văn bản có chữ ký số có thể được đăng công khai mà vẫn có cách kiểm tra nguồn gốc và toàn vẹn.
+?Trang đăng ký môn học ngừng đáp ứng người dùng hợp lệ dù dữ liệu còn nguyên. Mục tiêu nào bị ảnh hưởng trực tiếp nhất?|Tính sẵn sàng|Tính bí mật|Tính toàn vẹn của điểm|Xác thực nguồn gốc tài liệu|Trục trặc được mô tả là không thể sử dụng dịch vụ đúng lúc. Đề không nêu lộ hoặc sửa dữ liệu.
+?Sau khi đăng nhập, sinh viên chỉ được xem hồ sơ của mình. Quyết định giới hạn quyền xem gọi là gì?|Phân quyền|Xác thực danh tính|Kiểm tra toàn vẹn thông điệp|Bảo đảm tính sẵn sàng của dịch vụ|Xác thực nhận diện sinh viên. Phân quyền quyết định phạm vi hành động được phép.
+?Một văn bản công khai cần phát hiện mọi thay đổi trái phép so với bản phát hành. Mục tiêu trực tiếp là gì?|Toàn vẹn|Bí mật|Sẵn sàng|Phân quyền đọc tài liệu|Yêu cầu là nhận biết thay đổi của dữ liệu. Văn bản vẫn có thể được mọi người đọc.
+# Vì sao một phiên truyền dữ liệu lại cần nhiều loại khóa?
+**Bản rõ** là nội dung trước khi mã hóa. **Bản mã** là biểu diễn đã được bảo vệ bằng thuật toán và khóa. Hai bên cần đúng khóa cùng thông tin của giao thức để khôi phục dữ liệu hợp lệ. Phải phân biệt khóa dùng lâu dài cho danh tính với khóa dùng cho lưu lượng của từng phiên.
+|Khái niệm|Vai trò
+|Đối xứng|Hai phía có chung bí mật cần thiết để bảo vệ và đọc dữ liệu theo từng chiều. AES là ví dụ về thuật toán mã khối đối xứng.
+|Bất đối xứng|Một cặp gồm khóa công khai, có thể phân phối, và khóa riêng, do chủ sở hữu giữ kín. RSA là ví dụ về họ thuật toán khóa công khai.
+|Thỏa thuận khóa|Hai bên có thể thiết lập bí mật chung, chẳng hạn qua cơ chế Diffie–Hellman trong một giao thức có xác thực.
+|Khóa phiên|Khóa được thiết lập cho một phiên hoặc giai đoạn, thường dùng trong cơ chế đối xứng để xử lý dữ liệu số lượng lớn.
+@Xác minh danh tính theo giao thức|Thiết lập bí mật chung|Dẫn xuất khóa lưu lượng|Bảo vệ dữ liệu
+^Các nhiệm vụ có thể đan xen trong bắt tay. Đây là quan hệ chức năng, không phải thứ tự gói tin của mọi giao thức.
+>Trong ví dụ thư mã hóa của sách, An tạo khóa phiên để mã hóa thư dài, rồi bảo vệ khóa phiên bằng khóa công khai đã xác minh của Bình. Bình dùng khóa riêng tương ứng để lấy khóa phiên và đọc thư. Phần thư dài được xử lý đối xứng.
+!Khóa công khai của người nhận có thể được nhiều người biết. Sử dụng nó để gửi bí mật cho người nhận chưa xác định người nào đã gửi. Cũng không nên đồng nhất mô hình thư của sách với bắt tay TLS 1.3.
+?Thuật toán nào trong các lựa chọn thuộc nhóm mã hóa đối xứng?|AES|RSA|Diffie–Hellman|Hàm băm mật mã|AES là mã khối đối xứng. RSA thuộc họ khóa công khai, Diffie–Hellman phục vụ thỏa thuận khóa, còn hàm băm tạo bản tóm lược dữ liệu.
+?Trong hệ thống lai của bài, phần nào thường bảo vệ lượng dữ liệu lớn sau khi đã thiết lập phiên?|Cơ chế đối xứng dùng khóa phiên|Chứng thư số của máy chủ dùng trực tiếp cho từng khối dữ liệu|Chữ ký của người gửi dùng thay cho mã hóa nội dung|Hàm băm không khóa áp dụng lên từng bản tin|Cơ chế đối xứng phù hợp xử lý dữ liệu của phiên. Chứng thư giúp xác minh liên kết giữa danh tính và khóa.
+?Trong một cặp khóa công khai, phần nào chủ sở hữu cần giữ kín?|Khóa riêng|Khóa công khai|Chứng thư số công bố cho bên xác minh|Tên thuật toán dùng để xác minh|Khóa riêng chỉ dành cho chủ sở hữu. Khóa công khai có thể được phân phối và cần được xác minh là đúng của chủ thể.
+# Một tệp có giá trị băm, mã MAC hoặc chữ ký thì ai kiểm tra được?
+Ba khái niệm đều liên quan đến kiểm tra dữ liệu nhưng khác nhau về **ai giữ khóa**. Ở đây MAC là Message Authentication Code, không phải địa chỉ phần cứng của chương 6.
+|Cơ chế|Tạo và kiểm tra
+|Hàm băm mật mã|Từ thông điệp tạo bản tóm lược có độ dài cố định theo hàm. Ai cũng tính lại được. Cần giá trị đối chiếu đáng tin cậy để kiểm tra tệp.
+|MAC|Bên có khóa bí mật chung tạo và kiểm tra mã xác thực thông điệp. Hỗ trợ kiểm tra toàn vẹn và nguồn gốc trong nhóm giữ khóa.
+|Chữ ký số|Chủ thể ký bằng khóa riêng. Người khác dùng khóa công khai đã xác minh của chủ thể để kiểm tra chữ ký với đúng thông điệp.
+## Lấy khóa công khai đáng tin cậy ở đâu?
+Một chứng thư số liên kết thông tin định danh với khóa công khai. **CA** ký chứng thư. Người kiểm tra xác minh chuỗi tin cậy, thời hạn và danh tính phù hợp với mục đích sử dụng. Trong mô hình học, chữ ký được tính trên bản tóm lược gắn với thông điệp.
+>Trường đăng một tệp thông báo và chữ ký số. Sinh viên có thể đọc tệp, dùng khóa công khai đã xác minh của trường để kiểm tra chữ ký. Nếu hai phòng ban chỉ dùng chung khóa MAC, cả hai đều có khả năng tạo mã hợp lệ nên khó chỉ ra riêng phòng nào đã tạo nó.
+!Giá trị băm công khai tự nó không xác thực tác giả. Chữ ký hợp lệ cũng không tự giữ bí mật nội dung hoặc bảo đảm mọi phát biểu trong tài liệu đều đúng.
+?Ai có thể xác minh chữ ký số của An trên một tệp công khai nếu có đủ tệp và chữ ký?|Người có khóa công khai đã xác minh của An|Chỉ người biết khóa riêng của An|Chỉ người có khóa công khai của người nhận|Chỉ người giữ bí mật đối xứng của phiên tải tệp|Việc xác minh dùng khóa công khai của chủ thể ký. Khóa riêng cần được giữ kín để ký.
+?Hai bên cùng giữ một khóa bí mật và cùng tạo được mã kiểm tra thông điệp. Cơ chế nào phù hợp nhất?|MAC|Chữ ký số với khóa riêng chỉ một bên giữ|Băm không khóa|CRC của Ethernet|MAC dùng bí mật chung. Một bên kiểm tra MAC cũng có khả năng tạo MAC với khóa đó.
+?Vai trò chính của CA trong mô hình chứng thư là gì?|Ký xác nhận liên kết giữa danh tính và khóa công khai|Cấp khóa phiên đối xứng cho từng bản ghi ứng dụng|Ký thay chủ thể trên mọi tài liệu họ gửi|Mã hóa nội dung của từng phiên web đã xác thực|Chứng thư có chữ ký CA giúp kiểm tra khóa công khai gắn với chủ thể nào theo chuỗi tin cậy.
+# Làm sao biết đúng bên đang tham gia lần trao đổi này?
+Một tên tài khoản là lời khai về danh tính. Bên xác minh còn cần bằng chứng phù hợp với **lần trao đổi hiện tại**. Trong mô hình hỏi đáp, bên xác minh tạo một giá trị mới gọi là **nonce** cho lần này. Bên được kiểm tra phải trả lời bằng chứng gắn với nonce và khóa của mình.
+@Bình tạo nonce mới|An nhận thử thách|An tạo bằng chứng gắn với nonce|Bình kiểm tra bằng chứng và ngữ cảnh
+^Nonce cần mới và dùng đúng lần. Trong mô hình thử thách này, nó có thể đi qua kênh công khai.
+## Hai cách xác minh trong mô hình bài học
+Với bí mật chung, bên kiểm tra có thể kiểm chứng phản hồi dùng khóa chung. Với chữ ký số, bên kiểm tra cần khóa công khai đúng của người ký. Trong cả hai trường hợp phải đối chiếu phản hồi với thử thách đang đợi và ngữ cảnh của phiên.
+>Bình yêu cầu xác thực cho phiên học hôm nay. An tạo chữ ký gắn với thử thách mới của phiên này. Bình kiểm tra danh tính trên chứng thư của An, xác minh chữ ký bằng khóa công khai tương ứng và kiểm tra thử thách đúng với lần đang đợi. Một tài liệu cũ có chữ ký hợp lệ chỉ chứng minh cho tài liệu đó.
+!Nonce không thay thế khóa bí mật hay chứng thư. Nó giúp phân biệt các lần trao đổi. Muốn xác thực hai chiều, cả hai bên đều phải có cơ sở xác minh bên còn lại.
+?Trong xác thực hỏi đáp, mục đích trực tiếp của nonce mới là gì?|Ràng buộc bằng chứng với lần trao đổi đang diễn ra|Thay thế khóa riêng dùng để chứng minh danh tính|Giữ bí mật toàn bộ dữ liệu ứng dụng sau khi xác thực|Tự xác nhận khóa công khai thuộc về đúng chủ thể|Một giá trị mới giúp bên xác minh biết phản hồi gắn với thử thách hiện tại.
+?Bình kiểm tra một chữ ký bằng khóa công khai chưa biết thuộc ai. Điều gì còn thiếu để kết luận đó là An?|Xác minh khóa công khai thực sự gắn với An|Kiểm tra hai bản sao chữ ký có cùng độ dài|Xác minh chữ ký lần nữa bằng chính khóa chưa xác định chủ thể|So sánh địa chỉ IP với phiên trước thay cho xác minh khóa|Chữ ký liên hệ thông điệp với khóa xác minh. Liên kết từ khóa đến danh tính cần được xác thực riêng.
+?Nếu chỉ máy khách xác minh danh tính máy chủ, kết luận nào hợp lý nhất?|Máy chủ đã được xác thực với máy khách, chiều ngược lại chưa được chứng minh|Hai bên đã tự động xác thực lẫn nhau|Máy khách đã được cấp quyền truy cập mọi tài nguyên|Máy chủ đã xác thực danh tính tài khoản cá nhân của máy khách|Xác thực có hướng. Định danh khách hàng cần cơ chế phù hợp riêng nếu dịch vụ yêu cầu.
+# An muốn chỉ Bình đọc được thư và Bình biết thư do An ký. Dùng khóa của ai?
+Hãy tách hai mục tiêu. Muốn **Bình đọc được**, nhìn về phía người nhận. Muốn **kiểm tra An đã ký**, nhìn về phía người gửi. Mô hình thư của sách kết hợp chữ ký số, khóa phiên đối xứng và khóa công khai của người nhận.
+|Bước|Khóa và dữ liệu
+|1 · An ký|An dùng khóa ký riêng của An để tạo chữ ký gắn với nội dung thư.
+|2 · An bảo vệ nội dung|An dùng khóa phiên đối xứng mới để bảo vệ thư kèm chữ ký trong mô hình này.
+|3 · An bảo vệ khóa phiên|An dùng khóa công khai đã xác minh của Bình để bảo vệ khóa phiên gửi kèm.
+|4 · Bình đọc|Bình dùng khóa riêng của Bình khôi phục khóa phiên, rồi dùng khóa phiên đọc thư và chữ ký.
+|5 · Bình kiểm tra|Bình dùng khóa công khai đã xác minh của An để kiểm tra chữ ký trên đúng nội dung nhận được.
+>Thư thông báo toàn lớp có thể chỉ cần chữ ký để ai cũng đọc và kiểm tra. Thư gửi riêng kết quả cá nhân cần thêm bảo mật nội dung. Hai mục tiêu có thể cùng tồn tại nhưng mỗi mục tiêu cần cơ chế phù hợp.
+!Khi nhìn thấy cụm “khóa công khai”, đừng chọn ngay. Khóa công khai của Bình dùng để gửi bí mật đến Bình trong mô hình này. Khóa công khai của An dùng để xác minh chữ ký của An.
+?An gửi thư bí mật cho Bình theo mô hình lai của sách. An dùng khóa nào để bảo vệ khóa phiên cho người nhận?|Khóa công khai của Bình|Khóa công khai của An|Khóa riêng dùng để ký của An|Khóa riêng của Bình do Bình giữ kín|Khóa công khai người nhận được dùng để bảo vệ khóa phiên. Bình giữ khóa riêng tương ứng để khôi phục nó.
+?Bình đã đọc được thư, giờ cần kiểm tra chữ ký của An. Bình dùng gì?|Khóa công khai đã xác minh của An|Khóa dùng để giải mã thư của Bình|Khóa công khai của Bình|Khóa phiên đối xứng dùng bảo vệ thư|Khóa xác minh phải tương ứng với khóa ký riêng của An, đồng thời gắn đúng với danh tính An.
+?Thư dạng rõ có chữ ký hợp lệ của An nhưng không mã hóa. Khẳng định nào đúng nhất?|Có thể kiểm tra chữ ký nhưng người thấy bản rõ vẫn đọc được thư|Chỉ Bình đọc được vì Bình có khóa công khai của An|Có thể suy ra thư được mã hóa bằng khóa phiên từ chữ ký|Người đọc bản rõ không thể kiểm tra chữ ký nếu không có khóa riêng của An|Chữ ký hỗ trợ xác minh nguồn gốc và toàn vẹn. Muốn giữ bí mật cần cơ chế bảo vệ nội dung.
+# Khi vào một trang HTTPS, trình duyệt và máy chủ đã thống nhất những gì?
+Với HTTP/1.1 hoặc HTTP/2 qua TCP trong ví dụ, **TLS** nằm giữa HTTP và TCP. HTTPS thường dùng cổng 443. TLS giúp xác thực máy chủ, bảo vệ bí mật và toàn vẹn của dữ liệu trên đường giữa hai đầu TLS. Việc đăng nhập tài khoản của bạn thường là bước riêng ở ứng dụng.
+## Đọc một bắt tay TLS 1.3 rút gọn
+@ClientHello và thông tin thỏa thuận khóa|ServerHello, chứng thư và bằng chứng của máy chủ|Máy khách kiểm tra và gửi Finished|Trao đổi dữ liệu ứng dụng được bảo vệ
+^Mô hình bắt tay đầy đủ dùng chứng thư máy chủ, không yêu cầu chứng thư máy khách. Một số bản tin được gộp theo lượt truyền để dễ đọc.
+Máy khách kiểm tra danh tính máy chủ, bao gồm tên cần truy cập và chuỗi chứng thư phù hợp. Hai bên thiết lập bí mật, dẫn xuất các khóa cho từng chiều rồi bảo vệ dữ liệu theo bản ghi. Chứng thư công khai không phải khóa dùng để mã hóa từng bản ghi ứng dụng.
+>RTT = 40 ms, TCP đã sẵn sàng. Bỏ qua xử lý, TLS 1.3 đầy đủ thông thường mất khoảng một RTT, tức 40 ms, trước khi khách có thể gửi yêu cầu ứng dụng được bảo vệ. Nếu TCP cũng phải bắt tay mới, cộng khoảng 40 ms nữa. Đây chưa phải thời gian tải xong trang.
+!0-RTT là khả năng gửi dữ liệu sớm trong một số lần nối lại phiên đủ điều kiện. Nó không biến thời gian lan truyền thành 0 và không mặc nhiên dùng được cho lần kết nối đầu tiên. HTTP/3 tích hợp TLS 1.3 qua QUIC trên UDP.
+?TCP đã sẵn sàng. Với TLS 1.3 đầy đủ thông thường, RTT 30 ms, bỏ qua xử lý và không có lượt bổ sung. Khoảng chờ trước khi khách gửi yêu cầu ứng dụng là bao nhiêu?|30 ms|0 ms|60 ms|90 ms|Tính một RTT của TLS. TCP đã sẵn sàng nên không cộng thêm lần bắt tay TCP.
+?Phát biểu nào đúng về 0-RTT trong TLS 1.3?|Một số lần nối lại phiên cho phép khách gửi dữ liệu sớm|Mọi lần bắt tay đầy đủ đều cho gửi dữ liệu sớm ngay lần đầu|Nối lại phiên luôn bỏ cả độ trễ lan truyền và thời gian phản hồi|0-RTT nghĩa là máy khách phải chờ thêm một RTT trước khi gửi dữ liệu sớm|0-RTT chỉ nói đến việc không phải chờ thêm một lượt trước khi gửi dữ liệu sớm trong điều kiện phù hợp.
+?Trình duyệt xác minh thành công chứng thư và bằng chứng danh tính của máy chủ. Điều nào vẫn cần bước riêng nếu trang yêu cầu?|Xác thực tài khoản cá nhân của người dùng|Dùng chứng thư máy chủ thay cho mật khẩu của tài khoản máy khách|Dùng khóa riêng của máy chủ làm khóa phiên cho cả hai chiều|Để CA xác nhận từng thao tác người dùng thực hiện trên ứng dụng|Xác minh máy chủ là một hướng xác thực. Đăng nhập người dùng thuộc luồng xác thực khác.
+# Khi nối hai mạng văn phòng bằng VPN, gói IP nào được nhìn thấy trên đường đi?
+**IPsec** bảo vệ lưu lượng ở lớp mạng. Với VPN giữa hai gateway, ta có thể xem toàn bộ gói IP gốc như hàng được đặt trong một vỏ vận chuyển mới. Phạm vi bảo vệ nằm giữa hai đầu IPsec.
+|So sánh|Ý nghĩa
+|Transport mode|Header IP gốc vẫn làm nhiệm vụ định tuyến. Trong ESP transport có mã hóa, phần tải IP được bảo vệ, không mã hóa header IP gốc.
+|Tunnel mode|Đặt cả gói IP gốc bên trong gói mới. Với ESP tunnel có mã hóa, router ở giữa nhìn IP ngoài để chuyển giữa các đầu hầm.
+|AH và ESP|AH cung cấp toàn vẹn và xác thực nguồn cho các phần được bảo vệ, không giữ bí mật nội dung. ESP có thể cung cấp bí mật cùng toàn vẹn và xác thực tùy cấu hình.
+|SA và IKE|SA của IPsec lưu tham số bảo vệ theo một chiều. IKE hỗ trợ xác thực các đầu và thương lượng khóa, SA.
+**SPD** là nơi quy định chính sách xử lý lưu lượng. **SAD** lưu thông tin các SA đang hoạt động. Số thứ tự hỗ trợ bên nhận nhận diện gói lặp khi cơ chế chống phát lại được bật.
+>Máy A gửi máy B qua gateway G1 và G2. Trong ESP tunnel có mã hóa, IP ngoài là G1 → G2, gói IP phía trong là A → B. Để bảo vệ hai chiều bằng một cặp SA dữ liệu thông thường cần một SA cho G1 → G2 và một SA cho chiều ngược lại.
+!Chế độ đóng gói và dịch vụ bảo mật là hai thuộc tính khác nhau. Tunnel thêm lớp IP ngoài. Muốn kết luận nội dung có được giữ bí mật, cần biết giao thức và cấu hình bảo vệ.
+?Trong ESP tunnel có mã hóa từ G1 đến G2 mang gói A → B, IP đích ngoài là gì?|IP G2|IP B|IP A|IP G1|Lớp IP ngoài định tuyến tới đầu hầm xa G2. Gói gốc bên trong vẫn có đích là B.
+?Cần bao nhiêu SA dữ liệu IPsec cho hai chiều nếu mỗi chiều dùng đúng một SA?|2|1|3|4|SA dữ liệu IPsec có hướng. Không đồng nhất nó với SA điều khiển của IKE.
+?Chọn nhận định đúng về AH trong IPsec.|AH không cung cấp bí mật nội dung bằng mã hóa|AH luôn mã hóa cả IP gốc trong transport mode|AH thay thế IKE để thương lượng khóa|AH chỉ có tác dụng cấp địa chỉ IP ngoài cho tunnel|AH tập trung vào toàn vẹn và xác thực nguồn dữ liệu. ESP có thể cung cấp mã hóa.
+?Thành phần nào hỗ trợ thương lượng khóa và SA trong IPsec?|IKE|ESP|AH|SPD|IKE giúp các đầu IPsec thống nhất tham số và khóa bảo vệ. SPD lưu chính sách, còn SAD lưu trạng thái SA.
+# Kết nối được với AP đã có nghĩa là được phép dùng mạng chưa?
+Chưa chắc. Tìm thấy AP, liên kết vô tuyến, xác thực, thiết lập khóa và có cấu hình IP là những nhiệm vụ khác nhau. Một mạng có thể cho thiết bị trao đổi bản tin xác thực trước khi cho phép truyền dữ liệu thông thường.
+|Mô hình|Bên nào tham gia?
+|WPA2-Personal với PSK|Thiết bị và AP có thông tin bí mật dùng chung từ trước. Quá trình bắt tay bốn bước dùng thông tin sẵn có và các giá trị mới để xác nhận, thiết lập khóa bảo vệ liên kết.
+|Wi-Fi Enterprise, 802.1X|Máy khách là supplicant. AP đóng vai trò authenticator kiểm soát truy nhập, chuyển tiếp trao đổi xác thực đến máy chủ, thường dùng RADIUS ở phía sau.
+|EAP|Khung hỗ trợ nhiều phương pháp xác thực. Trong ví dụ EAP-TTLS, máy khách và máy chủ xác thực thiết lập đường hầm bảo vệ cho phần xác thực bên trong.
+|Mạng 5G|Thiết bị, mạng đang phục vụ và mạng nhà cùng tham gia. AUSF phía mạng nhà hỗ trợ kiểm tra thuê bao và thiết lập cơ sở khóa cho mạng phục vụ.
+>Ở nhà, nhiều thiết bị có thể dùng cùng mật khẩu Wi-Fi cá nhân. Tại trường, mỗi sinh viên có thể dùng danh tính riêng và AP chuyển tiếp trao đổi về hệ thống xác thực. Trong 5G khi chuyển vùng, trạm đang phục vụ không phải nơi duy nhất quyết định danh tính thuê bao.
+!Bảo vệ chặng vô tuyến và bảo vệ từ trình duyệt đến đầu TLS là hai phạm vi khác nhau. Dữ liệu đi ra khỏi AP còn qua nhiều mạng trước khi đến website.
+?Trong 802.1X Enterprise, AP thường đóng vai trò nào?|Authenticator kiểm soát truy nhập và chuyển tiếp trao đổi xác thực|Supplicant gửi bằng chứng danh tính của người dùng|Máy chủ xác thực ở phía sau thực hiện kiểm tra danh tính cuối cùng|Cơ quan CA ký chứng thư cho mọi máy khách|AP là điểm kiểm soát truy nhập. Máy chủ xác thực ở phía sau xử lý phương pháp xác thực trong mô hình này.
+?Trong mô hình WPA2-Personal của bài, thông tin nào được hai bên có từ trước?|Bí mật dùng chung PSK hoặc thông tin để tạo PSK|Khóa lưu lượng riêng của phiên sắp bắt đầu|Giá trị nonce mới của cả hai bên trong lần bắt tay sắp tới|Chứng thư máy khách bắt buộc do máy chủ RADIUS cấp cho từng người|Mô hình cá nhân dùng bí mật được chia sẻ từ trước, khác mô hình danh tính và máy chủ xác thực riêng.
+?Trong ví dụ xác thực 5G khi chuyển vùng, bên nào giữ vai trò trọng yếu trong việc kiểm tra thuê bao?|AUSF ở mạng nhà|UPF của mạng đang phục vụ|Bộ lập lịch vô tuyến của gNodeB|SMF chọn đường dữ liệu của phiên|Mạng nhà tham gia kiểm tra thuê bao và hỗ trợ thiết lập thông tin bảo mật để mạng đang phục vụ dùng.
+# Tường lửa cho qua một gói, vì sao hệ thống giám sát vẫn có thể cảnh báo?
+Tường lửa thi hành chính sách cho phép hoặc ngăn lưu lượng. Hệ thống **IDS** quan sát sự kiện và phát hiện dấu hiệu cần xem xét. Hai chức năng có thể bổ sung cho nhau vì việc một kết nối được phép không cho biết mọi hành vi trong kết nối đều bình thường.
+|Cơ chế|Thông tin dùng để quyết định
+|Lọc không trạng thái|Xét từng gói theo các trường như IP, giao thức, cổng và cờ. Không dựa vào lịch sử kết nối được lưu.
+|Lọc có trạng thái|Kết hợp quy tắc với bảng trạng thái để kiểm tra gói có phù hợp phiên đã theo dõi hay không.
+|Cổng ứng dụng|Hiểu quy tắc của một giao thức ứng dụng và có thể xét yêu cầu, người dùng hoặc nội dung nếu có quyền đọc dữ liệu đó.
+|IDS|Theo dõi dấu hiệu, mẫu đã biết hoặc sai lệch hành vi. Có thể tổng hợp nhiều sự kiện và tạo cảnh báo để kiểm tra.
+>Chính sách cho phép máy trong trường mở một kết nối tới dịch vụ bên ngoài và nhận phản hồi tương ứng. Tường lửa có trạng thái dùng thông tin kết nối đã ghi để nhận diện phản hồi. Nếu lưu lượng có mẫu khác thường, IDS có thể phát cảnh báo để người quản trị đánh giá thêm.
+!Cảnh báo không mặc nhiên là bằng chứng sự cố và IDS không mặc định chặn lưu lượng. Khả năng phân tích nội dung phụ thuộc điểm quan sát và việc nội dung có được mã hóa hay không.
+?Tường lửa kiểm tra một gói trả về có khớp với kết nối đã ghi trước đó không. Đây là kiểu nào?|Lọc có trạng thái|Lọc không trạng thái thuần túy|Chỉ so khớp địa chỉ đích với danh sách tĩnh|Chỉ đối chiếu chữ ký của các tệp đính kèm|Việc tham chiếu bảng theo dõi kết nối là dấu hiệu phân biệt lọc có trạng thái.
+?Một hệ thống tổng hợp dấu hiệu bất thường qua nhiều phiên và gửi cảnh báo cho quản trị viên. Chức năng chính là gì?|IDS|Bộ lọc gói không trạng thái chỉ áp luật cho từng gói|Bộ dịch địa chỉ và cổng NAPT|Thành phần IKE chuyên thương lượng SA|IDS phục vụ phát hiện và cảnh báo. Đề không yêu cầu một thiết bị tự động chặn.
+?Chính sách cần xét loại yêu cầu cụ thể trong giao thức ứng dụng ở nơi có thể đọc yêu cầu. Cơ chế nào phù hợp nhất?|Cổng ứng dụng hiểu giao thức đó|Bộ lọc không trạng thái chỉ kiểm tra IP nguồn và đích|Lọc chỉ theo cờ TCP và bảng trạng thái kết nối|Bảng định tuyến chỉ thực hiện khớp tiền tố dài nhất|Muốn phân biệt thao tác bên trong cùng một dịch vụ cần hiểu ngữ nghĩa ứng dụng. Các trường địa chỉ hoặc cổng đơn thuần chưa đủ.
